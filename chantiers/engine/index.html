@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Chantier</title>
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  canvas { position: absolute; inset: 0; }
+  #ov { position: absolute; inset: 0; pointer-events: none; font-family: "Inter", sans-serif; }
+  #title { position: absolute; top: 205px; width: 100%; text-align: center; color: #fff; font-weight: 900;
+    letter-spacing: -1px; line-height: 1.04; -webkit-text-stroke: 12px #111; paint-order: stroke fill; text-shadow: 0 6px 0 rgba(0,0,0,.4); }
+  #title .l1 { font-size: 74px; }
+  #title .l2 { font-size: 74px; color: #ffd45c; }
+  #day { position: absolute; top: 420px; left: 50%; transform: translateX(-50%); padding: 12px 34px 14px;
+    border-radius: 60px; background: rgba(20,24,30,.72); color: #fff; font-weight: 800; font-size: 46px;
+    letter-spacing: 3px; white-space: nowrap; }
+  #day b { color: #ffd45c; font-weight: 900; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js",
+               "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="ov">
+  <div id="title"><div class="l1">UN WAGON ABANDONNÉ</div><div class="l2">→ CHALET EN FORÊT</div></div>
+  <div id="day">JOUR <b id="dn">1</b></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
