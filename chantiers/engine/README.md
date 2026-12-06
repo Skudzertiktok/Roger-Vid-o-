@@ -37,4 +37,12 @@ python3 vo_mix.py 3 ep03
 ./encode.sh ep03 Chantier_03_phare_refuge_hiver.mp4
 ```
 
+Épisode 1 avec voix off (images et bruitages de `scene.js` / `sfx.py`, rendus dans le dossier courant) :
+
+```bash
+mkdir -p ep01 && ln -sfn ../frames ep01/frames && ln -sf ../sons.wav ep01/sons.wav
+python3 vo_mix.py 1 ep01
+./encode.sh ep01 Chantier_01_wagon_chalet_voix.mp4
+```
+
 `vo_mix.py` ramène le mix à -20 LUFS avant le master pour que chaque épisode entre au même niveau dans le compresseur.
