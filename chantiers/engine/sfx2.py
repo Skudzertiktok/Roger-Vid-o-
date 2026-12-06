@@ -1,0 +1,1401 @@
+#!/usr/bin/env python3
+"""Les Chantiers de Roger, épisode 2 « PISCINE ABANDONNÉE → BAIN NORDIQUE » : moteur de bruitages.
+
+Usage : python3 sfx2.py <dossier>
+  entrée  <dossier>/events.json  liste de {t, s, v?, d?, f?, n?}  (t en s, s = nom du son)
+          <dossier>/meta.json    {dur, amb: {wind: [[t, g]..], leaves: [[t, g]..], crows: [t..], robin: [t0, t1], owl?: [t..]}}
+  sortie  <dossier>/sons.wav     48 kHz, stéréo, 16 bits
+Champs : v = gain (1 par défaut), d = durée d'un son continu (s), f = hauteur d'un coup accordé (Hz), n = nombre.
+Tout est synthétisé avec numpy et scipy : aucune banque de sons, pas de musique, pas de voix.
+
+Chaîne de mixage
+  1. Chaque événement est rendu seul, avec une graine stable (nom + instant) : modifier un autre événement
+     ne change pas ce son.
+  2. Sa crête est bornée par un limiteur rapide propre au son (au plus 15 dB au-dessus de son niveau, moins pour
+     les gros coups), puis il est mis à niveau : les coups par leur « punch » (puissance K pondérée BS.1770,
+     maximum sur 100 ms), les sons continus par leur RMS K pondérée ; niveau de la table SONS (dB sous 'cle' = 0),
+     multiplié par v, puis placé dans le champ stéréo.
+  3. Hiérarchie des crêtes : 'cle' garde la plus haute crête de l'épisode, 'fonte' reste 1 dB dessous, tout le
+     reste au moins 2,5 dB dessous.
+  4. Bus :
+       coups     sons ponctuels ; ils pilotent le ducking (sauf les sons longs qui sonnent : carillon, étoile…) ;
+       lits      sons continus (tourbillon, remplissage, ponceuse, galets, feu, bulles),
+                 baissés jusqu'à 6 dB sous les coups (selon leur niveau, relâche 250 ms) ;
+       ambiance  vent, feuilles, corbeaux, rouge-gorge, chouette, neige, baissée jusqu'à 2,5 dB sous les coups ;
+       réverbération courte de « cour extérieure », avec un départ propre à chaque son.
+  5. Master : passe-haut 20 Hz, fondus de 3 ms et 25 ms, limiteur doux à anticipation, normalisation crête
+     à −1 dBFS, dither TPDF 16 bits. L'intégrateur applique ensuite loudnorm −14 LUFS.
+Hiérarchie : 'cle' est le coup le plus fort (0 dB), 'fonte' le second (−1,5 dB). Les séries accordées
+(douve, dalle, boule, clic, carreau) gardent des timbres de bois, de pierre et de verre légèrement désaccordés,
+courts et à niveau modéré, pour ne jamais sonner comme de la musique.
+Débogage (variables d'environnement) : SFX2_SOLO=nom1,nom2 ne rend que ces sons (ajouter amb pour l'ambiance) ;
+SFX2_STEMS=1 écrit aussi stem_coups.wav, stem_lits.wav et stem_amb.wav ; SFX2_TABLE=1 affiche le niveau de chaque événement.
+"""
+import json, math, os, sys, wave, zlib
+from collections import Counter
+from functools import lru_cache
+import numpy as np
+from scipy.signal import butter, sosfilt, lfilter, iirpeak, stft, istft, fftconvolve
+from scipy.ndimage import minimum_filter1d, uniform_filter1d
+
+SR = 48000
+NY = SR / 2
+
+# ================================================================= hasard reproductible
+RNG = np.random.default_rng(1)
+def reseed(*key):
+    """Graine propre à un événement (nom, instant, rang) : le son ne dépend pas des autres événements."""
+    global RNG
+    RNG = np.random.default_rng(zlib.crc32(repr(key).encode()))
+def U(a, b): return float(RNG.uniform(a, b))
+def I(a, b): return int(RNG.integers(a, b + 1))           # entier de a à b inclus
+
+# ================================================================= briques de base
+def N(d): return max(1, int(round(d * SR)))
+def tt(d): return np.arange(N(d)) / SR
+def noise(d): return RNG.standard_normal(N(d))
+def buf(d): return np.zeros(N(d))
+def put(b, t, g, a=1.0):
+    """ajoute g dans b à partir de l'instant t (s), avec le gain a"""
+    i = int(round(t * SR))
+    if i < 0: g = g[-i:]; i = 0
+    n = min(len(g), len(b) - i)
+    if n > 0: b[i:i + n] += a * g[:n]
+    return b
+def env(n, a, r):
+    """enveloppe de n échantillons : montée linéaire a (s), descente linéaire r (s)"""
+    e = np.ones(n); ka = min(n, max(1, int(a * SR))); kr = min(n, max(1, int(r * SR)))
+    e[:ka] *= np.linspace(0, 1, ka); e[n - kr:] *= np.linspace(1, 0, kr); return e
+def expd(d, k): return np.exp(-tt(d) * k)
+def hump(t, d, p=1.0): return np.sin(np.pi * np.clip(t / d, 0, 1)) ** p
+def sstep(x): x = np.clip(x, 0, 1); return x * x * (3 - 2 * x)
+
+@lru_cache(maxsize=4096)
+def _sos(kind, a, b, o):
+    if kind == "bp":
+        lo = max(15.0, a); hi = min(b, NY - 300.0)
+        hi = max(hi, lo * 1.05)
+        return butter(o, [lo / NY, hi / NY], "band", output="sos")
+    if kind == "lp": return butter(o, min(a, NY - 300.0) / NY, output="sos")
+    return butter(o, max(15.0, a) / NY, "high", output="sos")
+def bp(x, a, b, o=2): return sosfilt(_sos("bp", round(float(a), 1), round(float(b), 1), o), x)
+def lp(x, f, o=2): return sosfilt(_sos("lp", round(float(f), 1), 0.0, o), x)
+def hp(x, f, o=2): return sosfilt(_sos("hp", round(float(f), 1), 0.0, o), x)
+@lru_cache(maxsize=2048)
+def _peak(f, q): return iirpeak(min(f, NY - 500.0) / NY, q)
+def reson(x, f, q):
+    """résonance étroite (filtre en cloche de facteur de qualité q, gain 1 au sommet)"""
+    b, a = _peak(round(float(f), 1), float(q)); return lfilter(b, a, x)
+
+def tvf(x, gain):
+    """filtre variable dans le temps par STFT : gain(instants, fréquences) -> tableau [fréquences, instants]"""
+    n0 = len(x)
+    if n0 < 1100: x = np.pad(x, (0, 1100 - n0))
+    f, tm, Z = stft(x, SR, nperseg=1024, noverlap=768)
+    _, y = istft(Z * gain(tm, f), SR, nperseg=1024, noverlap=768)
+    return np.pad(y, (0, max(0, n0 - len(y))))[:n0]
+def band_gain(fc, bw):
+    """bande gaussienne (écart-type bw en octaves) centrée sur fc(t)"""
+    def G(tm, f):
+        c = np.maximum(np.asarray(fc(tm), float), 20.0)[None, :]
+        return np.exp(-.5 * (np.log2(np.maximum(f, 1.0)[:, None] / c) / bw) ** 2)
+    return G
+
+def slow(d, rate):
+    """bruit lent (≈ rate points par seconde) interpolé en cosinus, écart-type ≈ 0.8"""
+    n = N(d); k = int(d * rate) + 3; pts = RNG.standard_normal(k)
+    x = np.arange(n) / SR * rate; i = np.floor(x).astype(int); w = (1 - np.cos(np.pi * (x - i))) / 2
+    return pts[i] * (1 - w) + pts[i + 1] * w
+def grain(d, fc, k=6.0):
+    """modulation granuleuse 0..1 (|bruit passe-bas fc|, normalisée)"""
+    return np.clip(np.abs(lp(noise(d), fc)) * k, 0, 1)
+def poisson(d, rate, rmax=None):
+    """instants d'un processus de Poisson d'intensité rate(t) (constante ou fonction) sur [0, d)"""
+    f = rate if callable(rate) else (lambda x, r=float(rate): r)
+    if rmax is None: rmax = max(f(x) for x in np.linspace(0, d, 65)) * 1.05
+    rmax = max(rmax, 1e-6); out = []; x = 0.0
+    while True:
+        x += RNG.exponential(1 / rmax)
+        if x >= d: return out
+        if RNG.uniform() * rmax < f(x): out.append(x)
+
+def _blsaw(ph, dt):
+    p = np.mod(ph, 1.0); y = 2 * p - 1                    # scie avec correction polyBLEP (peu de repliement)
+    m = p < dt; x = p[m] / dt[m]; y[m] -= x + x - x * x - 1
+    m = p > 1 - dt; x = (p[m] - 1) / dt[m]; y[m] -= x * x + x + x + 1
+    return y
+def saw(f):
+    dt = np.clip(np.asarray(f, float) / SR, 1e-7, .45); return _blsaw(np.cumsum(dt), dt)
+def pulse(f, duty=.12):
+    """train d'impulsions à bande limitée, de moyenne nulle (deux scies décalées)"""
+    dt = np.clip(np.asarray(f, float) / SR, 1e-7, .45); ph = np.cumsum(dt)
+    return -.5 * (_blsaw(ph, dt) - _blsaw(ph - duty, dt))
+def squeak(f, duty=.12, jit=.03, band=(900, 4000)):
+    """stick-slip : train d'impulsions à la fréquence f (tableau), légèrement instable, filtré"""
+    f = np.asarray(f, float)
+    if jit: f = f * (1 + jit * slow(len(f) / SR, 180))
+    return bp(pulse(f, duty), *band)
+
+def modal(freqs, decays, amps, d, jit=0.0):
+    """somme de modes amortis (départ en sinus : pas de discontinuité)"""
+    t = tt(d); s = np.zeros(len(t))
+    for f, k, a in zip(freqs, decays, amps):
+        f = f * (1 + jit * RNG.standard_normal()) if jit else f
+        if 20 < f < NY - 800: s += a * np.sin(2 * np.pi * f * t) * np.exp(-t * k)
+    return s
+def click(d=.004, a=2000, b=8000):
+    """petit éclat de bruit filtré (attaque 0,2 ms, décroissance rapide)"""
+    n = N(d); x = bp(noise(d), a, b) * np.exp(-np.linspace(0, 6, n))
+    k = min(n, 10); x[:k] *= np.linspace(0, 1, k); return x
+
+# ---------------------------------------------------------------- eau
+def bubble(f0=400, d=.07, rise=1.8, k=45):
+    """bulle de Minnaert : sinus dont la hauteur monte (f0 -> f0·rise sur 60 % de d), amorti"""
+    t = tt(d); f = f0 * (1 + (rise - 1) * np.clip(t / (d * .6), 0, 1))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * k) * (1 - np.exp(-t * 3000))
+def drip(f0=None, d=.04):
+    """goutte : petit tic d'impact puis « plip » qui monte vite (×3.2 en 20 ms)"""
+    f0 = f0 or U(900, 1700); t = tt(d)
+    f = f0 * (1 + 2.2 * np.clip(t / .02, 0, 1))
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 180) * (1 - np.exp(-t * 4000))
+    return put(s, 0, click(.0012, 2500, 10000), .2)
+
+# ---------------------------------------------------------------- bois, métal, verre (familles de l'épisode 1, revues)
+def wood(f0=320, d=.35, bright=1.0, body=1.0, damp=1.0):
+    f0 *= U(.96, 1.04)
+    s = modal([f0, f0 * 2.31, f0 * 3.9, f0 * 5.7, f0 * 8.1], [28 * damp, 45 * damp, 70 * damp, 95 * damp, 130 * damp],
+              [1, .6 * bright, .45 * bright, .3 * bright, .2 * bright], d)
+    s += .5 * body * lp(noise(d), 300) * expd(d, 35)
+    return put(s, 0, click(.008, 1500, 6000), 1.4 * bright) * .55
+def clang_body(f0, d, damp=1.0):
+    r = (1, 1.47, 2.09, 2.76, 3.61, 5.1)
+    s = modal([f0 * x * U(.985, 1.015) for x in r], [k * damp for k in (6, 8, 10, 13, 17, 24)], [1, .8, .6, .5, .4, .3], d)
+    return s + .35 * bp(noise(d), 1500, 7000) * expd(d, 45)
+def metal_creak(d=.6, f0=140):
+    t = tt(d); f = f0 * (1 + .5 * np.sin(2 * np.pi * 1.3 * t))
+    return bp(pulse(f, .08), 900, 4500) * env(len(t), .05, .2) * .7
+def pop_(f0=380, f1=980, d=.07):
+    t = tt(d); f = f0 + (f1 - f0) * t / d
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 60) * (1 - np.exp(-t * 4000))
+def twang(f0, d, wob=.12, rate=9.5):
+    """planche qui vibre : fondamental grave riche en harmoniques (audible sur téléphone), qui ondule à `rate` Hz"""
+    t = tt(d)
+    f = f0 * (1 + wob * np.exp(-t * 3) * np.sin(2 * np.pi * rate * t)) * (1 - .05 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = .8 * np.tanh(2.2 * np.sin(ph)) + .45 * np.sin(2 * ph + .3) + .2 * np.sin(3 * ph + .9) + .1 * np.sin(5 * ph)
+    am = .75 + .25 * np.cos(2 * np.pi * rate * t)
+    return lp(s * am * np.exp(-t * 2.6), 2200)
+
+# ---------------------------------------------------------------- stéréo
+def pan_gains(p):
+    th = (np.clip(p, -1, 1) + 1) * np.pi / 4; return np.cos(th), np.sin(th)
+def place(out2, t, g, p=0.0, a=1.0):
+    """pose un son mono g dans un tampon stéréo out2 (2, n), panoramique p"""
+    gl, gr = pan_gains(p); put(out2[0], t, g, a * gl); put(out2[1], t, g, a * gr); return out2
+def pan_sweep(x, p0, p1):
+    gl, gr = pan_gains(np.linspace(p0, p1, len(x))); return np.stack([x * gl, x * gr])
+def st(d): return np.zeros((2, N(d)))
+
+# ================================================================= recettes
+# Chaque recette reçoit un événement e (champs t, v, d, f, n et run_i / run_n / run_p = rang dans une série
+# rapprochée du même son, gap = écart jusqu'au même son suivant) et renvoie un tableau mono ou stéréo (2, n),
+# ou un couple (tableau, avance) si le son commence avant l'instant de synchronisation (élan de la hache).
+
+# ---------------------------------------------------------------- m1 : l'avant (0 -> 11.6 s)
+def r_casse(e):
+    """planche du plongeoir qui casse : craquement sec, fibres qui lâchent en chaîne, corps composite, petit boing"""
+    out = buf(.8)
+    put(out, 0, click(.005, 1000, 9000), 2.2)
+    put(out, .0007, click(.0025, 3000, 12000), 1.2)
+    for k in range(9):
+        put(out, U(.002, .045) * (k / 9) ** .7 + U(0, .004), click(U(.002, .007), U(900, 2500), U(5000, 10000)), U(.35, 1.1) * (1 - k / 14))
+    put(out, .001, modal([U(200, 220), U(330, 350), U(545, 575), U(860, 900)], [30, 42, 60, 80], [.8, .5, .35, .2], .5), .9)
+    put(out, 0, lp(noise(.12), 500) * expd(.12, 35), .7)
+    put(out, .03, twang(120, .45), .3)
+    return out
+
+def r_bloup(e):
+    """objet qui tombe dans l'eau : petite gerbe, gros « bloup » de la cavité, quelques bulles"""
+    out = buf(.6)
+    put(out, 0, bp(noise(.05), 400, 4000) * expd(.05, 70), .35)
+    put(out, U(.008, .02), bubble(U(170, 320), .16, U(1.35, 1.6), 22))
+    for k in range(I(2, 4)):
+        put(out, U(.04, .3), bubble(U(350, 800), U(.04, .07), U(1.5, 1.9), U(45, 70)), U(.25, .55))
+    return lp(out, 3500)
+
+def r_plongeoir(e):
+    """plongeoir : « bwoiinng » grave qui ondule, pied rouillé qui vibre, claquement de départ"""
+    d = 1.4; out = twang(U(88, 96), d)
+    out += modal([520, 1340, 2210], [9, 14, 20], [.12, .06, .03], d, jit=.02)
+    put(out, 0, bp(noise(.12), 200, 1400) * expd(.12, 40), .6)
+    put(out, 0, click(.003, 800, 4000), .4)
+    return out
+
+def r_grince_panneau(e):
+    """panneau rouillé qui se balance : grincement aller (fort) puis retour (plus faible)"""
+    out = buf(1.0)
+    for x0, d, a in ((0, .38, 1), (.5, .3, .55)):
+        t = tt(d); f = U(150, 190) * (1 + .45 * np.sin(np.pi * t / d) ** 2)
+        s = pulse(f * (1 + .03 * slow(d, 40)), .08)
+        s = bp(s, 700, 4200) + .8 * reson(s, U(1050, 1250), 9) + .5 * reson(s, U(2400, 2800), 12)
+        put(out, x0, s * hump(t, d, .8), a)
+    return out
+
+def r_plic(e):
+    """goutte ; avec n : n gouttes de plus en plus espacées"""
+    n = int(e.n or 1)
+    if n <= 1: return drip()
+    out = buf(2.0); x = 0.0; gap = U(.05, .08)
+    for k in range(n):
+        put(out, x, drip(), U(.6, 1) * .87 ** k); x += gap; gap *= 1.3
+    return out
+
+def r_bache(e):
+    """bâche : décollement qui grésille en accélérant, claquements de plus en plus lents, envol"""
+    d = 1.45; out = buf(d)
+    rip = buf(.5)
+    for x in poisson(.46, lambda x: 150 + 2600 * x, 1400):
+        put(rip, x, hp(noise(U(.0008, .0025)), 1300), U(.15, 1) * (.4 + 1.3 * x))
+    tr = tt(.5); rip = bp(rip, 900, 7500) + .22 * bp(noise(.5), 1200, 5000) * np.clip(tr / .46, 0, 1) ** 2 * (tr < .47)
+    put(out, 0, rip)
+    x, per = .36, 1 / 15
+    while x < 1.25:                                       # la bâche claque dans l'air
+        g = lp(noise(.06), 1500) * expd(.06, 45); g[:N(.002)] *= np.linspace(0, 1, N(.002))
+        put(out, x, g, .9 * (1 - (x - .36) / 1.0) ** 1.2); x += per; per *= 1.12
+    t = tt(d); out += bp(noise(d), 180, 1400) * np.exp(-.5 * ((t - .55) / .22) ** 2) * .7
+    put(out, .4, lp(noise(.28), 160) * expd(.28, 10))
+    return pan_sweep(out, -.35, .1)
+
+def r_sortie_eau(e):
+    """objet sorti de l'eau : succion, ruissellement, gouttes qui s'espacent ; v > 1.15 = gros objet (plus long)"""
+    big = e.v > 1.15; d = 1.9 if big else 1.4; out = buf(d)
+    t = tt(.16)
+    suc = tvf(noise(.16), band_gain(lambda tm: 320 + 900 * np.clip(tm / .14, 0, 1), .45)) * np.clip(t / .05, 0, 1) * np.exp(-t * 8)
+    put(out, 0, suc, .8)
+    for k in range(3): put(out, U(0, .1), bubble(U(280, 520), .07, 1.7, 40), U(.3, .6))
+    rd = .75 if big else .45; t = tt(rd)
+    ro = bp(noise(rd), 700, 6000) * (.55 + .45 * grain(rd, 30, 4)) * np.exp(-t / (rd * .45)) * np.clip(t / .03, 0, 1)
+    for x in poisson(rd, lambda x: 140 * math.exp(-x / (rd * .5)), 150): put(ro, x, drip(U(1200, 3200)), U(.1, .35))
+    put(out, .09, ro, .75)
+    x, gap = .3 + U(0, .05), .045; n = I(16, 24) if big else I(12, 20)
+    for k in range(n):
+        if x > d - .05: break
+        put(out, x, drip(), U(.3, .75) * (1 - .6 * k / n)); x += gap * U(.7, 1.3); gap *= 1.13
+    return out
+
+def r_caddie(e):
+    """caddie : panier grillagé qui cliquette, cadre qui sonne, roulette qui couine"""
+    d = .9; out = buf(d)
+    for x in poisson(.48, lambda x: 45 * math.exp(-x * 2.5), 45):
+        f = U(2300, 3600); put(out, x, modal([f, f * 1.47, f * 2.39], [U(70, 110), 130, 170], [1, .5, .3], .04), U(.15, .7))
+    put(out, 0, clang_body(U(500, 540), .7), .45)
+    put(out, 0, click(.003, 2500, 9000), .6)
+    t = tt(.28); f = U(2200, 2600) * (1 + .03 * np.sin(2 * np.pi * 7 * t))
+    sq = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.6 + .4 * np.abs(slow(.28, 60)))
+    put(out, .25, bp(sq, 1500, 4000) * hump(t, .28, .7), .18)
+    return out
+
+def r_chaine(e):
+    """chaîne qui se tend : maillons de plus en plus serrés, « tchk » de tension, petit grincement"""
+    n = int(e.n or 12); out = buf(.7); x, gap = 0.0, .042
+    for k in range(n):
+        f = U(1800, 3200); put(out, x, modal([f, 2.4 * f, 3.9 * f], [90, 140, 200], [1, .45, .2], .045, jit=.01), U(.4, 1))
+        if RNG.uniform() < .4: put(out, x + U(.004, .009), modal([U(2000, 3400)], [150], [1], .03), U(.2, .5))
+        x += gap; gap *= .9
+    put(out, x + .01, click(.004, 1500, 6000), 1.3)
+    put(out, x + .01, metal_creak(.2), .3)
+    return out
+
+def r_bonde(e):
+    """bonde arrachée : THWOCK de ventouse (saturé doux pour passer sur téléphone), grosses bulles, remous"""
+    out = buf(1.0); t = tt(.1); f = 70 * (1 + 3.5 * np.clip(t / .05, 0, 1))
+    put(out, 0, np.tanh(2.0 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30)), 1.1)
+    put(out, 0, lp(noise(.06), 900) * expd(.06, 60), .8)
+    put(out, 0, click(.004, 600, 4000), .7)
+    for k in range(10): put(out, U(.06, .55), bubble(U(170, 420), .13, U(1.4, 1.7), U(18, 26)), U(.3, .8))
+    put(out, .05, lp(noise(.45), 700) * expd(.45, 7) * np.clip(tt(.45) / .05, 0, 1), .25)
+    return out
+
+def r_tourbillon(e):
+    """lit : tourbillon de vidange (remous qui accélère, gorge creuse, glouglous, sifflement ténu), qui tourne en stéréo"""
+    d = e.d or 2.6; t = tt(d); k = t / d
+    swirl = lp(noise(d), 700) * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(3 + 3 * k) / SR)) * .5
+    throat = tvf(noise(d), band_gain(lambda tm: 300 + 60 * np.sin(2 * np.pi * .7 * tm) + 120 * tm / d, .3)) * .5
+    gur = buf(d)
+    for x in poisson(d, lambda x: 14 + 20 * x / d, 34): put(gur, x, bubble(U(160, 420) * (1 - .3 * x / d), .09, 1.7, 30), U(.2, .6))
+    x = U(.2, .4)
+    while x < d - .2:                                     # glouglous profonds, de plus en plus serrés
+        put(gur, x, bubble(U(110, 170), .16, 1.4, 16), U(.5, .8)); x += U(.22, .42) * (1 - .35 * x / d)
+    wh = np.sin(2 * np.pi * np.cumsum(480 + 60 * np.sin(2 * np.pi * .7 * t)) / SR) * .025 * np.clip(k * 2, 0, 1)
+    p = .35 * np.sin(2 * np.pi * np.cumsum(.4 + .8 * k) / SR)     # le remous tourne de plus en plus vite
+    gl, gr = pan_gains(p); m = swirl + throat
+    out = np.stack([m * gl, m * gr]); place(out, 0, gur + wh, 0)
+    return out * env(len(t), .3, .4)
+
+def r_slurp(e):
+    """dernières gorgées : alternance air / eau (bascule aléatoire), bulles qui montent, petit « plop » final"""
+    d = .8; t = tt(d); n = len(t); g = np.zeros(n); state, i = 0, 0
+    while i < n:
+        seg = int(U(.02, .07) * SR); g[i:i + seg] = state; state ^= 1; i += seg
+    g = lp(g, 120); fc = 400 + 900 * t / d; water = np.zeros(n)
+    for j in np.where(np.diff((g > .5).astype(int)) == 1)[0]: put(water, j / SR, bubble(fc[j] * U(.8, 1.2), .05, 2.2, 60), .6)
+    out = bp(noise(d), 1500, 6000) * .35 * (1 - g) + bp(noise(d), 300, 1500) * .4 * g + water
+    put(out, d - .09, bubble(600, .08, 3.0, 40), .8)
+    return out * env(n, .02, .08)
+
+def r_raclette(e):
+    """raclette : poussée humide de la vase, bulles qui gargouillent, couinement du caoutchouc en fin de course"""
+    d = min(.72, max(.35, (e.gap or 9) + .05)); t = tt(d)
+    sp = hump(t, d * .85, .8)
+    push = bp(noise(d), 120, 900) * (.6 + .4 * grain(d, 20, 5) * 1.5) * sp
+    sq = buf(d)
+    for x in poisson(d * .85, 25, 26): put(sq, x, bubble(U(150, 380), .06, U(1.3, 1.7), 50), U(.15, .4))
+    out = push * .9 + sq + bp(noise(d), 900, 3000) * sp * .12
+    tq = tt(.12); fq = U(300, 330) + 50 * tq / .12
+    put(out, d - .16, squeak(fq, .12, .03, (900, 3500)) * hump(tq, .12, .7), .45)
+    return out * env(len(t), .05, .08)
+
+def r_siphon(e):
+    """siphon : bulles de plus en plus graves, remous, gros glouglou et aspiration finale"""
+    d = 1.05; out = buf(d); x = 0.0; n = I(9, 13)
+    for k in range(n):
+        put(out, x, bubble(500 - 320 * k / n + U(-30, 30), U(.06, .1), U(1.3, 1.6), 30), U(.35, .8)); x += U(.04, .085)
+    t = tt(d); out += lp(noise(d), 600) * (.5 + .5 * np.sin(2 * np.pi * 5 * t)) * .35 * np.exp(-t * 2)
+    put(out, x + .02, bubble(150, .17, 1.5, 14))
+    put(out, x + .08, hp(noise(.1), 1500) * hump(tt(.1), .1), .18)
+    return out * env(len(out), .01, .1)
+
+def r_deboulonnage(e):
+    """n boulons (4) : couinement du filetage rouillé qui accélère, puis le boulon saute (ping)"""
+    n = int(e.n or 4); out = buf(.35 + .065 * n)
+    for k in range(n):
+        x = k * .065; t = tt(.06); f = U(850, 1000) * (1 + .4 * t / .06)
+        put(out, x, squeak(f, .1, .04, (1500, 5000)) * hump(t, .06, .6), .5)
+        put(out, x + .055, modal([U(3600, 4000), U(5900, 6300)], [60, 90], [1, .5], .12), .8)
+        put(out, x + .055, click(.002, 3000, 9000), .5)
+    return out
+
+def r_clang(e):
+    """coup de métal accordé (f) ; sous 300 Hz, pièce lourde et rouillée : plus mate, avec un coup sourd"""
+    f0 = e.f or 420; heavy = f0 < 300
+    out = clang_body(f0, .8 if heavy else 1.2, 2.2 if heavy else 1.0)
+    put(out, 0, click(.003, 2000, 8000), .8)
+    if heavy: put(out, 0, lp(noise(.2), 300) * expd(.2, 25), .8)
+    return out
+
+def r_grillage(e):
+    """grillage qui s'enroule : tintements serrés qui pulsent avec la rotation, frottement, poteaux"""
+    d = 1.0; out = buf(d)
+    for x in poisson(.75, lambda x: 60 * (1 + math.sin(2 * math.pi * 6 * x)) * (1 - x / .9), 130):
+        f = U(2500, 7000); put(out, x, modal([f, f * 1.6], [U(60, 120), 160], [1, .4], .03), U(.1, .6))
+    put(out, .6, clang_body(160, .7, 1.5), .22)
+    put(out, 0, bp(noise(.7), 600, 2500) * hump(tt(.7), .7), .15)
+    return pan_sweep(out, -.1, .45)
+
+def r_tole(e):
+    """tôle qui claque : choc, modes de tôle qui ondulent, petits rebonds qui claquettent"""
+    d = 1.2; out = buf(d); f0 = U(230, 300); t = tt(d)
+    sheet = modal([f0 * r for r in (1, 1.35, 1.83, 2.4, 3.1, 4.2, 5.6, 7.3)], [9, 11, 13, 16, 20, 26, 32, 40],
+                  [1, .8, .7, .5, .4, .3, .25, .2], d, jit=.01)
+    sheet *= 1 + .35 * np.sin(2 * np.pi * np.cumsum(11 - 4 * t) / SR) * np.exp(-t * 3)
+    put(out, 0, sheet, .5); put(out, 0, click(.004, 1200, 7000)); put(out, 0, lp(noise(.25), 200) * expd(.25, 15), .5)
+    for x, a in ((U(.08, .12), .4), (U(.17, .22), .2)):
+        put(out, x, click(.003, 1500, 8000), a); put(out, x, modal([f0 * 2.4, f0 * 4.2], [40, 60], [1, .6], .15), a * .5)
+    return out
+
+# ---------------------------------------------------------------- m2 : le bassin (11.6 -> 26 s)
+def r_grattoir(e):
+    """grattoir : frottement granuleux, broutage de la lame (stick-slip 60–85 Hz), éclats de peinture"""
+    d = min(.34, max(.18, (e.gap or 9) + .02)); t = tt(d)
+    gr = .4 + .6 * grain(d, 70, 8)
+    s = bp(noise(d), 1700, 7000) * gr * .8
+    ch = pulse(U(60, 85) * (1 + .08 * slow(d, 30)), .15)
+    s += bp(ch, 1000, 4500) * .5 + reson(ch, U(2600, 3300), 6) * .5
+    s += bp(noise(d), 500, 1600) * gr * .25 + lp(noise(d), 300) * .15
+    for k in range(10): put(s, U(0, d * .9), click(.002, 4000, 11000), U(.3, 1))
+    return s * hump(t, d, .5) * env(len(t), .02, .06)
+
+def r_pele(e):
+    """bande de peinture qui s'arrache : crépitement dense + « zip » de l'adhérence, clac de la frisure libérée"""
+    d = e.d or .5; t = tt(d); out = buf(d + .12); cr = buf(d)
+    for x in poisson(d - .03, lambda x: 500 + 900 * min(1, x / (d * .6)), 1450): put(cr, x, noise(U(.0005, .0015)), U(.2, 1))
+    cr = bp(cr, 1500, 6500) + .5 * bp(cr, 2500, 3500)
+    zp = bp(pulse(U(260, 340) * (1 + .3 * t / d) * (1 + .08 * slow(d, 50)), .2), 1200, 5000) * .12
+    put(out, 0, (cr + zp) * np.clip(t / .05, 0, 1))
+    put(out, d - .02, click(.006, 800, 5000), 1.4)
+    put(out, d - .01, bp(noise(.08), 600, 3000) * expd(.08, 40), .3)
+    return out
+
+def r_burin(e):
+    """burin : acier sur acier (ping bref), le mur encaisse, la céramique se fend (65 % des coups)"""
+    out = modal([U(3000, 3200), U(4550, 4750), U(7200, 7400), U(9700, 9900)], [70, 95, 130, 170], [.6, .4, .3, .15], .22)
+    put(out, 0, click(.003, 3000, 11000), 1.5)
+    put(out, 0, lp(noise(.06), 500) * expd(.06, 70), .3)
+    if RNG.uniform() < .65:
+        put(out, .002, bp(noise(.06), 1500, 8000) * expd(.06, 70), .6)
+        for k in range(2): put(out, U(.005, .015), click(.003, 2000, 9000), U(.4, .8))
+    return out
+
+def r_tesson(e):
+    """n tessons de carrelage qui tombent sur le béton : le gros morceau d'abord (tintement et rebond), puis les éclats,
+    de plus en plus petits (plus aigus, plus faibles), qui atterrissent presque ensemble (en 0,05 à 0,36 s selon n)"""
+    n = max(1, int(e.n or I(2, 4))); span = .05 + .022 * min(n, 14); out = buf(span + .45)
+    for k in range(n):
+        size = 1 / (1 + .35 * k)                              # les premiers morceaux sont les plus gros
+        x = 0.0 if k == 0 else span * U(0, 1) ** .8
+        f = U(2000, 3200) * (1 + .6 * (1 - size)); a = U(.6, 1) * size ** .6
+        put(out, x, modal([f, 2.7 * f, 5.1 * f], [60, 90, 140], [1, .45, .2], .18), a)
+        put(out, x, click(.002, 3000, 10000), .5 * a)
+        if size > .3 or RNG.uniform() < .3:                   # petit rebond
+            put(out, x + U(.03, .07), modal([f * U(1.02, 1.1), 2.7 * f], [80, 120], [1, .4], .1), a * U(.2, .4))
+        put(out, x, bp(noise(.05), 2000, 7000) * expd(.05, 60), .15 * a)
+    return out
+
+def r_truelle(e):
+    """truelle de rejointoiement : claque humide, raclement d'acier sur le mortier, petit ting"""
+    out = buf(.5); t1 = tt(.08)
+    slap = lp(noise(.08), 1400) * np.exp(-t1 * 50); slap[:N(.002)] *= np.linspace(0, 1, N(.002))
+    put(out, 0, slap)
+    for k in range(2): put(out, U(.01, .05), bubble(U(500, 900), .04, 1.6, 70), .3)
+    ds = .32; t = tt(ds); gr = .5 + .5 * grain(ds, 50)
+    put(out, .06, bp(noise(ds), 700, 4000) * gr * hump(t, ds, .8), .5)
+    put(out, .06, bp(noise(ds), 200, 700) * hump(t, ds), .25)
+    put(out, .38, modal([U(3300, 3500), U(5100, 5300)], [60, 90], [1, .4], .1), .18)
+    return out
+
+def r_enduit(e):
+    """lisseuse : longue glisse soyeuse (sans grain), corps du mortier, petite succion quand elle se lève"""
+    d = e.d or .62; t = tt(d); w = hump(t, d - .05, 1.2)
+    s = tvf(noise(d), band_gain(lambda tm: 1100 + 500 * np.sin(np.pi * np.clip(tm / d, 0, 1)), 1.1)) * w
+    s += bp(noise(d), 150, 600) * w * .3
+    return put(s, d - .07, pop_(), .45)
+
+def tile_click(f0):
+    """clic de carreau de céramique : clic net, modes inharmoniques courts, petit corps mat sur la colle"""
+    s = modal([f0, 2.32 * f0, 4.25 * f0], [90, 140, 220], [.5, .3, .15], .13, jit=.008)
+    put(s, 0, click(.002, 3000, 10000), 1.3)
+    s += modal([U(580, 660)], [60], [.3], .13)
+    return s + lp(noise(.13), 900) * expd(.13, 120) * .25
+def r_carreau(e):
+    """accord de n clics de carrelage (12 ms), de plus en plus large en stéréo au fil de la vague"""
+    n = max(1, int(e.n or 4)); out = st(.2); w = .15 + .4 * e.run_p
+    for k in range(n): place(out, U(0, .012) if k else 0, tile_click(U(2600, 3600)), U(-w, w), U(.6, 1))
+    return out
+def r_clic(e):
+    """un clic du domino mural (f), avec le 2e carreau de la colonne juste derrière"""
+    f = e.f or U(2600, 3400); out = buf(.18)
+    put(out, 0, tile_click(f * U(.985, 1.015)))
+    return put(out, U(.012, .018), tile_click(f * U(1.03, 1.08)), .35)
+
+def r_joint(e):
+    """taloche à joints : écrasement humide, couinement du caoutchouc, petite succion"""
+    d = min(.45, max(.22, (e.gap or 9) + .04)); t = tt(d)
+    s = bp(noise(d), 180, 1400) * (.5 + 2 * grain(d, 25, 6)) * env(len(t), .03, .1) * .7
+    dq = min(.2, d * .5); tq = tt(dq); fq = 700 + 400 * tq / dq
+    sq = np.sin(2 * np.pi * np.cumsum(fq) / SR) * (1 + .5 * np.sign(np.sin(2 * np.pi * 30 * tq)))
+    put(s, d * .35, bp(sq, 600, 3000) * hump(tq, dq, .8), .1)
+    return put(s, d - .06, pop_(), .4)
+
+def r_eponge(e):
+    """éponge : glissé mouillé, mousse qui crépite (micro-bulles), deux gouttes"""
+    d = min(.48, max(.25, (e.gap or 9) + .05)); t = tt(d); w = hump(t, d, 1.2)
+    s = bp(noise(d), 500, 3500) * w * .7 + lp(noise(d), 700) * .3 * w
+    for x in poisson(d, lambda x: 220 * math.sin(math.pi * x / d), 220): put(s, x, bubble(U(1800, 4500), .012, 1.4, 300), U(.05, .25))
+    out = buf(d + .25); put(out, 0, s)
+    put(out, d + U(.02, .06), drip(), .35); put(out, d + U(.1, .18), drip(), .25)
+    return out
+
+def r_essorage(e):
+    """essorage : l'éponge crisse et mousse, puis le filet d'eau tombe dans le seau"""
+    out = buf(1.2); t = tt(.22)
+    sq = bp(noise(.22), 300, 1500) * (1 + np.sin(2 * np.pi * 12 * t)) * hump(t, .22, .6)
+    for x in poisson(.22, 300, 300): put(sq, x, bubble(U(800, 2500), .015, 1.5, 200), U(.1, .4))
+    put(out, 0, sq, .8)
+    d = .85; t = tt(d)
+    tr = bp(noise(d), 600, 4000) * np.exp(-t * 2.5) * np.clip(t / .05, 0, 1) * .35
+    for x in poisson(d, lambda x: 25 * math.exp(-x * 2.5) + 3, 28): put(tr, x, drip(U(900, 2200)), U(.3, .7))
+    tr += modal([620, 1230], [25, 35], [.1, .05], d)
+    return put(out, .15, tr)
+
+def r_couic(e):
+    """propre qui couine : deux frottements stick-slip 650 -> 900 Hz"""
+    out = buf(.5)
+    for t0 in (0, .22):
+        d = .17; t = tt(d); f = (650 + 250 * t / d) * (1 + .03 * RNG.standard_normal(len(t)))
+        g = bp(pulse(f, .12), 1200, 5000) * hump(t, d, .7)
+        put(out, t0, g, 1 if t0 == 0 else .85)
+    return out
+
+def r_ting(e):
+    """étincelle de propreté : trois éclats brefs inharmoniques autour de f, halo aigu, souffle d'air"""
+    f = e.f or 2637; d = .9; out = buf(d)
+    for k, r in enumerate((1, 1.23, 1.61)):
+        tq = tt(.25); g = np.sin(2 * np.pi * f * r * U(.99, 1.01) * tq) * np.exp(-tq * 18) * (1 + .3 * np.sin(2 * np.pi * 30 * tq))
+        put(out, .035 * k, g, .5)
+    out += modal([f * r for r in (1.59, 2.38, 3.17, 4.0)], [6, 8, 10, 14], [.4, .25, .15, .1], d) * .2
+    t = tt(d); out += hp(noise(d), 6000) * np.exp(-t * 6) * np.clip(t / .03, 0, 1) * .05
+    return out
+
+# ---------------------------------------------------------------- m3 : les abords et l'eau (26 -> 34.6 s)
+def r_feuilles(e):
+    """râteau dans les feuilles sèches : dents qui grattent, craquements denses, froissement"""
+    d = .55; t = tt(d); cr = buf(d)
+    for x in poisson(d, lambda x: 250 + 300 * math.sin(math.pi * x / d), 560): put(cr, x, noise(U(.001, .004)), U(0, 1) ** 2)
+    tines = bp(noise(d), 1500, 6000) * (.5 + .5 * np.abs(np.sin(2 * np.pi * U(40, 80) * t))) * .3
+    out = tines + bp(cr, 2000, 9000) * 1.2 + lp(noise(d), 900) * .2
+    return out * env(len(t), .03, .15) * hump(t, d, .3)
+
+def r_souffle(e):
+    """tas de feuilles qui s'envolent : fwoosh large qui s'assombrit, craquements qui s'éclaircissent"""
+    d = .9; t = tt(d); out = st(d)
+    sw = np.clip(t / .06, 0, 1) * np.exp(-np.maximum(t - .06, 0) / .2)
+    for c in range(2):
+        wh = tvf(noise(d), band_gain(lambda tm: 1500 - 900 * np.clip(tm / .5, 0, 1), .9)) * sw
+        cr = buf(d)
+        for x in poisson(.7, lambda x: 120 * math.exp(-x * 4), 120): put(cr, x, noise(U(.001, .003)), U(0, 1) ** 2)
+        out[c] = wh * .8 + bp(cr, 2000, 8000)
+    return out
+
+def r_beton(e):
+    """vieille dalle de béton qui casse : craquements serrés, corps de pierre, coup sourd, miettes"""
+    out = buf(.6)
+    for k in range(I(6, 10)): put(out, U(0, .06) if k else 0, click(U(.003, .01), 800, 6000), U(.4, 1.2))
+    put(out, 0, modal([U(170, 190), U(280, 300), U(460, 480), U(700, 760)], [35, 50, 70, 90], [.8, .5, .3, .2], .4))
+    put(out, 0, lp(noise(.15), 250) * expd(.15, 25), .7)
+    gr = lp(noise(.45), 2500) * expd(.45, 9) * .4
+    for x in poisson(.4, lambda x: 60 * math.exp(-x * 6), 60): put(gr, x, modal([U(1500, 4000)], [250], [1], .02), U(.1, .4))
+    return put(out, .03, gr)
+
+def r_dalle(e):
+    """dalle de pierre qui se pose (f) : modes de pierre, contact granuleux, toc médium, petit calage"""
+    f = (e.f or U(300, 500)) * U(.985, 1.015)
+    s = modal([f, 1.58 * f, 2.21 * f, 3.4 * f, 4.9 * f], [30, 42, 60, 85, 120], [1, .5, .35, .2, .1], .5)
+    s[:N(.08)] += bp(noise(.08), 1000, 4000) * expd(.08, 50) * .5
+    s[:N(.03)] += bp(noise(.03), 600, 2500) * expd(.03, 120) * .4
+    out = buf(.6); put(out, 0, s)
+    return put(out, .045, s[:N(.2)], .3 if e.run_n < 5 else .1)
+
+def r_echelle(e):
+    """échelle chromée : tube qui tinte deux fois, puis le verrou s'enclenche"""
+    out = buf(1.0)
+    tube = lambda: modal([U(1220, 1260), U(3350, 3410), U(6570, 6650)], [15, 22, 35], [.6, .35, .2], .8)
+    put(out, 0, tube()); put(out, 0, click(.003, 2000, 9000), .8); put(out, .06, tube(), .5)
+    put(out, .3, click(.004, 1500, 6000)); put(out, .3, modal([2100, 3300], [120, 160], [.4, .2], .06))
+    return out
+
+def r_galets(e):
+    """lit : versement de galets (grains de pierre, quelques gros clacs, souffle granuleux), large en stéréo"""
+    d = e.d or 1.2; dt = d + .3; out = st(dt)
+    for x in poisson(d, lambda x: 420 * max(0.0, math.sin(math.pi * x / d)) ** 1.5, 420):
+        f = U(1500, 5500) * (1 - .25 * x / d); place(out, x, modal([f, 2.4 * f], [180, 260], [1, .5], .03), U(-.45, .45), U(.05, .3))
+    for k in range(16):
+        f = U(900, 1400); place(out, U(0, d), modal([f, 2.1 * f], [70, 110], [1, .4], .08), U(-.3, .3), .35)
+    t = tt(dt); prof = np.clip(np.sin(np.pi * t / d), 0, 1) ** 1.5 * (t < d)
+    for c in range(2): out[c] += (bp(noise(dt), 1500, 7000) * .12 + lp(noise(dt), 300) * .15) * prof
+    return out
+
+def r_robinet(e):
+    """vanne : grincement qui monte, clac de la vanne, le cuivre résonne, l'air siffle"""
+    out = buf(.9); t = tt(.35)
+    put(out, 0, squeak(180 + 60 * t / .35, .12, .03, (600, 3000)) * hump(t, .35, .6), .35)
+    put(out, .35, modal([240, 610, 1450], [40, 70, 110], [.6, .3, .15], .3)); put(out, .35, click(.004, 1000, 5000), .7)
+    put(out, .36, modal([U(780, 820), U(2050, 2150)], [20, 30], [.2, .1], .5))
+    return put(out, .38, hp(noise(.18), 2000) * hump(tt(.18), .18), .15)
+
+def r_remplissage(e):
+    """lit : remplissage. Éclaboussures sur le carrelage sec au début, puis jet qui plonge dans l'eau avec un nuage
+    de bulles fines ; résonance stylisée et discrète qui monte avec le niveau (250 -> 1100 Hz, comme waterLevel)"""
+    d = e.d or 3.6; t = tt(d); k = t / d
+    fc = lambda tm: 250 * (1100 / 250) ** (sstep(np.asarray(tm) / d) ** .8)
+    wet = np.clip(k / .25, 0, 1)
+    stream = bp(noise(d), 300, 6000) * (.7 + .6 * grain(d, 40, 5))
+    splat = buf(d)
+    for x in poisson(d * .32, lambda x: 420 * max(0.0, 1 - x / (d * .3)), 430): put(splat, x, click(U(.001, .003), 1500, 9000), U(.1, .6))
+    plunge = bp(noise(d), 150, 1200) * (.6 + .8 * grain(d, 15, 4))
+    dry = stream * .5 * (1 - .4 * wet) + splat * .8 + plunge * .7 * wet
+    res = tvf(dry, band_gain(fc, .2)) + .35 * tvf(dry, band_gain(lambda tm: 2 * fc(tm), .18))
+    bub = buf(d)
+    for x in poisson(d, 26, 27): put(bub, x, bubble(float(fc(x)) * U(.8, 1.3), .06, 1.6, 45), U(.05, .2) * min(1, x / (d * .25)))
+    for x in poisson(d, lambda x: 150 * min(1.0, x / (d * .25)), 151):        # bulles fines du jet (1–5 mm : 0,5–2,5 kHz)
+        put(bub, x, bubble(500 * 5 ** U(0, 1) * (1 + .25 * x / d), U(.025, .05), U(1.1, 1.3), U(60, 90)), U(.03, .14))
+    mono = lp(dry, 7000) * .8 + res * 1.1 + bub
+    put(mono, 0, lp(noise(.35), 2500) * expd(.35, 8), 1.3)              # premier jet
+    mono *= env(len(t), .03, .45)
+    side = (bp(noise(d), 400, 5000) * .25 * wet) * env(len(t), .03, .45)  # le clapot s'élargit quand le bassin se remplit
+    gl, gr = pan_gains(-.2)
+    return np.stack([mono * gl + side, mono * gr - side])
+
+def r_clapotis(e):
+    """clapotis : 3–4 vagues douces contre les parois, de plus en plus faibles, petites bulles"""
+    out = buf(1.3); x = 0.0
+    for k in range(I(3, 4)):
+        sd = .45; t = tt(sd)
+        sl = reson(bp(noise(sd), 200, 1500), U(450, 700), 2.5) * np.clip(t / .12, 0, 1) * np.exp(-np.maximum(t - .12, 0) / .12)
+        put(out, x, sl, .8 * .7 ** k); put(out, x + .1, click(.003, 800, 3000), .2 * .7 ** k)
+        for j in range(2): put(out, x + U(.08, .25), bubble(U(400, 900), .05, 1.5, 60), U(.1, .3) * .7 ** k)
+        x += U(.3, .4)
+    return out
+
+# ---------------------------------------------------------------- m4 : sauna et poêle (34.6 -> 47.6 s)
+def r_poutre(e):
+    """berceau lourd qui tombe : thunk de bois grave, le sol encaisse, petit rebond"""
+    out = buf(.8)
+    put(out, 0, wood(U(118, 135), .55, .6, 1.8)); put(out, 0, lp(noise(.25), 160) * expd(.25, 14), .6)
+    return put(out, U(.16, .19), wood(U(140, 160), .3, .5, .8), .25)
+
+def r_douve(e):
+    """douve qui s'emboîte (f) : claquement dans la rainure puis toc de bois franc amorti, légèrement désaccordé
+    (des douves, pas une gamme) ; le fût résonne de plus en plus à mesure qu'il se ferme"""
+    f = (e.f or 392) * U(.975, 1.025); d = .3; out = buf(d + .02)
+    put(out, 0, click(.004, 1500, 6500), 1.1)
+    kn = modal([f, 2.31 * f, 3.9 * f, 5.7 * f], [40, 62, 90, 125], [1, .45, .3, .15], d) + lp(noise(d), 380) * expd(d, 45) * .45
+    put(out, .012, kn); put(out, .012, bp(noise(.02), 800, 3000) * expd(.02, 150), .3)
+    return put(out, .012, modal([U(165, 185), U(390, 420)], [40, 55], [1, .4], d), .25 * e.run_p)
+
+def r_cle(e):
+    """COUP HÉROS : la douve-clé claque, tout le tonneau tonne (boum grave saturé doux + modes du fût),
+    les douves se tassent en petits tocs"""
+    d = 1.1; out = buf(d); f = e.f or 1046.5
+    put(out, 0, click(.006, 1200, 9000), 2.4); put(out, .0008, click(.003, 2500, 12000), 1.4)
+    put(out, .006, modal([f, 2.31 * f, 3.9 * f], [28, 45, 70], [1, .45, .25], .45, jit=.01), .8)
+    boom = modal([95, 150, 232, 340, 470], [16, 26, 34, 45, 60], [.8, .45, .35, .25, .15], d)
+    put(out, .004, np.tanh(1.6 * boom), 1.3)
+    put(out, 0, lp(noise(.3), 260) * expd(.3, 16), .9)
+    for k in range(5): put(out, U(.04, .16), wood(U(500, 900), .08, 1.0, .2), U(.12, .3))
+    return out
+
+def r_toc(e):
+    """petit toc de bois (f facultatif)"""
+    return wood(e.f or U(600, 800), .2, 1.2, .3)
+
+def r_cliquet(e):
+    """sangle à cliquet : n coups de levier (3 dents chacun), le cliquet retombe, la sangle se tend, verrou final"""
+    n = int(e.n or 6); out = buf(.7 + .02 * n); x, gap = 0.0, .055
+    for k in range(n):
+        for dx, a in ((0, .5), (.011, .7), (.019, 1.0)):
+            g = modal([3600 * U(.97, 1.03) * (1 + .03 * k), 5300], [250, 300], [.4, .2], .03)
+            put(out, x + dx, put(g, 0, click(.002, 2500, 9000)), a)
+        put(out, x + .027, click(.0015, 4000, 10000), .35); put(out, x, bp(noise(.03), 300, 1200) * expd(.03, 90), .2)
+        x += gap; gap *= .93
+    lock = modal([1900, 2850], [80, 100], [.5, .3], .12); put(lock, 0, click(.004, 1500, 7000), 1.6)
+    return put(out, x + .03, lock)
+
+def r_vitre(e):
+    """vitre posée : tintement de verre, petit coup sourd"""
+    out = modal([U(2100, 2300), U(3400, 3500), U(5100, 5300), U(7000, 7200)], [22, 30, 40, 55], [.6, .45, .35, .25], .6)
+    put(out, 0, click(.002, 3000, 10000), .7)
+    return out + lp(noise(.6), 250) * expd(.6, 30) * .35
+
+def r_loquet(e):
+    """loquet : la barre frappe la gâche, clic qui s'enclenche, la porte en bois"""
+    out = buf(.5)
+    put(out, 0, click(.004, 1500, 6000)); put(out, 0, modal([1450, 2900, 4700], [70, 110, 140], [.4, .2, .1], .1))
+    put(out, .035, click(.003, 2000, 8000), .7); put(out, .035, modal([1900, 3100], [90, 120], [.3, .15], .08))
+    return put(out, .03, wood(U(170, 200), .3, .5, 1.0), .35)
+
+def r_scotch(e):
+    """film de protection arraché : crépitement qui accélère, « zip » de l'adhésif, le film se libère et flotte"""
+    d = e.d or .55; t = tt(d); out = buf(d + .3); sp = np.clip(t / (d * .8), 0, 1)
+    cr = buf(d)
+    for x in poisson(d * .92, lambda x: 300 + 1500 * min(1, x / (d * .8)), 1850): put(cr, x, noise(U(.0004, .0012)), U(.15, 1))
+    cr = bp(cr, 1500, 9000) * (.5 + .6 * sp)
+    zp = bp(pulse((380 + 380 * sp) * (1 + .12 * slow(d, 45)), .25), 1200, 6000) * .18 * (.3 + .7 * sp)
+    put(out, 0, (cr + zp) * np.clip(t / .04, 0, 1))
+    x = d - .02; put(out, x, bp(noise(.02), 1000, 7000) * expd(.02, 120), .9)
+    for k in range(3): put(out, x + .03 + .04 * k, lp(noise(.03), 2500) * expd(.03, 90), .35 * .6 ** k)
+    for xx in poisson(.18, 60, 61): put(out, x + .02 + xx, click(U(.001, .003), 2000, 8000), U(.1, .5))
+    return out
+
+def r_ponceuse(e):
+    """lit : ponceuse orbitale. Moteur qui monte et redescend, bourdonnement de l'orbite, papier de verre
+    modulé par le zigzag (1,6 Hz), grains de sciure"""
+    d = e.d or 2.6; t = tt(d)
+    up = 1 - np.exp(-t / .07); dn = np.clip((t - (d - .35)) / .35, 0, 1)
+    contact = np.clip(t / .25, 0, 1) * (1 - dn)
+    zig = np.abs(np.cos(2 * np.pi * 1.6 * (t - .05)))                 # appui qui suit le zigzag (1,6 Hz)
+    f = (40 + 168 * up) * (1 - .72 * dn) * (1 + .01 * np.sin(2 * np.pi * 13 * t) - .025 * contact * zig + .01 * slow(d, 4))
+    s = saw(f); mot = bp(s, 150, 3000) * .16 + reson(s, 1100, 3) * .07
+    orb = bp(noise(d), 800, 5000) * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(f * .95) / SR)) * .3
+    sand = bp(noise(d), 1800, 7000) * (.45 + .55 * zig) * (.8 + .2 * grain(d, 40, 4)) * contact * .5
+    pad = lp(noise(d), 250) * (.6 + .4 * zig) * contact * .12             # le patin sur les lames
+    gr = buf(d)
+    for x in poisson(d, 110, 111): put(gr, x, click(.0015, 3000, 10000), U(.05, .3))
+    return (mot + orb + sand + pad + gr * contact) * env(len(t), .06, .25)
+
+def r_huile(e):
+    """chiffon huilé : glissé gras et doux, petit voile aigu"""
+    d = min(.4, max(.2, (e.gap or 9) + .05)); t = tt(d); w = hump(t, d, 1.5)
+    s = bp(noise(d), 300, 2500) * w * .6 + bp(noise(d), 3000, 7000) * w * .08
+    return s + reson(bp(noise(d), 400, 1500), U(700, 900), 4) * w * .15
+
+def r_fonte(e):
+    """COUP HÉROS 2 : le poêle en fonte atterrit. Clonk massif (modes denses de fonte), le sol encaisse,
+    la porte et le couvercle claquettent, petit rebond"""
+    d = 1.4; out = buf(d)
+    put(out, 0, click(.006, 1000, 8000), 2.0); put(out, .0005, click(.003, 2500, 11000))
+    body = modal([U(205, 215), U(340, 350), U(515, 530), U(755, 770), U(1120, 1140), U(1570, 1600), U(2330, 2370)],
+                 [8, 10, 13, 17, 22, 28, 36], [1, .8, .65, .5, .4, .3, .2], d)
+    put(out, .001, body, .9); put(out, 0, wood(U(95, 110), .5, .4, 2.0), .9); put(out, 0, lp(noise(.35), 180) * expd(.35, 12))
+    for k in range(7):
+        x = U(.03, .09) if k < 5 else U(.15, .3)
+        put(out, x, modal([U(1700, 1900), U(2600, 2800), U(4100, 4300)], [90, 120, 150], [1, .6, .3], .08), U(.25, .55))
+        put(out, x, click(.002, 2000, 8000), .3)
+    return put(out, U(.15, .18), body[:N(.4)], .25)
+
+def r_tuyau_cuivre(e):
+    """tuyau de cuivre qui s'emboîte : tintement clair, petit tic de calage"""
+    out = modal([U(1820, 1880), U(4350, 4450), U(7700, 7900)], [25, 40, 60], [.5, .3, .15], .45)
+    put(out, 0, click(.003, 2000, 8000)); put(out, .04, click(.002, 3000, 9000), .4)
+    return put(out, .04, modal([U(2600, 2800)], [90], [.2], .06))
+
+def stone_clack(f):
+    s = modal([f, 2.1 * f, 3.6 * f, 5.3 * f], [60, 90, 120, 160], [1, .5, .3, .15], .14, jit=.01)
+    return put(s, 0, click(.0025, 1500, 9000))
+def r_pierre(e):
+    """pierre de sauna dans le panier métal (f) : clac sec de pierre, parfois double, le panier sonne ; n pierres"""
+    n = int(e.n or 1); out = buf(.3 + .09 * n); x = 0.0
+    for k in range(n):
+        f = e.f * U(.98, 1.02) if (e.f and n == 1) else U(700, 1500)
+        put(out, x, stone_clack(f))
+        if RNG.uniform() < .35: put(out, x + .015, stone_clack(f * U(1.05, 1.3)), .4)
+        put(out, x, modal([U(1380, 1420), U(2330, 2370)], [40, 60], [.15, .08], .3)); x += U(.05, .09)
+    return out
+
+def r_hache(e):
+    """bûche fendue : élan (fwip montant, 85 ms avant l'impact), le fer mord, corps de la bûche, fibres qui craquent"""
+    pre = .085; out = buf(pre + .75); t = tt(pre)
+    put(out, 0, tvf(noise(pre), band_gain(lambda tm: 600 + 2400 * np.clip(tm / pre, 0, 1), .8)) * (t / pre) ** 2, .35)
+    put(out, pre, click(.004, 1200, 8000), 1.8)
+    put(out, pre, modal([U(1750, 1850), U(2900, 3000), U(4250, 4350)], [35, 50, 70], [1, .7, .5], .3), .35)
+    put(out, pre, wood(U(100, 110), .45, .7, 2.2), 1.2)
+    for k in range(10): put(out, pre + .04 + U(0, .08), click(U(.002, .006), 800, 6000), U(.4, 1.0))
+    put(out, pre + .05, bp(noise(.12), 700, 4000) * expd(.12, 30), .35)
+    return out, pre
+
+def r_buche(e):
+    """bûche qui tombe dans le foyer : clonk de bois, la fonte résonne un peu"""
+    out = buf(.45); put(out, 0, wood(U(330, 520), .3, 1.3, .7), 1.1)
+    return put(out, .002, modal([U(380, 420), U(880, 940), U(1500, 1600)], [20, 28, 36], [.25, .15, .08], .35))
+
+def r_porte_fonte(e):
+    """porte du poêle : clank de fonte puis clic du loquet"""
+    out = buf(.9); put(out, 0, clang_body(U(320, 340), .7, 1.6), .6); put(out, 0, click(.004, 1000, 6000), .9)
+    put(out, .06, click(.003, 2000, 8000), .7); return put(out, .06, modal([U(1900, 2000), 3100], [90, 120], [.4, .2], .08))
+
+def r_allumette(e):
+    """allumette : frottement granuleux sur le frottoir, la flamme s'embrase (fwoomp), petits crépitements"""
+    out = buf(.9); t = tt(.13)
+    scr = bp(noise(.13), 2000, 9000) * (.4 + .6 * grain(.13, 90, 8)) * env(len(t), .01, .04)
+    for x in poisson(.12, 220, 221): put(scr, x, click(.001, 3000, 10000), U(.2, .8))
+    put(out, 0, scr, .9)
+    t2 = tt(.65); fl = (bp(noise(.65), 500, 6000) * .5 + lp(noise(.65), 2500)) * np.minimum(t2 / .04, 1) * np.exp(-np.maximum(t2 - .04, 0) * 6)
+    put(out, .1, fl, .7); put(out, .1, lp(noise(.4), 400) * expd(.4, 9), .6)
+    for x in poisson(.4, 12, 13): put(out, .15 + x, click(.002, 1500, 6000), U(.1, .3))
+    return out
+
+def r_vapeur(e):
+    """eau sur les pierres brûlantes : éclaboussure, petites explosions, grésillement qui s'éteint, souffle de vapeur"""
+    d = 2.0; t = tt(d); s = buf(d)
+    for x in poisson(d, lambda x: 3000 * math.exp(-x * 1.6) + 150, 3200): put(s, x, hp(noise(.0015), 3000), U(0, 1) ** 2)
+    s = bp(s, 2500, 10000) * .35
+    hiss = hp(noise(d), 2500) * np.exp(-t * 1.5) * (1 - np.exp(-t * 40)) * .3
+    whoosh = bp(noise(d), 200, 1200) * np.sin(np.pi * np.clip(t / .9, 0, 1)) * .3
+    out = s + lp(hiss, 10000) + whoosh
+    put(out, 0, bp(noise(.2), 300, 3000) * expd(.2, 25), .8)
+    for x in poisson(.3, 25, 26): put(out, x, click(U(.002, .005), 1200, 7000), U(.3, .8))
+    return lp(out, 9000) * env(len(t), .005, .3)
+
+def r_feu(e):
+    """lit jusqu'à la fin : feu de bois dans le poêle. Embrasement (fwoomp), grondement qui respire,
+    crépitements par bouffées, quelques éclats de sève ; étouffé par la fonte (passe-bas 7 kHz)"""
+    d = e.d or 10.0; t = tt(d)
+    grow = np.clip(t / 1.5, 0, 1) ** .7
+    roar = lp(noise(d), 220) * (.75 + .25 * slow(d, 1.5)) * .3 + bp(noise(d), 300, 900) * (.6 + .4 * slow(d, .8)) * .1
+    cr = buf(d); dens = np.exp(.9 * slow(d, .7))                  # densité des crépitements, par bouffées
+    for x in poisson(d, lambda x: 10 * dens[min(len(dens) - 1, int(x * SR))], 60):
+        put(cr, x, bp(noise(U(.001, .006)), 1500, 8000), U(0, 1) ** 2 * 1.6)
+        if RNG.uniform() < .2: put(cr, x + U(.003, .008), click(.002, 2000, 7000), U(.2, .6))
+    for x in poisson(d, .8, .81): put(cr, x, wood(U(600, 1200), .06, 1.5, .2), U(.3, .6))
+    for x in poisson(d, .25, .26): put(cr, x, bp(noise(.15), 3000, 7000) * hump(tt(.15), .15), .05)
+    out = (roar + lp(cr, 7000)) * grow
+    put(out, 0, lp(noise(.6), 400) * hump(tt(.6), .6, .5) * np.exp(-tt(.6) * 3), 1.2)
+    return out * env(len(t), .02, .05)
+
+# ---------------------------------------------------------------- m5 : la nuit (47.6 -> 62.5 s)
+def r_serviette(e):
+    """serviette roulée qui tombe sur le banc : flump de tissu, petit froissement, le banc"""
+    d = .26; t = tt(d); out = lp(noise(d), 700) * env(len(t), .01, .14)
+    out += bp(noise(d), 1500, 5000) * env(len(t), .005, .1) * .1
+    return put(out, .005, wood(U(220, 260), .2, .3, .6), .12)
+
+def r_boule(e):
+    """boule de Noël en verre (f) accrochée : les aiguilles frôlent la boule, petit « tink » de verre fin, bref et
+    un peu faux (modes dédoublés qui battent, désaccord de ±2,5 %) : un objet qui tinte, pas une note de glockenspiel"""
+    f = (e.f or U(1568, 3136)) * U(.975, 1.025); d = .35; out = buf(d + .03)
+    put(out, 0, bp(noise(.05), 2500, 8000) * hump(tt(.05), .05), .1)                 # aiguilles
+    g = modal([f, f * 1.006, 2.71 * f, 2.71 * f * .996, 5.1 * f], [34, 38, 52, 56, 75], [.55, .45, .25, .2, .12], d)
+    put(g, 0, click(.0012, 4000, 12000), .35)
+    return put(out, .03, g)
+
+def r_etoile(e):
+    """étoile qui s'allume : pluie de petits éclats qui montent, puis scintillement granuleux qui s'éteint (pas de
+    nappe tenue : rien qui sonne comme un accord), souffle d'air"""
+    d = 1.2; out = buf(d); t = tt(d)
+    for k in range(25):                                   # éclats qui montent (0 -> 0,6 s)
+        x = .6 * (k / 25) ** 1.2 + U(0, .02); f = U(5000, 7000) + 3500 * k / 25 * U(.8, 1.1); tp = tt(.12)
+        put(out, x, np.sin(2 * np.pi * f * tp) * np.exp(-tp * 45), U(.15, .35))
+    for x in poisson(d - .15, lambda x: 70 * math.exp(-max(0.0, x - .5) * 3), 71):   # scintillement qui s'éteint
+        tp = tt(.06); put(out, x, np.sin(2 * np.pi * U(4500, 10000) * tp) * np.exp(-tp * 70), U(.04, .14))
+    return out + hp(noise(d), 6000) * hump(t, d, 2) * .04
+
+def r_lanterne(e):
+    """lanterne posée : verre, anse qui cliquette, socle sur le bois"""
+    out = buf(.5)
+    put(out, 0, modal([U(2800, 3200), U(4500, 4800), U(6700, 7100)], [25, 33, 45], [.6, .4, .25], .4), .45)
+    put(out, .003, modal([U(2150, 2250), U(3250, 3350)], [70, 90], [.25, .12], .15))
+    put(out, 0, wood(U(600, 760), .2, 1.0, .4), .35)
+    return put(out, 0, click(.002, 2500, 9000), .4)
+
+def jingle(out, t0, a=1.0):
+    """grelot secoué : la bille frappe la coque 3 à 5 fois en 50 ms"""
+    for j in range(I(3, 5)):
+        x = t0 + U(0, .05)
+        put(out, x, modal([U(2850, 2950), U(4450, 4600), U(6900, 7000), U(8800, 9200)], [12, 18, 25, 32], [.3, .2, .1, .06], .5), a * U(.4, 1))
+        put(out, x, click(.0015, 4000, 11000), a * .2)
+def r_couronne(e):
+    """couronne accrochée : aiguilles de sapin qui froissent, grelot secoué deux fois"""
+    out = buf(.9); t = tt(.32); ru = bp(noise(.32), 2000, 8000) * hump(t, .32) * .15
+    for x in poisson(.3, 130, 131): put(ru, x, click(.0015, 2500, 9000), U(.1, .5))
+    put(out, 0, ru); jingle(out, .05, .8); jingle(out, .17, .55)
+    return out
+
+def r_clips(e):
+    """n clips de plastique (8) qui s'enclenchent le long du fil, de gauche à droite"""
+    n = int(e.n or 8); out = st(.06 * n + .1)
+    for k in range(n):
+        g = buf(.03); put(g, 0, click(.003, 2500, 9000), .6); put(g, .004, click(.002, 3000, 10000), .8)
+        put(g, .004, modal([U(2000, 2600)], [180], [.4], .02))
+        place(out, .05 * k, g, -.5 + 1.1 * k / max(1, n - 1), U(.7, 1))
+    return out
+
+def bulb_pop():
+    d = .04; t = tt(d); f = U(600, 800) * (1 + 1.2 * t / d)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 80) * (1 - np.exp(-t * 3000))
+    return put(s, 0, click(.0015, 2500, 8000), .3)
+def r_pop(e):
+    """ampoule qui s'accroche : petit « pok » ; avec n, n ampoules le long du fil en 0,4 s"""
+    n = int(e.n or 1)
+    if n <= 1: return bulb_pop()
+    out = st(.6)
+    for k in range(n): place(out, .4 * k / (n - 1) + U(0, .006), bulb_pop(), -.55 + 1.1 * k / (n - 1), U(.7, 1))
+    return out
+
+TUBES = (1046.5, 1174.7, 1396.9, 1568.0, 1760.0)          # carillon à vent : do6 ré6 fa6 sol6 la6
+def chime(f, a):
+    d = 3.2; t = tt(d); s = np.zeros(len(t))
+    for r, k, amp in ((1, 1.8, 1), (2.76, 3, .4), (5.4, 5, .2), (8.93, 8, .08)):
+        for det in (-.0015, .0015):                          # modes dédoublés : légers battements
+            if f * r < NY - 800: s += amp * .5 * np.sin(2 * np.pi * f * r * (1 + det) * t) * np.exp(-t * k)
+    return put(s, 0, click(.0015, 3000, 10000), .15) * a
+def r_carillon(e):
+    """carillon à vent : n coups au hasard (6 = cascade de pose en 0,9 s ; 1–2 = un souffle la nuit)"""
+    n = int(e.n or 6); spread = .9 if n > 2 else .5 * (n - 1); out = buf(spread + 3.3)
+    for k in range(n): put(out, U(0, spread) if k else 0, chime(TUBES[I(0, 4)], U(.4, 1) if k else 1))
+    return out
+
+def r_projecteur(e):
+    """projecteurs de la piscine : clac du relais, ronronnement 100 Hz qui gonfle puis se pose, scintillement qui monte"""
+    d = 1.5; out = buf(d); t = tt(d)
+    put(out, 0, modal([140, 320, 650], [40, 60, 80], [.6, .3, .15], .3)); put(out, 0, click(.003, 1500, 5000), .9)
+    he = np.clip(t / .5, 0, 1) * (1 - .5 * np.clip((t - .5) / .6, 0, 1)) * env(len(t), .01, .4)
+    hum = sum(a * np.sin(2 * np.pi * 100 * h * t) for h, a in ((1, 1), (2, .5), (3, .3), (4, .2), (5, .12)))
+    out += lp(hum, 700) * he * .035
+    return out + tvf(noise(d), band_gain(lambda tm: 2500 + 3500 * np.clip(tm / .8, 0, 1), .6)) * hump(t, d * .9, 1.5) * .1
+
+def r_meche(e):
+    """mèche de bougie qui prend : petit fff, souffle, deux ou trois crépitements (très discret)"""
+    out = buf(.5); t = tt(.3)
+    put(out, 0, bp(noise(.3), 800, 6000) * env(len(t), .005, .15), .3); put(out, 0, lp(noise(.3), 400) * expd(.3, 8), .25)
+    for k in range(I(2, 3)): put(out, U(.02, .25), click(.002, 1500, 6000), U(.2, .5))
+    return out
+
+def r_guirlande(e):
+    """guirlande qui s'allume : n petits tintements de verre (13) en cascade de gauche à droite"""
+    n = int(e.n or 13); out = st(.8)
+    for k in range(n):
+        f = U(3000, 3800); g = modal([f, 2.6 * f], [90, 130], [1, .3], .08); put(g, 0, click(.001, 4000, 10000), .2)
+        place(out, .5 * k / max(1, n - 1), g, -.6 + 1.2 * k / max(1, n - 1), U(.7, 1))
+    return out
+
+def r_interrupteur(e):
+    """interrupteur : clac en deux temps, petit boîtier plastique"""
+    out = buf(.12); put(out, 0, click(.004, 1500, 7000), 1.2); put(out, .018, click(.003, 2000, 8000), .6)
+    return put(out, 0, modal([2400, 1200], [150, 90], [.3, .2], .08))
+
+def r_bulles(e):
+    """lit jusqu'à la fin : bain bouillonnant. Démarrage de la pompe et ruée d'eau, puis grondement des jets,
+    bulles denses partout, petites bulles qui éclatent en surface, mousse"""
+    d = e.d or 8.0; t = tt(d); out = st(d)
+    for c in range(2):
+        out[c] = lp(noise(d), 300) * .25 * (.8 + .2 * np.sin(2 * np.pi * .5 * t + c)) + hp(noise(d), 3000) * .015 * (1 + .5 * slow(d, 3))
+    for x in poisson(d, 40, 41): place(out, x, bubble(U(300, 1100), .05, 1.8, 60), U(-.5, .5), U(.05, .25))
+    for x in poisson(d, 10, 11): place(out, x, drip(U(1500, 3000)), U(-.6, .6), .3)
+    tp = tt(.8); pump = lp(saw(25 + 23 * np.clip(tp / .6, 0, 1)), 500) * hump(tp, .8, .7) * .3
+    rush = lp(noise(1.2), 1200) * np.clip(tt(1.2) / .25, 0, 1) * np.exp(-np.maximum(tt(1.2) - .25, 0) * 2.5) * .5
+    place(out, 0, pump, 0); place(out, 0, rush, 0)
+    return out * env(len(t), .4, .05)
+
+def r_neige_vague(e):
+    """vague de neige : fwoomp doux et aéré (pas de grondement), chhh qui gonfle et retombe, pluie de petits
+    scintillements qui s'élargit en stéréo"""
+    d = 2.8; t = tt(d); out = st(d); fw = bp(noise(d), 150, 900) * env(len(t), .25, 1.4) * np.exp(-t * .8)
+    for c in range(2): out[c] += fw * .7 + bp(noise(d), 2500, 9000) * hump(t, d, 2) * .14
+    for k in range(70):
+        x = d / np.pi * math.acos(1 - 2 * U(0, 1)); tp = tt(.2)
+        place(out, x, np.sin(2 * np.pi * U(4000, 9000) * tp) * np.exp(-tp * 25), U(-1, 1) * (.2 + .7 * x / d), U(.2, 1) * .06)
+    return out
+
+def r_flump(e):
+    """paquet de neige : thud mou (passe-bas 450–800 Hz), crissement, poudre ;
+    avec d : la neige glisse pendant d secondes puis tombe (flump à t + d)"""
+    sl = e.d if (e.d and e.d > .15) else 0.0; d = .5; out = buf(sl + d); t = tt(d)
+    if sl:
+        ts = tt(sl); g = bp(noise(sl), 500, 3000) * hump(ts, sl, 2) ** .5 * np.clip(ts / sl, 0, 1) * .2
+        for x in poisson(sl, 120, 121): put(g, x, click(.001, 1000, 4000), U(0, 1) ** 2 * .3)
+        put(out, 0, g)
+    put(out, sl, lp(noise(d), U(450, 800)) * env(len(t), .015, .3) * np.exp(-t * 8))
+    cr = buf(.18)
+    for x in poisson(.15, 400, 401): put(cr, x, click(.001, 1000, 4000), U(0, 1) ** 2)
+    put(out, sl, cr, .35)
+    return put(out, sl + .01, hp(noise(.3), 3000) * expd(.3, 12), .05)
+
+def disperse(f_hi, f_lo, T):
+    """impulsion à travers un filtre dispersif : retard de groupe nul à f_hi, T à f_lo (∝ 1/√f, comme les ondes
+    de flexion dans la glace) -> « pew » descendant ; même idée que la cascade de passe-tout du moulin"""
+    n = N(T + .06); nfft = 1 << int(math.ceil(math.log2(n * 2)))
+    f = np.fft.rfftfreq(nfft, 1 / SR); fs = np.maximum(f, f_lo * .5)
+    K = T / (1 / math.sqrt(f_lo) - 1 / math.sqrt(f_hi))
+    tau = np.clip(K * (1 / np.sqrt(fs) - 1 / math.sqrt(f_hi)), 0, None)
+    phi = 2 * np.pi * np.cumsum(tau) * (f[1] - f[0])
+    mag = np.exp(-.5 * (np.log2(np.maximum(f, 1) / math.sqrt(f_hi * f_lo)) / (math.log2(f_hi / f_lo) * .42)) ** 2)
+    y = np.fft.irfft(mag * np.exp(-1j * phi), nfft)[:n]
+    return y / (np.abs(y).max() + 1e-12)
+def r_glace(e):
+    """stalactite de glace qui se forme : « pew » dispersif descendant, écho plus faible, cristaux qui crépitent ; n stalactites"""
+    n = int(e.n or 1); out = buf(.55 + .13 * n); x = 0.0
+    for k in range(n):
+        T = U(.12, .22); ch = disperse(U(6000, 8000), U(700, 1300), T); tc = np.arange(len(ch)) / SR
+        put(out, x, ch * np.exp(-tc * 3)); put(out, x + T * .55, disperse(U(5000, 6500), U(600, 1000), T * 1.4), .25)
+        for xx in poisson(.25, 80, 81): put(out, x + xx, click(.0008, 4000, 12000), U(.05, .3))
+        x += U(.1, .16)
+    return out
+
+def r_plouf(e):
+    """le canard plonge dans le bain : petite gerbe, bloup, gouttelettes qui retombent"""
+    out = buf(.8)
+    put(out, 0, bp(noise(.15), 300, 3000) * expd(.15, 20), .8); put(out, 0, click(.003, 500, 3000), .4)
+    put(out, .015, bubble(U(320, 380), .11, 1.7, 25), .6)
+    for k in range(6): put(out, U(.12, .5), drip(U(1100, 2200)), U(.25, .5))
+    return out
+
+def r_pouic(e):
+    """canard en caoutchouc : on le presse (900 -> 1300 -> 1100 Hz) puis il se relâche (700 -> 900 Hz) ; court et doux"""
+    out = buf(.5)
+    for t0, d, fa, fb, a in ((0, .22, 900, 1300, 1), (.28, .12, 700, 900, .6)):
+        t = tt(d); f = np.interp(t, [0, d * .4, d], [fa, fb, fb * .85]) * (1 + .01 * np.sin(2 * np.pi * 22 * t))
+        s = saw(f); g = bp(s, 800, 4000) + .6 * bp(s, 1500, 2500) + .1 * bp(noise(d), 1000, 5000)
+        put(out, t0, g * hump(t, d, .6), a)
+    return out
+
+# ---------------------------------------------------------------- ambiance (aussi utilisable en événements)
+def crow_caw(f0):
+    """croassement : source riche et rugueuse, formants, montée puis chute de hauteur"""
+    d = U(.28, .36); t = tt(d)
+    f = f0 * (1 + .12 * np.sin(np.pi * t / d)) * (1 - .12 * t / d) * (1 + .02 * slow(d, 60))
+    src = saw(f) * (1 + .6 * np.sin(2 * np.pi * 35 * t)) + .35 * noise(d)
+    s = bp(src, 900, 1400) + .5 * bp(src, 1900, 2600) + .2 * bp(src, 3000, 3800)
+    return lp(s * hump(t, d, .6) * env(len(t), .02, .06), 4000)
+def r_corbeau(e):
+    """deux croassements lointains"""
+    out = buf(1.0); f0 = U(480, 560); put(out, 0, crow_caw(f0)); put(out, U(.42, .5), crow_caw(f0 * U(.95, 1.02)), .8)
+    return out
+
+def r_rouge_gorge(e):
+    """phrase de rouge-gorge : notes fines et glissées (3–8 kHz), quelques trilles, finale descendante liquide"""
+    out = buf(2.4); x = 0.0; base = U(4500, 6200)
+    for i in range(I(5, 9)):
+        d = U(.04, .12); t = tt(d); f0 = base * U(.62, 1.3)
+        kind = I(0, 3); u = t / d
+        glide = (.25 * u, -.25 * u, .2 * np.sin(np.pi * u), .0)[kind]
+        f = f0 * (1 + glide) * (1 + (.07 * np.sin(2 * np.pi * U(40, 70) * t) if kind == 3 else 0))
+        ph = 2 * np.pi * np.cumsum(f) / SR; g = (np.sin(ph) + .08 * np.sin(2 * ph)) * hump(t, d, 2) * (1 + .3 * np.sin(2 * np.pi * 25 * t))
+        put(out, x, g, U(.5, 1)); x += d + U(.02, .06)
+    for k in range(6):                                    # trille finale : 6 notes de 6 à 4 kHz
+        t = tt(.03); f = (6000 - 400 * k) * (1 - .1 * t / .03)
+        put(out, x, np.sin(2 * np.pi * np.cumsum(f) / SR) * hump(t, .03, 2), .7); x += .034
+    return lp(out, 8500)
+
+def r_hibou(e):
+    """chouette hulotte au loin : « hou… » puis « hou-ou-ouuu » tremblé ; voix douce, très filtrée"""
+    out = buf(1.9)
+    for t0, d, f, trem in ((0, .32, 430, 0), (.62, 1.0, 410, 1)):
+        t = tt(d); u = t / d
+        ft = f * (1 + .05 * np.sin(np.pi * u) - .06 * u) * (1 + trem * .012 * np.sin(2 * np.pi * 9 * t))
+        am = np.sin(np.pi * u) ** 1.2 * (1 - trem * .45 * (.5 + .5 * np.cos(2 * np.pi * 7 * t)) * (u < .45))
+        ph = 2 * np.pi * np.cumsum(ft) / SR
+        put(out, t0, (np.sin(ph) + .15 * np.sin(2 * ph) + .04 * noise(d)) * am)
+    return lp(out, 1600)
+
+def amb_wind(d):
+    """vent d'hiver : grave et souffle médium décorrélés en stéréo, rafales lentes, sifflement ténu dans les rafales"""
+    n = N(d); t = np.arange(n) / SR; g = .5 + .5 * np.tanh(1.2 * slow(d, .18)); out = np.zeros((2, n))
+    wf = 880 + 60 * slow(d, .11)
+    for c in range(2):
+        gc = np.clip(g + .12 * slow(d, .5), 0, 1.2)
+        whis = tvf(noise(d), band_gain(lambda tm: np.interp(tm, t, wf), .035)) * gc ** 2.5 * .7
+        out[c] = lp(noise(d), 380) * (.5 + .5 * gc) + bp(noise(d), 450, 1800) * (.15 + .55 * gc ** 1.6) * .8 + whis
+    return out, g
+def amb_leaves(d, gust):
+    """feuilles mortes qui frémissent : crépitements épars, plus serrés dans les rafales, froissement doux"""
+    out = np.zeros((2, N(d)))
+    for c in range(2):
+        cr = np.zeros(N(d))
+        for x in poisson(d, lambda x: 20 + 80 * gust[min(len(gust) - 1, int(x * SR))], 105):
+            put(cr, x, noise(U(.0008, .003)), U(0, 1) ** 2)
+        out[c] = bp(cr, 1800, 8000) * .8 + (bp(noise(d), 2000, 7000) * .05 + lp(noise(d), 500) * .1) * gust
+    return out
+def amb_hush(d):
+    """neige : souffle feutré et grave qui respire, un rien d'air"""
+    t = tt(d); out = np.zeros((2, N(d)))
+    for c in range(2): out[c] = lp(noise(d), 900) * (.8 + .2 * np.sin(2 * np.pi * .1 * t + 2 * c)) + hp(noise(d), 5000) * .07
+    return out
+
+# ================================================================= registre des sons
+def pan_perimetre(e):
+    """série qui fait le tour du bassin (mur du fond de gauche à droite, bout droit, avant, bout gauche)"""
+    return .4 * math.sin(2 * math.pi * (e.run_p - .155))
+def pan_douve(e): return .28 * (1 - e.run_p) * (1 if e.run_i % 2 else -1)   # de bas en haut, en alternant
+LANTERNES = (.42, -.42, -.08, -.5)                       # terrasse droite, terrasse gauche, fond, allée du sauna
+def pan_lanterne(e): return LANTERNES[e.run_i % 4]
+def pan_spirale(e): return .2 + .22 * math.sin(e.run_i * 2.2)    # boules en spirale autour du grand sapin
+
+def S(fn, bus="coup", db=-12.0, pan=0.0, spread=.12, rev=.05, side=True):
+    """entrée du registre : recette, bus (coup / lit / amb), niveau en dB sous 'cle', panoramique (nombre ou fonction de
+    l'événement), dispersion aléatoire du panoramique, départ réverbération, side = pilote le ducking des lits"""
+    return {"fn": fn, "bus": bus, "db": db, "pan": pan, "spread": spread, "rev": rev, "side": side}
+SONS = {
+    # m1 : l'avant
+    "casse": S(r_casse, db=-4.5, pan=.1, rev=.08), "bloup": S(r_bloup, db=-9.5, spread=.2, rev=.04),
+    "plongeoir": S(r_plongeoir, db=-7.5, pan=.25, rev=.06), "grince_panneau": S(r_grince_panneau, db=-11.5, pan=.3, rev=.08),
+    "plic": S(r_plic, db=-15, spread=.35, rev=.06), "bache": S(r_bache, db=-6, rev=.05),
+    "sortie_eau": S(r_sortie_eau, db=-10, spread=.3, rev=.04), "caddie": S(r_caddie, db=-9, pan=.2, rev=.08),
+    "chaine": S(r_chaine, db=-9.5, rev=.05), "bonde": S(r_bonde, db=-4, rev=.06),
+    "tourbillon": S(r_tourbillon, "lit", db=-15, rev=.03), "slurp": S(r_slurp, db=-9, rev=.03),
+    "raclette": S(r_raclette, db=-8.5, spread=.25, rev=.03), "siphon": S(r_siphon, db=-8.5, rev=.04),
+    "deboulonnage": S(r_deboulonnage, db=-9.5, pan=.25, rev=.06), "clang": S(r_clang, db=-7, pan=.2, rev=.12),
+    "grillage": S(r_grillage, db=-8.5, rev=.08), "tole": S(r_tole, db=-8, pan=.2, rev=.12),
+    # m2 : le bassin
+    "grattoir": S(r_grattoir, db=-9, spread=.08, rev=.03), "pele": S(r_pele, db=-8.5, spread=.15, rev=.03),
+    "burin": S(r_burin, db=-8, spread=.15, rev=.05), "tesson": S(r_tesson, db=-10.5, spread=.25, rev=.05),
+    "truelle": S(r_truelle, db=-9.5, spread=.2, rev=.03), "enduit": S(r_enduit, db=-10, spread=.1, rev=.03),
+    "carreau": S(r_carreau, db=-8.5, spread=0, rev=.05), "clic": S(r_clic, db=-11, pan=pan_perimetre, spread=.03, rev=.05),
+    "joint": S(r_joint, db=-10, spread=.2, rev=.03), "eponge": S(r_eponge, db=-10, spread=.2, rev=.03),
+    "essorage": S(r_essorage, db=-9.5, pan=.3, rev=.04), "couic": S(r_couic, db=-11.5, pan=-.25, rev=.04),
+    "ting": S(r_ting, db=-13, spread=.2, rev=.1),
+    # m3 : les abords et l'eau
+    "feuilles": S(r_feuilles, db=-9.5, pan=-.3, rev=.03), "souffle": S(r_souffle, db=-8.5, spread=0, rev=.04),
+    "beton": S(r_beton, db=-6.5, spread=.35, rev=.06), "dalle": S(r_dalle, db=-9.5, pan=pan_perimetre, spread=.04, rev=.06),
+    "echelle": S(r_echelle, db=-8, pan=.2, rev=.1), "galets": S(r_galets, "lit", db=-14, pan=.15, spread=0, rev=.03),
+    "robinet": S(r_robinet, db=-8.5, pan=-.2, rev=.08), "remplissage": S(r_remplissage, "lit", db=-13, spread=0, rev=.04),
+    "clapotis": S(r_clapotis, db=-12, spread=.3, rev=.05),
+    # m4 : sauna et poêle
+    "poutre": S(r_poutre, db=-5.5, spread=.2, rev=.08), "douve": S(r_douve, db=-9, pan=pan_douve, spread=0, rev=.06),
+    "cle": S(r_cle, db=0.0, spread=0, rev=.12), "toc": S(r_toc, db=-10, spread=.2, rev=.05),
+    "cliquet": S(r_cliquet, db=-8.5, spread=.2, rev=.05), "vitre": S(r_vitre, db=-9.5, rev=.08),
+    "loquet": S(r_loquet, db=-9.5, rev=.06), "scotch": S(r_scotch, db=-8.5, rev=.03),
+    "ponceuse": S(r_ponceuse, "lit", db=-14, rev=.02), "huile": S(r_huile, db=-12.5, spread=.2, rev=.02),
+    "fonte": S(r_fonte, db=-1.5, spread=0, rev=.12), "tuyau_cuivre": S(r_tuyau_cuivre, db=-9.5, spread=.15, rev=.08),
+    "pierre": S(r_pierre, db=-13.5, spread=.15, rev=.06), "hache": S(r_hache, db=-4.5, rev=.08),
+    "buche": S(r_buche, db=-8, spread=.1, rev=.06), "porte_fonte": S(r_porte_fonte, db=-7.5, rev=.1),
+    "allumette": S(r_allumette, db=-10, rev=.04), "feu_on": S(r_feu, "lit", db=-22, pan=.2, spread=0, rev=.04),
+    "vapeur": S(r_vapeur, db=-7, rev=.06),
+    # m5 : la nuit
+    "serviette": S(r_serviette, db=-13.5, pan=-.2, rev=.03), "boule": S(r_boule, db=-13.5, pan=pan_spirale, spread=0, rev=.1),
+    "etoile": S(r_etoile, db=-12.5, pan=.2, rev=.12, side=False), "lanterne": S(r_lanterne, db=-10.5, pan=pan_lanterne, spread=.05, rev=.06),
+    "couronne": S(r_couronne, db=-11.5, pan=-.25, rev=.08), "clips": S(r_clips, db=-12.5, spread=0, rev=.05),
+    "pop": S(r_pop, db=-14, spread=0, rev=.05), "carillon": S(r_carillon, db=-12, pan=.3, spread=.05, rev=.3, side=False),
+    "projecteur": S(r_projecteur, db=-8.5, rev=.08, side=False), "meche": S(r_meche, db=-17, pan=pan_lanterne, spread=.05, rev=.04),
+    "guirlande": S(r_guirlande, db=-12.5, spread=0, rev=.08), "interrupteur": S(r_interrupteur, db=-10, pan=-.25, rev=.06),
+    "bulles_on": S(r_bulles, "lit", db=-21, spread=0, rev=.03), "neige_vague": S(r_neige_vague, db=-10, spread=0, rev=.15, side=False),
+    "flump": S(r_flump, db=-12.5, spread=.45, rev=.06), "glace": S(r_glace, db=-13.5, spread=.4, rev=.15),
+    # intégrateur
+    "pouic": S(r_pouic, db=-12.5, pan=.15, rev=.04), "plouf": S(r_plouf, db=-8.5, rev=.05),
+    # ambiance aussi disponible en événements
+    "corbeau": S(r_corbeau, "amb", db=-18, pan=.4, spread=.1, rev=.4), "rouge_gorge": S(r_rouge_gorge, "amb", db=-24, spread=.7, rev=.3),
+    "hibou": S(r_hibou, "amb", db=-22, pan=-.5, spread=.1, rev=.5),
+}
+ALIAS = {"pierres": "pierre", "feu": "feu_on", "bulles": "bulles_on", "goutte": "plic", "glacons": "glace",
+         "clochette": "couronne", "crunch": "flump", "corbeaux": "corbeau", "robin": "rouge_gorge",
+         "owl": "hibou", "chouette": "hibou"}
+SILENCE = {"coupe"}                                       # changement de plan : rien à jouer
+TO_END = {"feu_on", "bulles_on"}                          # lits qui durent jusqu'à la fin
+SPECIAL = {"neige"}                                       # traité avec l'ambiance
+
+# ================================================================= mesure de niveau (BS.1770)
+KB1 = [1.53512485958697, -2.69169618940638, 1.19839281085285]; KA1 = [1.0, -1.69065929318241, 0.73248077421585]
+KB2 = [1.0, -2.0, 1.0]; KA2 = [1.0, -1.99004745483398, 0.99007225036621]
+def kpow(x):
+    """puissance K pondérée par échantillon (somme des canaux en stéréo)"""
+    y = lfilter(KB2, KA2, lfilter(KB1, KA1, x, axis=-1), axis=-1) ** 2
+    return y if y.ndim == 1 else y.sum(axis=0)
+def punch(x, win=.1):
+    """niveau d'un coup : racine du maximum de la puissance K moyennée sur 100 ms"""
+    p = kpow(x); w = N(win)
+    if len(p) < w: p = np.pad(p, (0, w - len(p)))
+    return math.sqrt(uniform_filter1d(p, w, mode="constant").max() + 1e-24)
+def krms(x, a=.1, b=.9):
+    """niveau d'un son continu : RMS K pondérée sur sa partie centrale"""
+    p = kpow(x); i0 = int(len(p) * a); i1 = max(i0 + 1, int(len(p) * b))
+    return math.sqrt(p[i0:i1].mean() + 1e-24)
+def db(x): return 10 ** (x / 20)
+
+# ================================================================= événements
+class Ev:
+    __slots__ = ("t", "s", "v", "d", "f", "n", "run_i", "run_n", "run_p", "gap", "k")
+def num(x, lo, hi, default=None):
+    try:
+        x = float(x)
+        return min(hi, max(lo, x)) if math.isfinite(x) else default
+    except (TypeError, ValueError):
+        return default
+def prepare(raw, dur):
+    """champs nettoyés (jamais d'exception), tri, séries rapprochées (run_*) et écart au même son suivant (gap)"""
+    evs = []
+    for r in raw if isinstance(raw, list) else []:
+        if not isinstance(r, dict): continue
+        t = num(r.get("t"), -1e9, 1e9)
+        if t is None or t >= dur or t < -1: continue
+        e = Ev(); e.t = max(0.0, t); e.s = str(r.get("s", "?")).strip()
+        e.v = num(r.get("v"), 0, 4, 1.0); e.d = num(r.get("d"), .05, 600); e.f = num(r.get("f"), 20, 18000)
+        n = num(r.get("n"), 1, 64); e.n = int(round(n)) if n else None
+        evs.append(e)
+    evs.sort(key=lambda e: e.t)
+    by = {}
+    for e in evs: by.setdefault(e.s, []).append(e)
+    for lst in by.values():
+        runs, cur = [], [lst[0]]
+        for a, b in zip(lst, lst[1:]):
+            a.gap = b.t - a.t
+            if b.t - a.t <= .45: cur.append(b)
+            else: runs.append(cur); cur = [b]
+        lst[-1].gap = None; runs.append(cur)
+        for run in runs:
+            for i, e in enumerate(run): e.run_i, e.run_n, e.run_p = i, len(run), i / (len(run) - 1) if len(run) > 1 else 0.0
+        for k, e in enumerate(lst): e.k = k
+    return evs
+
+def curve(keys, t):
+    try:
+        k = np.array(keys, float)
+        return np.interp(t, k[:, 0], k[:, 1]) if k.ndim == 2 and len(k) else np.zeros_like(t)
+    except (TypeError, ValueError):
+        return np.zeros_like(t)
+
+def make_ir(rt=.45, d=.7):
+    """réverbération courte de cour extérieure : quelques réflexions précoces, queue de bruit qui s'assombrit"""
+    reseed("ir"); t = tt(d); ir = np.zeros((2, len(t)))
+    for c in range(2):
+        ir[c] = lp(noise(d), 1500) * np.exp(-t * 6.9 / rt) + .6 * hp(noise(d), 1500) * np.exp(-t * 6.9 / (rt * .55))
+        ir[c, :N(.008)] = 0
+        for k in range(6): ir[c, N(U(.006, .04))] += U(.2, .5) * (1 if RNG.uniform() < .5 else -1)
+    return ir / np.sqrt((ir ** 2).sum(axis=1, keepdims=True))
+
+def follower(p, att, rel, blk):
+    """suiveur de niveau en dB (attaque / relâche) sur des blocs de blk échantillons"""
+    nb = len(p) // blk + 1; p = np.pad(p, (0, nb * blk - len(p)))
+    lev = 10 * np.log10(p.reshape(nb, blk).mean(axis=1) + 1e-12)
+    aa, ar = math.exp(-blk / SR / att), math.exp(-blk / SR / rel); out = np.empty(nb); e = -120.0
+    for i, x in enumerate(lev):
+        c = aa if x > e else ar; e = c * e + (1 - c) * x; out[i] = e
+    return out
+def duck_gain(side, n, depth, lo=-30.0, hi=-12.0, att=.005, rel=.25):
+    """gain de ducking (−depth dB au plus) d'après le niveau K pondéré du bus des coups (blocs de 10 ms) :
+    rien sous lo dB, −depth au-dessus de hi dB (dB sous le punch de 'cle')"""
+    blk = N(.01); lev = follower(kpow(side), att, rel, blk)
+    g = db(-depth * sstep((lev - lo) / (hi - lo)))
+    return np.interp(np.arange(n), np.arange(len(g)) * blk + blk / 2, g)
+
+def soft_limit(x, knee=.85, look=.0025, rel=.08):
+    """limiteur doux à anticipation (crête stéréo liée) : rien sous knee, sortie bornée à 1"""
+    a = np.abs(x).max(axis=0); tgt = np.ones_like(a); m = a > knee
+    tgt[m] = (knee + (1 - knee) * np.tanh((a[m] - knee) / (1 - knee))) / a[m]
+    if not m.any(): return x
+    w = N(look); g = minimum_filter1d(tgt, 2 * w + 1, mode="nearest"); g = uniform_filter1d(g, 2 * w + 1, mode="nearest")
+    blk = 48; nb = len(g) // blk + 1; gp = np.pad(g, (0, nb * blk - len(g)), constant_values=1).reshape(nb, blk).min(axis=1)
+    k = math.exp(-blk / SR / rel); h = np.empty(nb); v = 1.0
+    for i, x_ in enumerate(gp): v = x_ if x_ < v else x_ + (v - x_) * k; h[i] = v
+    g = np.minimum(g, np.interp(np.arange(len(g)), np.arange(nb) * blk + blk / 2, h))
+    return x * g
+
+# ================================================================= crêtes
+CREST_MAX = 15.0        # crête d'un son au plus 15 dB au-dessus de son niveau (punch, ou RMS pour un lit)
+HERO = "cle"            # le coup héros : sa crête sert de plafond à tout le reste
+CREST_HERO = 6.0        # crête de 'cle' au plus 6 dB au-dessus de son punch
+UNDER_HERO = {"fonte": 1.0}       # crête de 'fonte' au moins 1 dB sous celle de 'cle'
+UNDER_DEFAULT = 2.5               # tout autre son : au moins 2,5 dB sous 'cle'
+
+def crest_max(name, level_db):
+    """crête permise (dB au-dessus du niveau) : 15 dB, moins pour les gros coups, pour que leur crête reste sous
+    celle de 'cle' sans avoir à les raboter après coup (ce qui leur ferait perdre du punch)"""
+    if name == HERO: return CREST_HERO
+    return max(3.0, min(CREST_MAX, CREST_HERO - UNDER_HERO.get(name, UNDER_DEFAULT) - level_db))
+
+def cap_peak(x, ceil, look=.001, rel=.015):
+    """limiteur rapide propre à un son : rabote les quelques échantillons qui dépassent ceil, sans toucher au corps"""
+    if np.abs(x).max() <= .85 * ceil: return x
+    return soft_limit(x / ceil, look=look, rel=rel) * ceil
+
+# ================================================================= rendu
+def render_event(e, name, spec, dur):
+    """rend un événement : (stéréo (2, n) à son niveau final, instant de départ) ou None"""
+    if e.v < 1e-3: return None                           # v = 0 : son coupé
+    if name in TO_END: e.d = max(.5, dur - e.t)
+    reseed(name, round(e.t, 3), e.k)
+    try:
+        res = spec["fn"](e); pre = 0.0
+        if isinstance(res, tuple): res, pre = res
+        x = np.nan_to_num(np.asarray(res, float))
+    except Exception as ex:                              # un son raté ne doit jamais faire tomber le rendu
+        print(f"[sfx2] erreur dans '{name}' à {e.t:.2f} s : {ex!r}", file=sys.stderr); return None
+    if x.size < 8 or not np.any(x): return None
+    p = spec["pan"](e) if callable(spec["pan"]) else spec["pan"]
+    if x.ndim == 1:
+        k = min(len(x), N(.005)); x[-k:] *= np.linspace(1, 0, k)      # fondu de sortie de 5 ms (pas de clic)
+        p += spec["spread"] * (U(-1, 1) if spec["spread"] else 0)
+        gl, gr = pan_gains(p); x = np.stack([x * gl, x * gr])
+    else:
+        k = min(x.shape[1], N(.005)); x[:, -k:] *= np.linspace(1, 0, k)
+        if p: x = x * np.array(pan_gains(p))[:, None] * math.sqrt(2)
+    level = krms if spec["bus"] == "lit" else punch
+    target = spec["db"] + 20 * math.log10(e.v)              # niveau voulu, en dB sous le punch de 'cle'
+    for _ in range(2): x = cap_peak(x, level(x) * db(crest_max(name, target)))   # crête bornée…
+    x *= db(target) / max(level(x), 1e-9)                    # … puis mise à niveau
+    return x, e.t - pre
+
+def render(raw, meta, out_path):
+    dur = num(meta.get("dur"), 1, 3600, 62.5); n = N(dur)
+    amb = meta.get("amb") or {}
+    solo = {s for s in os.environ.get("SFX2_SOLO", "").split(",") if s}
+    table = bool(os.environ.get("SFX2_TABLE"))
+    bus = {k: np.zeros((2, n)) for k in ("coup", "doux", "lit", "amb", "rev")}   # doux : coups hors ducking
+    unknown, used, aliased = Counter(), Counter(), Counter()
+    neige = None                                         # (instant, durée du fondu, gain) du premier 'neige'
+    items = []                                           # (nom, spec, stéréo, départ, instant)
+    for e in prepare(raw, dur):
+        name = ALIAS.get(e.s, e.s)
+        if name != e.s: aliased[f"{e.s}->{name}"] += 1
+        if solo and name not in solo: continue
+        if name in SILENCE: continue
+        if name in SPECIAL:
+            if neige is None: neige = (e.t, min(e.d or 2.5, 10.0), e.v)
+            used[name] += 1; continue
+        spec = SONS.get(name)
+        if spec is None: unknown[e.s] += 1; continue
+        r = render_event(e, name, spec, dur)
+        if r is None: continue
+        items.append((name, spec, r[0], r[1], e.t)); used[name] += 1
+
+    # ---------------------------------------------------------------- hiérarchie des crêtes
+    # 'cle' garde la plus haute crête de l'épisode, 'fonte' la deuxième : les autres sons sont rabotés dessous.
+    p_hero = max((np.abs(x).max() for nm, _, x, _, _ in items if nm == HERO), default=db(CREST_HERO))
+    for i, (nm, spec, x, t0, t) in enumerate(items):
+        if nm != HERO:
+            items[i] = (nm, spec, cap_peak(x, p_hero * db(-UNDER_HERO.get(nm, UNDER_DEFAULT))), t0, t)
+    for nm, spec, x, t0, t in items:
+        b = "doux" if spec["bus"] == "coup" and not spec["side"] else spec["bus"]
+        for c in range(2):
+            put(bus[b][c], t0, x[c]); put(bus["rev"][c], t0, x[c], spec["rev"])
+        if table:
+            print(f"  {t:6.2f}  {nm:14s} punch {20 * math.log10(punch(x) + 1e-12):6.1f} dB  "
+                  f"crête {20 * math.log10(np.abs(x).max() + 1e-12):6.1f} dB")
+
+    # ---------------------------------------------------------------- ambiance
+    tn = np.arange(n) / SR
+    if not solo or "amb" in solo:                     # SFX2_SOLO=amb : ambiance seule
+        reseed("vent"); wind, gust = amb_wind(dur)
+        wind = wind / krms(wind) * db(-20) * curve(amb.get("wind", [[0, .3], [dur, .3]]), tn)
+        reseed("feuilles"); lv = amb_leaves(dur, gust)
+        lv = lv / krms(lv) * db(-21) * curve(amb.get("leaves", [[0, 0], [dur, 0]]), tn)
+        if neige is not None:                            # neige : le monde devient feutré (fondu de d s)
+            t_n, d_n, v_n = neige; m = sstep((tn - t_n) / d_n)
+            wind = wind * (1 - m) + lp(wind, 1100) * m; lv *= 1 - m
+            reseed("neige"); h = amb_hush(dur - t_n)
+            h = h / krms(h) * db(-40) * v_n * sstep(np.arange(h.shape[1]) / SR / d_n)
+            for c in range(2): put(bus["amb"][c], t_n, h[c])
+        bus["amb"] += wind + lv
+        bus["rev"] += (wind + lv) * .02
+
+        def amb_call(name, t0, gain=1.0, p=None):
+            """un cri d'animal de l'ambiance, au niveau de la table SONS"""
+            sp = SONS[name]; reseed(name, round(t0, 3)); x = sp["fn"](None)
+            x = x / punch(x) * db(sp["db"]) * gain; gl, gr = pan_gains(sp["pan"] if p is None else p)
+            for c, g in enumerate((gl, gr)): put(bus["amb"][c], t0, x * g); put(bus["rev"][c], t0, x * g, sp["rev"])
+        def times(key):
+            v = amb.get(key)
+            v = v if isinstance(v, (list, tuple)) else [v]
+            return [t for t in (num(x, 0, dur) for x in v) if t is not None and t < dur]
+        for t0 in times("crows"): amb_call("corbeau", t0)
+        for t0 in times("owl"): amb_call("hibou", t0)
+        for key in ("robin", "birds"):                   # rouge-gorge : une phrase toutes les 4 à 7 s dans la fenêtre
+            w = amb.get(key)
+            if isinstance(w, (list, tuple)) and len(w) == 2 and None not in (num(w[0], 0, dur), num(w[1], 0, dur)):
+                reseed(key); t0 = float(w[0]) + U(.5, 2.0)
+                while t0 < min(float(w[1]), dur) - 2.2:
+                    amb_call("rouge_gorge", t0, U(.7, 1.0), U(-.7, .7)); t0 += U(4, 7)
+        if amb.get("crickets") is not None:
+            print("[sfx2] amb.crickets ignoré : pas de grillons en hiver", file=sys.stderr)
+
+    # ---------------------------------------------------------------- mixage
+    side = bus["coup"]
+    lit = bus["lit"] * duck_gain(side, n, 6.0)
+    am = bus["amb"] * duck_gain(side, n, 2.5, rel=.5)
+    rev = np.stack([fftconvolve(bus["rev"][c], IR[c])[:n] for c in range(2)]) * db(-12)
+    side = side + bus["doux"]
+    mix = side + lit + am + rev
+    mix = hp(mix, 20)
+    mix[:, :N(.003)] *= np.linspace(0, 1, N(.003)); mix[:, -N(.025):] *= np.linspace(1, 0, N(.025))
+    g1 = 1.08 / max(np.abs(mix).max(), 1e-9)              # la crête passe à +0.7 dB : le limiteur doux la rabote
+    mix = soft_limit(mix * g1)
+    g2 = db(-1) / max(np.abs(mix).max(), 1e-9); mix *= g2  # normalisation crête −1 dBFS
+    write_wav(out_path, mix)
+    if os.environ.get("SFX2_STEMS"):
+        for k, x in (("coups", side), ("lits", lit), ("amb", am + rev)):
+            write_wav(os.path.join(os.path.dirname(out_path), f"stem_{k}.wav"), x * g1 * g2)
+    return dur, used, unknown, aliased, mix
+
+def write_wav(path, x):
+    rng = np.random.default_rng(7)
+    y = np.clip(x, -1, 1) * 32767 + rng.uniform(-.5, .5, x.shape) + rng.uniform(-.5, .5, x.shape)   # dither TPDF
+    pcm = np.clip(np.round(y), -32768, 32767).astype(np.int16).T.copy()
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+
+IR = make_ir()
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__); sys.exit(1)
+    D = sys.argv[1]
+    try: raw = json.load(open(os.path.join(D, "events.json"), encoding="utf-8"))
+    except (OSError, ValueError) as ex: print(f"[sfx2] events.json illisible ({ex}) : ambiance seule", file=sys.stderr); raw = []
+    try: meta = json.load(open(os.path.join(D, "meta.json"), encoding="utf-8"))
+    except (OSError, ValueError) as ex: print(f"[sfx2] meta.json illisible ({ex}) : 62,5 s par défaut", file=sys.stderr); meta = {}
+    if not isinstance(meta, dict): meta = {}
+    out = os.path.join(D, "sons.wav")
+    dur, used, unknown, aliased, mix = render(raw, meta, out)
+    print(f"ok {out}  {dur:.1f} s  {sum(used.values())} sons joués ({len(used)} noms)")
+    if aliased: print("alias :", ", ".join(f"{k} ×{v}" for k, v in sorted(aliased.items())))
+    print("sons inconnus :", ", ".join(f"{k if k.strip() else repr(k)} ×{v}" for k, v in sorted(unknown.items())) if unknown else "aucun")
+
+if __name__ == "__main__":
+    main()

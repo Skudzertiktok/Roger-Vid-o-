@@ -15,3 +15,15 @@ ffmpeg -framerate 30 -i frames/f_%05d.jpg -i sons.wav -map 0:v -map 1:a -c:v lib
   -af "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150,alimiter=limit=0.85,loudnorm=I=-14:TP=-1.5:LRA=11" \
   -c:a aac -b:a 192k -shortest video.mp4
 ```
+
+## Épisodes 2 et suivants (scènes en modules, voix off)
+
+- `core.js` : outils communs (rendu, `anim()`, ciel, caméra). Chaque épisode a son intégrateur `sceneN.js` et ses modules `epN/m*.js` (contrat dans `epN/layout.js`, règles dans `epN/BRIEF.md`).
+- `sfxN.py` : bruitages de l'épisode N. `vo_mix.py` : voix off (répliques dans `vo/manifest.json`, mp3 dans `vo/raw/`), bruitages baissés seulement pendant les phrases, sous-titres mot à mot. `encode.sh` : encodage final.
+
+```bash
+SCENE=scene2.js OUT=ep02 node render.mjs frames 30 4   # images + events.json + meta.json dans ep02/
+python3 sfx2.py ep02                                   # ep02/sons.wav
+python3 vo_mix.py 2 ep02                               # ep02/mix.wav + ep02/capt/
+./encode.sh ep02 Chantier_02_piscine_bain_nordique.mp4
+```

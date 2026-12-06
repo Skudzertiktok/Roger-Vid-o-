@@ -26,6 +26,6 @@
   <div id="title"><div class="l1">UN WAGON ABANDONNÉ</div><div class="l2">→ CHALET EN FORÊT</div></div>
   <div id="day">JOUR <b id="dn">1</b></div>
 </div>
-<script type="module" src="scene.js"></script>
+<script type="module">import("./" + (new URLSearchParams(location.search).get("s") || "scene.js"));</script>
 </body>
 </html>
