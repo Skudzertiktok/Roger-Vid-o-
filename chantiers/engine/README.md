@@ -27,3 +27,14 @@ python3 sfx2.py ep02                                   # ep02/sons.wav
 python3 vo_mix.py 2 ep02                               # ep02/mix.wav + ep02/capt/
 ./encode.sh ep02 Chantier_02_piscine_bain_nordique.mp4
 ```
+
+Épisode 3 (phare en ruine → refuge d'hiver), même chaîne :
+
+```bash
+SCENE=scene3.js OUT=ep03 node render.mjs frames 30 4
+python3 sfx3.py ep03
+python3 vo_mix.py 3 ep03
+./encode.sh ep03 Chantier_03_phare_refuge_hiver.mp4
+```
+
+`vo_mix.py` ramène le mix à -20 LUFS avant le master pour que chaque épisode entre au même niveau dans le compresseur.

@@ -26,7 +26,8 @@ ATT, REL = 0.12, 0.35
 LEAD = 0.04                                  # le texte apparaît un poil avant le mot
 POP = [0.80, 0.95, 1.05]                      # apparition d'un groupe (échelle par image)
 BUMP = [1.10, 1.04]                           # petit rebond du mot qui devient actif
-FUNC = set("un une le la les de des du au aux en ce cet cette sa son ses et ou que à dans par pour sur sans il ne on tu se".split())
+FUNC = set("un une le la les de des du au aux en ce cet cette sa son ses et ou que à dans par pour sur sans il ne on tu se va vont est sont".split())
+MIX_LUFS = -20.0                              # sonie intégrée du mix avant le master (même niveau d'entrée pour chaque épisode)
 
 
 def kweight(x):
@@ -92,7 +93,7 @@ def split_groups(ws):
             for i in range(j - 1, -1, -1):
                 g = ch[i:j]; nc = sum(len(w[0]) for w in g)
                 if (j - i > 4 or nc > 15) and j - i > 1: break
-                c = best[i] + (nc - 9) ** 2 + 4 + (30 if j < n and bare(g[-1][0]) in FUNC else 0)
+                c = best[i] + (nc - 9) ** 2 + 4 + (30 if j < n and bare(g[-1][0]) in FUNC else 0) + (15 if j - i == 1 and nc < 5 else 0)
                 if c < best[j]: best[j], prv[j] = c, i
         cuts, j = [], n
         while j > 0: cuts.append((prv[j], j)); j = prv[j]
@@ -202,6 +203,7 @@ def main():
         duck = np.minimum(duck, cur)
         print(f"  {L['id']}  {L['start']:6.2f}-{b:6.2f}  bruitages {L_line:6.1f}  -> baisse {d:4.1f} dB")
     mix = sfx * duck[:, None] + voice[:, None]
+    mix *= 10 ** ((MIX_LUFS - integrated(chan_power(mix))) / 20)
     wavfile.write(os.path.join(D, "mix.wav"), SR, mix.astype(np.float32))
     wavfile.write(os.path.join(D, "voix.wav"), SR, voice.astype(np.float32))
     print(f"mix : crête {20 * np.log10(np.abs(mix).max()):.1f} dBFS, {integrated(chan_power(mix)):.1f} LUFS")
