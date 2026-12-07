@@ -1,3 +1,30 @@
+<!-- relance-2 -->
+## Relance du 2026-12-07 03:42 UTC : toujours bloqué
+
+L'autorisation de `huggingface.co` **n'est pas active** dans ce conteneur. Le proxy de sortie répond toujours
+`HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting allows this host)` au `CONNECT`.
+Rien n'a été installé ni généré. **ElevenLabs : aucun appel, aucun crédit** (même pas `creative_get_flow_run_status`, inutile tant que les modèles sont inaccessibles).
+
+| URL testée | Résultat |
+|---|---|
+| `https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/resolve/main/config.json` | 403 proxy (CONNECT refusé) |
+| `https://huggingface.co/api/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base` | 403 proxy (impossible de lister les fichiers de poids) |
+| `https://cdn-lfs.huggingface.co/` (Range 0-1023) | 403 proxy |
+| `https://cdn-lfs-us-1.hf.co/` | 403 proxy |
+| `https://cas-bridge.xethub.hf.co/` | 403 proxy |
+| `https://hf.co/` | 403 proxy |
+| `https://modelscope.cn/` | 403 proxy |
+| `https://pypi.org/simple/` (témoin) | 206 OK |
+
+Domaines exacts refusés : `huggingface.co`, `hf.co`, `cdn-lfs.huggingface.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`, `modelscope.cn`.
+
+**À faire :** la politique réseau se règle au niveau de *l'environnement* cloud (pas de la session). Vérifier que la modification
+a bien été enregistrée sur l'environnement utilisé par cette tâche planifiée, avec `huggingface.co` **et** ses CDN
+(`*.hf.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`), puis relancer. Voir https://code.claude.com/docs/en/claude-code-on-the-web.
+Le serveur MCP GitHub du plugin a aussi été refusé par le proxy (sans effet ici : git et `gh api` passent).
+
+---
+
 # Test voix de synthèse gratuites (CPU) — Les Chantiers De Roger
 
 Date : 7 décembre 2026 — exécution automatique, sans surveillance.
