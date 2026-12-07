@@ -1,0 +1,19 @@
+{
+  "variante": "C_essai3",
+  "duree_s": 29.89,
+  "generation_s": 174.7,
+  "rtf": 5.84,
+  "ram_max_mo": 10104,
+  "transcription": "Tu sens un courant d'air glaissé sous ta porte d'entrée ? Pas de panique. Ça se règle en en après-midi. La solution tient en trois gestes. Repère la fuite avec une bougie allumée. Deux, conne à joie en mousse tout autour du cadre. Trois, ajoute un bas de porte à brosse. Et voilà, Roger a enfin les pieds au chaud. Et toi, ta porte, elle laisse passer le froid.",
+  "ecarts": {
+    "faux": [
+      "glacé → glaissé",
+      "un → en",
+      "colle un joint → conne à joie"
+    ],
+    "oublies": [
+      "un"
+    ],
+    "ajoutes": []
+  }
+}

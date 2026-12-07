@@ -1,0 +1,55 @@
+{
+  "retenu": "C_essai1",
+  "essais": [
+    {
+      "variante": "C_essai1",
+      "duree_s": 24.21,
+      "generation_s": 133.4,
+      "rtf": 5.51,
+      "ram_max_mo": 10104,
+      "transcription": "Tu sens un courant d'air glacé sous ta porte d'entrée ? Pas de panique, ça se règle en un après-midi. La solution tient en trois gestes. Un, repère la fuite avec une bougie allumée. Deux, colle un joint en mousse tout autour du cadre. Trois, ajoute un bas de porte à brosse. Et voilà, Roger a enfin les pieds au chaud. Et toi, ta porte, elle laisse passer le froid ?",
+      "ecarts": {
+        "faux": [],
+        "oublies": [],
+        "ajoutes": []
+      },
+      "nb_ecarts": 0
+    },
+    {
+      "variante": "C_essai2",
+      "duree_s": 27.65,
+      "generation_s": 147.0,
+      "rtf": 5.32,
+      "ram_max_mo": 10104,
+      "transcription": "Tu sens un courant d'air glacé sous ta porte d'entrée ? Pas de panique. Ça se règle en un après-midi. La solution tient trois gestes. Un, repère la fuite avec une bougie allumée. Deux, colle un joint en mousse tout autour du cadre. Trois, ajoute un bas de porte à brosse. Et voilà. Roger a enfin les pieds au chaud. Et toi ta porte elle laisse passer le froid ?",
+      "ecarts": {
+        "faux": [],
+        "oublies": [
+          "en"
+        ],
+        "ajoutes": []
+      },
+      "nb_ecarts": 1
+    },
+    {
+      "variante": "C_essai3",
+      "duree_s": 29.89,
+      "generation_s": 174.7,
+      "rtf": 5.84,
+      "ram_max_mo": 10104,
+      "transcription": "Tu sens un courant d'air glaissé sous ta porte d'entrée ? Pas de panique. Ça se règle en en après-midi. La solution tient en trois gestes. Repère la fuite avec une bougie allumée. Deux, conne à joie en mousse tout autour du cadre. Trois, ajoute un bas de porte à brosse. Et voilà, Roger a enfin les pieds au chaud. Et toi, ta porte, elle laisse passer le froid.",
+      "ecarts": {
+        "faux": [
+          "glacé → glaissé",
+          "un → en",
+          "colle un joint → conne à joie"
+        ],
+        "oublies": [
+          "un"
+        ],
+        "ajoutes": []
+      },
+      "nb_ecarts": 4
+    }
+  ]
+}

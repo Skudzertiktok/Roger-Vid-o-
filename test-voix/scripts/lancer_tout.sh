@@ -10,4 +10,5 @@ $TIME .vq/bin/python variante_A_qwen_moi.py
 $TIME .vc/bin/python variante_B_chatterbox_moi.py
 $TIME .vq/bin/python variante_C_qwen_design.py
 $TIME .vq/bin/python variante_D_qwen_roger_clone.py
+.vc/bin/python similarite_locuteur.py
 rm -f ../_*.wav

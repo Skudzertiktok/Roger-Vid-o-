@@ -70,7 +70,8 @@ def bilan(nom, wav, sr, t_gen, mp3_out):
     duree = len(wav) / sr
     res = {"variante": nom, "duree_s": round(duree, 2), "generation_s": round(t_gen, 1),
            "rtf": round(t_gen / duree, 2), "ram_max_mo": round(ram_max_mo())}
-    texte, _ = transcrire(mp3_out)
+    texte, mots = transcrire(mp3_out)
+    (ICI / f"horodatages_{nom}.json").write_text(json.dumps(mots, ensure_ascii=False, indent=1))
     res["transcription"] = texte
     res["ecarts"] = comparer(TEXTE_TEST, texte)
     (ICI / f"mesures_{nom}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2))
