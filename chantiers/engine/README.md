@@ -37,6 +37,17 @@ python3 vo_mix.py 3 ep03
 ./encode.sh ep03 Chantier_03_phare_refuge_hiver.mp4
 ```
 
+Épisode 4 (serre abandonnée → jardin d'hiver), même chaîne :
+
+```bash
+SCENE=scene4.js OUT=ep04 node render.mjs frames 30 4
+python3 sfx4.py ep04
+python3 vo_mix.py 4 ep04
+./encode.sh ep04 Chantier_04_serre_jardin_hiver.mp4
+```
+
+`ep4/m0_blockout.js` est une maquette grise pour régler les cadrages : elle n'est chargée que si on la demande (`MODS=m0,m1`).
+
 Épisode 1 avec voix off (images et bruitages de `scene.js` / `sfx.py`, rendus dans le dossier courant) :
 
 ```bash
