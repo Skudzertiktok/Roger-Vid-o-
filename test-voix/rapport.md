@@ -1,125 +1,109 @@
-<!-- relance-2 -->
-## Relance du 2026-12-07 03:42 UTC : toujours bloqué
+<!-- relance-3 -->
+# Test des voix de synthèse gratuites sur CPU : Les Chantiers De Roger
 
-L'autorisation de `huggingface.co` **n'est pas active** dans ce conteneur. Le proxy de sortie répond toujours
-`HTTP/1.1 403 Forbidden (agent proxy: no rule or network setting allows this host)` au `CONNECT`.
-Rien n'a été installé ni généré. **ElevenLabs : aucun appel, aucun crédit** (même pas `creative_get_flow_run_status`, inutile tant que les modèles sont inaccessibles).
-
-| URL testée | Résultat |
-|---|---|
-| `https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base/resolve/main/config.json` | 403 proxy (CONNECT refusé) |
-| `https://huggingface.co/api/models/Qwen/Qwen3-TTS-12Hz-0.6B-Base` | 403 proxy (impossible de lister les fichiers de poids) |
-| `https://cdn-lfs.huggingface.co/` (Range 0-1023) | 403 proxy |
-| `https://cdn-lfs-us-1.hf.co/` | 403 proxy |
-| `https://cas-bridge.xethub.hf.co/` | 403 proxy |
-| `https://hf.co/` | 403 proxy |
-| `https://modelscope.cn/` | 403 proxy |
-| `https://pypi.org/simple/` (témoin) | 206 OK |
-
-Domaines exacts refusés : `huggingface.co`, `hf.co`, `cdn-lfs.huggingface.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`, `modelscope.cn`.
-
-**À faire :** la politique réseau se règle au niveau de *l'environnement* cloud (pas de la session). Vérifier que la modification
-a bien été enregistrée sur l'environnement utilisé par cette tâche planifiée, avec `huggingface.co` **et** ses CDN
-(`*.hf.co`, `cdn-lfs.huggingface.co`, `cas-bridge.xethub.hf.co`), puis relancer. Voir https://code.claude.com/docs/en/claude-code-on-the-web.
-Le serveur MCP GitHub du plugin a aussi été refusé par le proxy (sans effet ici : git et `gh api` passent).
-
----
-
-# Test voix de synthèse gratuites (CPU) — Les Chantiers De Roger
-
-Date : 7 décembre 2026 — exécution automatique, sans surveillance.
-
-## Résultat principal : test bloqué par le réseau, aucune variante générée
-
-Le proxy de sortie de ce conteneur **refuse huggingface.co (HTTP 403)**. Or tous les poids nécessaires n'y sont publiés
-(Qwen3-TTS, Chatterbox, et les modèles CTranslate2 de faster-whisper). Les sources officielles de secours sont refusées
-elles aussi (ModelScope pour Qwen, le CDN OpenAI pour Whisper). Résultat : **aucun MP3 A, B, C ou D n'a pu être produit**,
-et la transcription faster-whisper (contrôle objectif et horodatages) n'a pas pu tourner non plus.
-
-**ElevenLabs : aucun crédit consommé.** L'URL de l'épisode radiateur était encore valide (HTTP 200) : aucun appel ElevenLabs n'a été fait,
-pas même `creative_get_flow_run_status`.
-
-### Domaines réseau bloqués (403 du proxy, `connect_rejected`)
-
-| Domaine | Utilité | Contournement officiel ? |
-|---|---|---|
-| `huggingface.co` | poids Qwen3-TTS, Chatterbox, faster-whisper (`Systran/faster-whisper-small`) | ModelScope pour Qwen uniquement, bloqué aussi |
-| `modelscope.cn`, `www.modelscope.cn` | miroir officiel des poids Qwen3-TTS (README Qwen) | — |
-| `download.pytorch.org` | roues PyTorch CPU | oui : PyPI (torch 2.15.0+cu132 installé, tourne sur CPU, mais plus lourd) |
-| `openaipublic.azureedge.net` | poids Whisper d'origine (openai-whisper) | — |
-| `hf-mirror.com`, `www.kaggle.com` | testés par curiosité, refusés aussi (et non officiels, donc non utilisés) | — |
-| `github.com` (pages web), `codeload.github.com` (archives) | README Qwen3-TTS, code source Chatterbox V3 | README via `raw.githubusercontent.com` ; Chatterbox V3 non |
-
-Domaines accessibles : `pypi.org`, `files.pythonhosted.org`, `raw.githubusercontent.com`, `api.github.com`, `elevenlabsusercontent.com`.
-
-**Pour débloquer :** autoriser `huggingface.co` dans la politique réseau de l'environnement (avec ses CDN de fichiers :
-`cdn-lfs.huggingface.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`), puis relancer
-`scripts/lancer_tout.sh <content.mp3>`. Tout le reste est prêt.
-
-## Environnement
-
-- 4 cœurs Intel Xeon 2,1 GHz, 15,7 Gio de RAM (sans swap), ~49 Gio disque libre au moment du test.
-- Python 3.13 système, mais venvs `uv` séparés : 3.12 pour Qwen (qwen-tts 0.x, transformers 4.57.3, faster-whisper 1.2.1),
-  3.11 pour Chatterbox (version de Python recommandée par Resemble AI).
-- `pip install -U qwen-tts faster-whisper` : **OK** depuis PyPI. Torch vient de PyPI (version CUDA, utilisable sur CPU) car download.pytorch.org est bloqué.
-- `pip install chatterbox-tts` : **OK** sur Python 3.11 (version 0.1.7, torch 2.6.0 fixé par le paquet). Attention : la version PyPI 0.1.7 n'accepte que `from_pretrained(device)`, ce qui donne le multilingue **V2**. La V3 recommandée par le README n'existe que dans le dépôt GitHub, et `codeload.github.com` renvoie 403 pour l'archive (pas de `git clone` possible non plus). Le script B essaie la V3 et revient à la V2 sinon. `ChatterboxMultilingualTTS.generate(text, language_id, audio_prompt_path, …)` est vérifié dans le code installé.
-- ffmpeg 6.1.1 présent. **`sox` absent** : qwen-tts l'avertit à l'import (« SoX could not be found »). À installer (`apt-get install sox`) avant le vrai test.
-- flash-attn absent : normal sur CPU, qwen-tts bascule sur l'implémentation PyTorch.
-
-## Licences (vérifiées sur les dépôts officiels ; fiches Hugging Face inaccessibles)
-
-| Modèle | Licence | Usage commercial |
-|---|---|---|
-| Qwen3-TTS (code et poids, `Qwen/Qwen3-TTS-*`) | Apache 2.0 (LICENSE du dépôt QwenLM/Qwen3-TTS) | oui. À reconfirmer sur la fiche HF dès qu'elle sera accessible |
-| Chatterbox / Chatterbox Multilingual (Resemble AI) | MIT | oui. Le README précise que le dépôt est désormais une archive sans support ni mises à jour. Les sorties contiennent un filigrane audio imperceptible (Perth) |
-| faster-whisper + Whisper small | MIT | oui |
-
-**À noter pour C :** il n'existe pas de VoiceDesign 0.6B. Le seul modèle VoiceDesign publié est `Qwen3-TTS-12Hz-1.7B-VoiceDesign`.
-Le script C l'utilise. Il sera environ 3 fois plus lent sur CPU que le 0.6B, mais il ne sert qu'une fois pour créer la voix de Roger.
-La routine quotidienne (D) reste sur le 0.6B Base.
+Relance n° 3 du 7 décembre 2026 (vers 03:50–04:20 UTC), en exécution automatique sans surveillance.
+**Les quatre variantes ont été générées.** Le réseau passe désormais : `huggingface.co` répond 200 et les poids arrivent
+par `us.aws.cdn.hf.co` (206 sur une requête Range).
+**ElevenLabs : aucun crédit consommé.** Le seul appel a été `creative_get_flow_run_status`, une lecture gratuite qui a servi à obtenir l'URL fraîche du MP3 radiateur.
 
 ## Tableau des variantes
 
-| Var. | Moteur | Licence | Génération | Facteur temps réel | RAM max | Écarts de transcription | Problèmes |
-|---|---|---|---|---|---|---|---|
-| 0 | ElevenLabs eleven_v4 (référence « Moi ») | — | — | — | — | non vérifiés (pas de Whisper) | extrait coupé sans Whisper, voir plus bas |
-| A | Qwen3-TTS 0.6B Base, clone « Moi » | Apache 2.0 | — | — | — | — | poids non téléchargeables (huggingface.co 403) |
-| B | Chatterbox Multilingual (V2 via PyPI, V3 si dispo), clone « Moi » | MIT | — | — | — | — | poids non téléchargeables (huggingface.co 403) |
-| C | Qwen3-TTS **1.7B** VoiceDesign, « Roger » | Apache 2.0 | — | — | — | — | poids non téléchargeables ; pas de VoiceDesign 0.6B |
-| D | Qwen3-TTS 0.6B Base, clone de C | Apache 2.0 | — | — | — | — | dépend de C |
+Texte de test : « Tu sens un courant d'air glacé… elle laisse passer le froid ? » (8 phrases, 75 mots), généré phrase par phrase avec 350 ms de silence entre les phrases.
+Les temps de génération ne comptent pas le chargement du modèle (15 à 25 s). La RAM max est celle du processus entier, transcription Whisper comprise.
 
-## Référence « Moi » (`ref_moi.wav`, `0_ref_moi_elevenlabs.mp3`)
+| Var. | Moteur | Licence (fiche HF) | Durée audio | Génération | Facteur temps réel | RAM max | Écarts de transcription | Problèmes |
+|---|---|---|---|---|---|---|---|---|
+| 0 | ElevenLabs eleven_v4, voix « Moi » (extrait de référence) | — (payant) | 11,9 s | — | — | — | « brûlant » transcrit « brûlure » (erreur de Whisper small : le modèle medium l'entend bien) | aucun |
+| A | Qwen3-TTS-12Hz-**0.6B-Base**, clone de « Moi » | Apache 2.0 | 23,9 s | 166 s | **6,95** | 6,3 Gio | **« Roger a » → « regez »**. Un/Deux/Trois → 1/2/3 (simple écriture de Whisper, pas une faute) | Le nom « Roger » semble mal prononcé. Débit rapide (environ 3,1 mots/s) |
+| B | Chatterbox Multilingual **V2** (chatterbox-tts 0.1.7, PyPI), clone de « Moi » | MIT | 36,0 s | 218 s | 6,05 | 6,9 Gio | aucun (hors 1/2/3) | Débit lent et longs silences : 8 pauses de 0,8 à 1,5 s. 2 « forcing EOS » (fin de phrase forcée après répétition de jetons) sans perte de texte. V3 indisponible sur PyPI. Filigrane audio Perth intégré |
+| C | Qwen3-TTS-12Hz-**1.7B-VoiceDesign**, « Roger » (essai 1 sur 3 retenu) | Apache 2.0 | 24,2 s | 133 s | 5,51 | 9,9 Gio | **aucun, transcription parfaite** | L'essai 2 a oublié un mot (« en »). L'essai 3 a fait 4 écarts (« glaissé », « conne à joie »). Il faut donc toujours contrôler avec Whisper |
+| D | Qwen3-TTS-12Hz-0.6B-Base, clone de C (`roger_ref.wav`) | Apache 2.0 | 23,3 s | 128 s | 5,50 | 6,2 Gio | aucun (hors 1/2/3) | **La voix dérive vers le grave** (F0 médiane de 99 Hz contre 121 Hz pour la référence). La référence ne dure que 7,5 s, voir plus bas |
 
-Sans faster-whisper, la découpe a été faite par **détection des silences** (ffmpeg `silencedetect`, −35 dB, 150 ms) :
+### Contrôle sans écoute : similarité de locuteur et hauteur de voix
 
-| Plage (s) | Proposition de la citation |
-|---|---|
-| 0,17 – 1,78 | Ton radiateur est brûlant en bas… |
-| 2,09 – 3,11 | mais froid en haut ? |
-| 3,67 – 4,92 | Ce n'est pas une panne. |
-| 5,12 – 6,05 | C'est une bulle d'air. |
-| 6,28 – 7,79 | L'air est plus léger que l'eau : |
-| 8,14 – 10,38 | il monte et se coince en haut du radiateur, |
-| 10,60 – 11,72 | pile à la place de l'eau chaude. |
-| *pause 11,72 – 12,06* | |
+`scripts/similarite_locuteur.py` mesure le cosinus entre empreintes vocales (encodeur vocal de Chatterbox ; 1 = même voix)
+et la F0 médiane (pyin). Résultats dans `mesures_similarite.json`.
 
-Les 7 blocs de parole correspondent exactement aux 7 propositions de la citation, et leur durée suit la longueur du texte.
-Coupe faite à **11,90 s**, au milieu de la pause, avec un fondu de 100 ms. Sortie en WAV mono 24 kHz, 16 bits.
-C'est très probablement juste, mais **non vérifié à l'oreille ni par Whisper**. `scripts/decoupe_ref_moi.py` refait la découpe
-proprement avec les horodatages par mot de faster-whisper dès que le réseau le permet.
+| Comparaison | Similarité | F0 médiane |
+|---|---|---|
+| ref_moi ↔ A (Qwen) | 0,964 | 118,6 → 128,6 Hz |
+| ref_moi ↔ B (Chatterbox) | 0,963 | 118,6 → 134,7 Hz |
+| ref_moi ↔ C (Roger) | 0,769 | 118,6 → 120,0 Hz (« Roger » est donc bien une autre voix, pas plus grave) |
+| roger_ref ↔ D | 0,872 | 121,4 → **99,2 Hz** |
+| C ↔ D | 0,920 | — |
+| *Essai annexe D-bis : référence de 11,5 s (jusqu'à « allumée. »)* | ***0,947 / 0,948*** | *118,6 → 110,7 Hz* |
 
-**Horodatages par mot de faster-whisper : non évalués.** Le modèle n'a pas pu être téléchargé, donc impossible de dire s'ils sont assez
-propres pour remplacer ceux d'ElevenLabs dans les sous-titres. Le script les enregistre dans `horodatages_ref_moi.json` pour cette vérification.
+Lecture : A et B clonent « Moi » aussi bien l'un que l'autre, un peu plus aigu que l'original. D, avec une référence de 7,5 s, s'éloigne nettement de C.
+Avec une référence de 11,5 s (essai annexe, non conservé), la ressemblance remonte à 0,95. Mais cet essai a lui aussi transformé « Roger a » en « rejet à ».
+La coupe « environ 12 s, à la fin de « gestes. » » prévue dans le script ne tombe qu'à 7,5 s, parce que C parle vite.
+**Pour la routine quotidienne, il faut une référence Roger de 11 à 15 s.**
+
+### Points de vigilance
+
+- **« Roger a » est mal prononcé (ou mal lié) par le clone Qwen 0.6B dans 2 essais sur 3** (A, D-bis). C'est le nom de la chaîne. Pistes : écrire « Roger, il a… » ou « Roger a enfin… » avec une virgule, puis contrôler automatiquement par Whisper et régénérer la phrase en cas d'écart (la génération se fait phrase par phrase, donc on ne refait que la phrase fautive).
+- C (VoiceDesign) n'est pas déterministe : 1 essai sur 3 est parfait, 1 sur 3 est mauvais. Ce n'est pas gênant, car il ne sert qu'une fois, pour créer la voix.
+- B est un tiers plus lent à l'écoute (36 s au lieu de 24 s) pour le même texte : mauvais pour un format TikTok de 60 s, sauf à raccourcir les silences après coup.
+
+## Horodatages par mot de faster-whisper pour les sous-titres
+
+Évalués sur l'épisode radiateur complet (62 s, 215 mots, `horodatages_ref_moi.json`) et sur chaque sortie (`horodatages_*.json`).
+
+- **Calage : bon.** Aucun chevauchement, aucun mot de plus d'une seconde, les pauses sont bien respectées, et la fin tombe à 62,18 s pour un audio de 62,28 s. C'est utilisable pour des sous-titres mot à mot.
+- **À nettoyer avant usage (simple post-traitement) :**
+  - Les élisions sont coupées en deux jetons (« n » + « 'est », « l » + « 'eau ») avec des durées de 40 à 60 ms. Il faut les recoller (`commun.transcrire` le fait déjà pour le texte).
+  - Les « ? » sont isolés comme des mots, avec une durée parasite (jusqu'à 0,48 s). Il faut les rattacher au mot précédent.
+  - 23 jetons sur 215 durent moins de 80 ms : à regrouper par groupes de 2 ou 3 mots pour l'affichage.
+  - Les nombres sont écrits en chiffres (« Un : » devient « 1. »).
+- **Le texte reconnu n'est pas fiable mot pour mot.** Avec le modèle small : « brûlure » pour « brûlant », « bouts » pour « boues », « camp » pour « quand ». Le modèle medium (69 s pour 62 s d'audio) corrige « brûlant » et « quand », mais garde « bouts », « barres » et « tuyau ».
+- **Conclusion :** ne pas afficher le texte de Whisper. Il vaut mieux **aligner le script connu sur les horodatages de Whisper**
+  (on garde les mots du script et les temps de Whisper, appariés par `difflib`, comme dans `commun.comparer`). Ainsi l'orthographe est exacte et le calage reste celui de Whisper.
+  Avec ce traitement, les horodatages de faster-whisper (small suffit) peuvent remplacer ceux d'ElevenLabs.
+
+## Estimation : 3 voix off d'environ 60 s par jour sur ce CPU
+
+Machine : 4 cœurs Xeon à 2,1 GHz, 15,7 Gio de RAM, sans GPU, en float32.
+
+| Poste | Qwen 0.6B Base (clone Roger, comme D) | Chatterbox V2 |
+|---|---|---|
+| Génération de 60 s d'audio (RTF de 5,5 à 7) | 5,5 à 7 min | ~6 min, mais pour seulement ~40 s de texte « utile » au rythme de Qwen |
+| Chargement du modèle (une fois par lot) | ~20 s | ~25 s |
+| Contrôle Whisper small par voix off | ~25 s | ~25 s |
+| **3 voix off** | **≈ 18 à 23 min** | ≈ 27 à 30 min pour le même texte |
+| Avec ~1 phrase sur 8 régénérée après contrôle | **≈ 20 à 26 min par jour** | — |
+
+C'est jouable en tâche de nuit. Il faut tout faire tourner **en séquence**, car C seul monte à 10 Gio de RAM.
+La création de la voix (C) est un coût unique : 2 à 3 min par essai et 3 essais conseillés.
+
+## Recommandation
+
+**D est la bonne voie** : Roger conçu une fois avec VoiceDesign 1.7B, puis cloné chaque jour avec le 0.6B Base. C'est gratuit, sous licence Apache 2.0, et c'est le plus rapide (RTF 5,5).
+Deux conditions : une référence Roger de 11 à 15 s, et un contrôle Whisper avec régénération automatique des phrases fautives (surtout autour de « Roger »).
+Rien ne remplace une **écoute humaine** des 5 MP3 avant de décider : les mesures ci-dessus ne disent rien du naturel, de l'intonation ni de l'accent.
+
+## Modifications apportées aux scripts (ils tournent maintenant de bout en bout)
+
+- `av<17` : PyAV 18 et 19 ont retiré l'argument `metadata_errors` qu'utilise faster-whisper 1.2.1, ce qui faisait planter toute transcription.
+- `setuptools<81` dans le venv Chatterbox : sans `pkg_resources`, le filigrane Perth valait `None` et `from_pretrained` plantait.
+- `commun.transcrire` recolle les mots avec leurs espaces d'origine (« l'eau » au lieu de « l 'eau ») et `_mots` normalise « ' ».
+  Sans cela, les comparaisons signalaient de faux écarts et `decoupe_ref_moi.py` ne trouvait pas « eau chaude ».
+- `commun.bilan` enregistre désormais `horodatages_<variante>.json`.
+- `lancer_tout.sh` : `/usr/bin/time` est absent du conteneur, donc il n'est utilisé que s'il existe. Ajout de `similarite_locuteur.py`.
+- `sox` installé par apt (OK). Le texte de test, la description de « Roger » et la normalisation n'ont pas été modifiés.
+- La découpe de `ref_moi.wav` par Whisper tombe exactement à 11,90 s, comme l'ancienne découpe par silences. Le fichier est inchangé à l'octet près.
+
+## Licences (vérifiées sur les fiches Hugging Face)
+
+| Modèle | Licence | Usage commercial |
+|---|---|---|
+| `Qwen/Qwen3-TTS-12Hz-0.6B-Base`, `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign`, `Qwen/Qwen3-TTS-Tokenizer-12Hz` | Apache 2.0, sans accès restreint | oui |
+| `ResembleAI/chatterbox` | MIT | oui (dépôt archivé, filigrane Perth dans les sorties) |
+| `Systran/faster-whisper-small` (et medium) | MIT | oui |
 
 ## Contenu du dossier
 
-- `ref_moi.wav`, `0_ref_moi_elevenlabs.mp3` (loudnorm I=−16, TP=−1,5, LRA=11, MP3 mono 44,1 kHz 128 kb/s).
-- `roger_ref.wav` : **absent**, car il dépend de C.
-- `scripts/commun.py` : texte de test, découpe phrase par phrase avec silences de 350 ms, mesures (temps, facteur temps réel, RAM max),
-  normalisation, transcription faster-whisper (small, fr, `word_timestamps=True`), et calcul des mots faux, oubliés ou ajoutés.
-- `scripts/decoupe_ref_moi.py`, `variante_A_qwen_moi.py`, `variante_B_chatterbox_moi.py`, `variante_C_qwen_design.py`
-  (3 essais, garde celui qui a le moins d'écarts de transcription), `variante_D_qwen_roger_clone.py` (environ 12 s de C, coupées à la fin de « gestes. »).
-- `scripts/lancer_tout.sh` : installe les deux venvs et enchaîne tout.
-
-Les appels d'API ont été vérifiés contre le code installé de qwen-tts (`create_voice_clone_prompt`, `generate_voice_clone`,
-`generate_voice_design`, `language="French"`) et contre le code installé de chatterbox-tts 0.1.7 (`from_pretrained(device)`, `generate(text, language_id="fr", audio_prompt_path=…)`). Les scripts **n'ont pas pu être exécutés** de bout en bout, faute de poids.
+- MP3 normalisés (loudnorm I=−16, TP=−1,5, LRA=11, mono 44,1 kHz 128 kb/s) : `0_ref_moi_elevenlabs`, `A_moi_qwen`, `B_moi_chatterbox`,
+  `C_roger_design` (= essai 1), `D_roger_clone`, ainsi que `C_essai1..3` pour comparer.
+- Références : `ref_moi.wav` (11,9 s), `roger_ref.wav` (7,5 s) avec `roger_ref.txt`.
+- Mesures : `mesures_*.json` (durée, temps, RTF, RAM, transcription, écarts), `mesures_similarite.json`, horodatages `horodatages_*.json`.
+- `scripts/` : `lancer_tout.sh <content.mp3>` refait tout (environ 25 min, plus environ 12 Gio de poids et 12 Gio de venvs au premier lancement).
+  Les venvs (`scripts/.vq`, `scripts/.vc`) et les poids ne sont pas versionnés (`.gitignore`).
