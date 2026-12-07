@@ -1,0 +1,4 @@
+scripts/.vq/
+scripts/.vc/
+scripts/__pycache__/
+_*.wav

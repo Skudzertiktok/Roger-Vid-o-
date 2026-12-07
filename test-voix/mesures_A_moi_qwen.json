@@ -1,0 +1,18 @@
+{
+  "variante": "A_moi_qwen",
+  "duree_s": 23.89,
+  "generation_s": 166.0,
+  "rtf": 6.95,
+  "ram_max_mo": 6479,
+  "transcription": "Tu sens un courant d'air glacé sous ta porte d'entrée. Pas de panique, ça se règle en un après-midi. La solution tient en trois gestes. 1. Repère la fuite avec une bougie allumée. 2. Colle un joint en mousse tout autour du cadre. 3. Ajoute un bas de porte à brosse. Et voilà, regez enfin les pieds au chaud. Et toi ta porte, elle laisse passer le froid.",
+  "ecarts": {
+    "faux": [
+      "un → 1",
+      "deux → 2",
+      "trois → 3",
+      "roger a → regez"
+    ],
+    "oublies": [],
+    "ajoutes": []
+  }
+}

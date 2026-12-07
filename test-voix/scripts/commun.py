@@ -36,7 +36,7 @@ def normaliser_mp3(wav_in, mp3_out):
 
 
 def _mots(t):
-    t = unicodedata.normalize("NFC", t.lower()).replace("’", "'")
+    t = unicodedata.normalize("NFC", t.lower()).replace("’", "'").replace(" '", "'")
     return re.findall(r"[\wàâäçéèêëîïôöùûüÿœæ'-]+", t)
 
 
@@ -57,8 +57,10 @@ def transcrire(chemin, modele="small"):
     from faster_whisper import WhisperModel
     m = WhisperModel(modele, device="cpu", compute_type="int8")
     segs, _ = m.transcribe(str(chemin), language="fr", word_timestamps=True, beam_size=5)
-    mots = [(w.word.strip(), round(w.start, 2), round(w.end, 2), round(w.probability, 2)) for s in segs for w in s.words]
-    return " ".join(w[0] for w in mots), mots
+    brut = [w for s in segs for w in s.words]
+    mots = [(w.word.strip(), round(w.start, 2), round(w.end, 2), round(w.probability, 2)) for w in brut]
+    # les mots de faster-whisper portent leur propre espace initial (« l » + « 'eau ») : on les recolle tels quels
+    return "".join(w.word for w in brut).strip(), mots
 
 
 def bilan(nom, wav, sr, t_gen, mp3_out):

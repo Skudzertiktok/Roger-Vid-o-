@@ -8,7 +8,7 @@ texte, mots = transcrire(src)
 (ICI / "horodatages_ref_moi.json").write_text(json.dumps(mots, ensure_ascii=False, indent=1))
 fin = None
 for i in range(1, len(mots)):
-    if mots[i - 1][0].lower().strip(",.") == "eau" and mots[i][0].lower().startswith("chaude"):
+    if mots[i - 1][0].lower().strip(",.'’").endswith("eau") and mots[i][0].lower().startswith("chaude"):
         fin = mots[i][2]
         suivant = mots[i + 1][1] if i + 1 < len(mots) else fin + 0.3
         break
