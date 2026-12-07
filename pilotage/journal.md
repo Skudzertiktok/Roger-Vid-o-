@@ -6,6 +6,10 @@
 | 2026-12-06 | 18:30 | B | Piscine abandonnée → bain nordique | 6b1556da1c202fc1dc879bb6 | 62,5 s |
 | 2026-12-06 | 22:00 | B | Phare abandonné → refuge d'hiver | 6b15600c1c202fc1dc8cdfab | 62,5 s |
 | 2026-12-07 | 12:00 | B | Wagon abandonné → chalet en forêt | 6b149c191835e1e9e9f6b0fe | 62,5 s |
+| 2026-12-07 | 20:00 | B | Serre abandonnée → jardin d'hiver | 6b16f9fcef482d194dc6ca47 | 62,5 s |
+| 2026-12-07 | 22:00 | B | Kiosque abandonné → patinoire de Noël (sortie en même temps que la vidéo température, supprimée sur TikTok par le propriétaire, republiée le 8 à 18 h) | 6b1717b202be411e0777e436 | 62,5 s |
+| 2026-12-08 | 12:00 | B | Moulin abandonné → maison d'hiver | 6b173dbeed2dd96a90685810 | 62,5 s |
+| 2026-12-08 | 18:00 | B | Kiosque abandonné → patinoire de Noël (republication) | 6b173d2a6c365516ba84d020 | 62,5 s |
 | 2026-12-09 | 18:00 | A | Robinet de jardin avant le gel | 6b14609a1835e1e9e9d8ca01 | 62,9 s |
 
 ## Vidéos produites, en attente (videos/secours/)
