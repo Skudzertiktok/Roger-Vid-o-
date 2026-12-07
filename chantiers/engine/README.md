@@ -1,0 +1,48 @@
+# Les Chantiers de Roger — moteur 3D
+
+Vidéos « avant → après » en 3D faites par le code, sans voix, avec des bruitages ASMR synthétisés (aucune banque de sons, aucune IA).
+
+- `index.html` + `scene.js` : la scène Three.js, rendue image par image avec `renderAt(t)`.
+- `render.mjs` : rendu dans Chromium sans écran (Playwright).
+- `sfx.py` : bruitages fabriqués d'après `events.json` (numpy + scipy).
+
+```bash
+npm install
+node render.mjs preview 1,20,40,60      # aperçus dans preview/
+node render.mjs frames 30 4             # images dans frames/ + events.json
+python3 sfx.py events.json 62.5 sons.wav
+ffmpeg -framerate 30 -i frames/f_%05d.jpg -i sons.wav -map 0:v -map 1:a -c:v libx264 -crf 18 -pix_fmt yuv420p \
+  -af "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150,alimiter=limit=0.85,loudnorm=I=-14:TP=-1.5:LRA=11" \
+  -c:a aac -b:a 192k -shortest video.mp4
+```
+
+## Épisodes 2 et suivants (scènes en modules, voix off)
+
+- `core.js` : outils communs (rendu, `anim()`, ciel, caméra). Chaque épisode a son intégrateur `sceneN.js` et ses modules `epN/m*.js` (contrat dans `epN/layout.js`, règles dans `epN/BRIEF.md`).
+- `sfxN.py` : bruitages de l'épisode N. `vo_mix.py` : voix off (répliques dans `vo/manifest.json`, mp3 dans `vo/raw/`), bruitages baissés seulement pendant les phrases, sous-titres mot à mot. `encode.sh` : encodage final.
+
+```bash
+SCENE=scene2.js OUT=ep02 node render.mjs frames 30 4   # images + events.json + meta.json dans ep02/
+python3 sfx2.py ep02                                   # ep02/sons.wav
+python3 vo_mix.py 2 ep02                               # ep02/mix.wav + ep02/capt/
+./encode.sh ep02 Chantier_02_piscine_bain_nordique.mp4
+```
+
+Épisode 3 (phare en ruine → refuge d'hiver), même chaîne :
+
+```bash
+SCENE=scene3.js OUT=ep03 node render.mjs frames 30 4
+python3 sfx3.py ep03
+python3 vo_mix.py 3 ep03
+./encode.sh ep03 Chantier_03_phare_refuge_hiver.mp4
+```
+
+Épisode 1 avec voix off (images et bruitages de `scene.js` / `sfx.py`, rendus dans le dossier courant) :
+
+```bash
+mkdir -p ep01 && ln -sfn ../frames ep01/frames && ln -sf ../sons.wav ep01/sons.wav
+python3 vo_mix.py 1 ep01
+./encode.sh ep01 Chantier_01_wagon_chalet_voix.mp4
+```
+
+`vo_mix.py` ramène le mix à -20 LUFS avant le master pour que chaque épisode entre au même niveau dans le compresseur.
