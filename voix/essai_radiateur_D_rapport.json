@@ -1,0 +1,172 @@
+{
+ "duree_voix_s": 66.64,
+ "dernier_mot_s": 66.35,
+ "nb_phrases": 20,
+ "phrases_regenerees": 1,
+ "prises_totales": 21,
+ "temps_total_s": 452.5,
+ "chargement_s": 5.0,
+ "ecarts_restants": [],
+ "phrases": [
+  {
+   "phrase": "Ton radiateur est brûlant en bas… mais froid en haut ?",
+   "essais": 1,
+   "score": 0,
+   "duree": 3.0,
+   "entendu": "Ton radiateur est brûlant en bas. Mets froid en haut.",
+   "texte_tts": "Ton radiateur est brûlant en bas… mais froid en haut ?"
+  },
+  {
+   "phrase": "Ce n'est pas une panne.",
+   "essais": 1,
+   "score": 0,
+   "duree": 0.98,
+   "entendu": "Ce n'est pas une panne.",
+   "texte_tts": "Ce n'est pas une panne."
+  },
+  {
+   "phrase": "C'est une bulle d'air.",
+   "essais": 1,
+   "score": 0,
+   "duree": 1.13,
+   "entendu": "C'est une bulle d'air.",
+   "texte_tts": "C'est une bulle d'air."
+  },
+  {
+   "phrase": "L'air est plus léger que l'eau :",
+   "essais": 1,
+   "score": 0,
+   "duree": 1.14,
+   "entendu": "L'air est plus léger que l'eau.",
+   "texte_tts": "L'air est plus léger que l'eau :"
+  },
+  {
+   "phrase": "il monte et se coince en haut du radiateur, pile à la place de l'eau chaude.",
+   "essais": 1,
+   "score": 0,
+   "duree": 3.87,
+   "entendu": "Il monte et se coince en haut du radiateur, pile à la place de l'eau chaude.",
+   "texte_tts": "il monte et se coince en haut du radiateur, pile à la place de l'eau chaude."
+  },
+  {
+   "phrase": "Résultat : la moitié du radiateur ne chauffe plus, et tu montes le thermostat pour rien.",
+   "essais": 1,
+   "score": 0,
+   "duree": 5.09,
+   "entendu": "Résultat, la moitié du radiateur ne chauffe plus et tu montes le thermostat pour rien.",
+   "texte_tts": "Résultat : la moitié du radiateur ne chauffe plus, et tu montes le thermostat pour rien."
+  },
+  {
+   "phrase": "La solution, ça s'appelle purger, et ça prend cinq minutes.",
+   "essais": 1,
+   "score": 0,
+   "duree": 3.42,
+   "entendu": "La solution, ça s'appelle purger et ça prend 5 minutes.",
+   "texte_tts": "La solution, ça s'appelle purger, et ça prend cinq minutes."
+  },
+  {
+   "phrase": "Un : coupe le chauffage et attends que le radiateur refroidisse.",
+   "essais": 1,
+   "score": 0,
+   "duree": 3.43,
+   "entendu": "1. Coupe le chauffage et attend que le radiateur refroidisse.",
+   "texte_tts": "Un : coupe le chauffage et attends que le radiateur refroidisse."
+  },
+  {
+   "phrase": "Deux : en haut, du côté opposé aux tuyaux, il y a une petite vis, le purgeur.",
+   "essais": 1,
+   "score": 0,
+   "duree": 5.44,
+   "entendu": "Deux, en haut, du côté opposé au tuyau, il y a une petite vis, le purgeur.",
+   "texte_tts": "Deux : en haut, du côté opposé aux tuyaux, il y a une petite vis, le purgeur."
+  },
+  {
+   "phrase": "Mets un chiffon et un petit récipient juste en dessous.",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.78,
+   "entendu": "mets un chiffon et un petit récipient juste en dessous.",
+   "texte_tts": "Mets un chiffon et un petit récipient juste en dessous."
+  },
+  {
+   "phrase": "Trois : ouvre-le doucement, avec une clé de purge ou un tournevis.",
+   "essais": 1,
+   "score": 0,
+   "duree": 4.33,
+   "entendu": "3. Ouvre le doucement avec une clé de purge ou un tournevis.",
+   "texte_tts": "Trois : ouvre-le doucement, avec une clé de purge ou un tournevis."
+  },
+  {
+   "phrase": "Ça siffle : c'est l'air qui sort.",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.11,
+   "entendu": "Sa cifle, c'est l'air qui sort.",
+   "texte_tts": "Ça siffle : c'est l'air qui sort."
+  },
+  {
+   "phrase": "Dès que l'eau coule, tu refermes.",
+   "essais": 2,
+   "score": 0,
+   "duree": 1.6,
+   "entendu": "Dès que l'eau coule, tu refermes.",
+   "texte_tts": "Dès que l'eau coule, tu refermes."
+  },
+  {
+   "phrase": "Dernier réflexe : après une purge, la pression de la chaudière baisse.",
+   "essais": 1,
+   "score": 0,
+   "duree": 3.81,
+   "entendu": "Dernier réflexe, après une purge, la pression de la chaudière baisse.",
+   "texte_tts": "Dernier réflexe : après une purge, la pression de la chaudière baisse."
+  },
+  {
+   "phrase": "Regarde le manomètre : selon ton logement, il faut en général entre un et deux bars.",
+   "essais": 1,
+   "score": 0,
+   "duree": 4.66,
+   "entendu": "Regarde le manomètre. Selon ton logement, il faut en général entre un et deux bars.",
+   "texte_tts": "Regarde le manomètre : selon ton logement, il faut en général entre un et deux bars."
+  },
+  {
+   "phrase": "Sinon, tu la remontes avec le robinet de remplissage.",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.98,
+   "entendu": "Sinon, tu la remontes avec le robinet de remplissage.",
+   "texte_tts": "Sinon, tu la remontes avec le robinet de remplissage."
+  },
+  {
+   "phrase": "Attention : si c'est le bas qui est froid, c'est l'inverse.",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.77,
+   "entendu": "Attention, si c'est le bas qui est froid, c'est l'inverse.",
+   "texte_tts": "Attention : si c'est le bas qui est froid, c'est l'inverse."
+  },
+  {
+   "phrase": "Ce sont des boues, et là, il faut un pro.",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.63,
+   "entendu": "Ce sont des bouts. Et là, il faut un pro.",
+   "texte_tts": "Ce sont des boues, et là, il faut un pro."
+  },
+  {
+   "phrase": "Roger, lui, a retrouvé un radiateur tout chaud.",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.74,
+   "entendu": "Roger, lui, a retrouvé un radiateur tout chaud.",
+   "texte_tts": "Roger, lui, a retrouvé un radiateur tout chaud."
+  },
+  {
+   "phrase": "Et toi, ton dernier coup de purge, il date de quand ?",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.66,
+   "entendu": "Et toi, ton dernier coup de purge ? Il date de quand ?",
+   "texte_tts": "Et toi, ton dernier coup de purge, il date de quand ?"
+  }
+ ]
+}

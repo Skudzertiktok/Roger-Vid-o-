@@ -1,0 +1,12 @@
+{
+ "methode": "Découpes de test-voix/D_roger_clone.mp3 aux milieux des silences entre phrases (énergie < -45 dB). Phrase neutre (~10,5 s) générée avec le 0.6B Base et chaque découpe, graines 1 et 2. Similarité = cosinus des empreintes vocales Chatterbox avec D entier ; F0 médiane pyin (même méthode que test-voix/scripts/similarite_locuteur.py). D : F0 99,2 Hz. Objectif : similarité >= 0,93 et F0 dans 91,2-107,2 Hz.",
+ "phrase_test": "Avant les grands froids, prends dix minutes pour vérifier les joints de tes fenêtres et nettoyer les grilles d'aération. C'est simple, ça ne coûte presque rien, et ta maison restera saine et confortable tout l'hiver.",
+ "candidats": {
+  "R1 phrases 1-5 (0,00-13,48 s)": {"duree_ref": 13.48, "sim_ref_D": 0.987, "f0_ref": 101.5, "graine1": [0.950, 91.2], "graine2": [0.935, 91.7]},
+  "R2 phrases 2-6 (2,50-16,31 s)": {"duree_ref": 13.81, "sim_ref_D": 0.991, "f0_ref": 91.5, "graine1": [0.940, 88.6], "graine2": [0.947, 82.9]},
+  "R3 phrases 3-7 (4,87-19,74 s)": {"duree_ref": 14.87, "sim_ref_D": 0.994, "f0_ref": 93.1, "graine1": [0.946, 94.2], "graine2": [0.951, 88.9]},
+  "R4 phrases 5-8 (10,36-23,25 s) RETENUE": {"duree_ref": 12.89, "sim_ref_D": 0.983, "f0_ref": 98.6, "graine1": [0.947, 103.3], "graine2": [0.953, 100.9]},
+  "R5 phrases 4-7 (7,24-19,74 s)": {"duree_ref": 12.5, "sim_ref_D": 0.989, "f0_ref": 93.3, "graine1": [0.944, 88.9], "graine2": [0.949, 88.9]}
+ },
+ "essai_radiateur": {"similarite_D": 0.975, "f0": 98.0}
+}
