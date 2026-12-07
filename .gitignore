@@ -3,3 +3,5 @@
 *.jpg
 *.wav
 tmp_*
+__pycache__/
+parts_*.txt
