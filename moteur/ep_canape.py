@@ -3,7 +3,7 @@ from epcore import *
 from ep_rad import radiator, thermostat, env_r, RAD_X, RAD_Y, RAD_Z, RW_, RH_
 from w_canape import WORDS, VEND, M
 
-OFF, TAIL = 0.3, 2.8
+OFF, TAIL = 0.3, 3.2
 
 def K(word, n=1):
     """Début du n-ième mot `word` (comparaison sans ponctuation ni casse)."""
@@ -164,10 +164,10 @@ def S4(tv):
     """1 · Dégage le devant : le canapé recule."""
     u = ease(at(tv, K("canapé", 2) - 0.2, K("Laisse")))
     zb = -2.05 + 1.1 * u
-    p = (0.12, 0, -0.75 + 1.1 * u)
+    p = (-0.1, 0, -0.55)
     items = salon(0.9) + sofa(zb)
     items += rog(pos=p, yaw=face(p, (RAD_X, 1, zb + 0.4)), armR=(0.3, 1.2), armL=(0.3, 1.2), lean=0.12, brow=0.0, mouth=talk(tv), t=tv)[0]
-    cam = cam_lerp(((1.6, 3.0, 2.4), (0.75, 0.45, -1.2), 56), ((1.5, 2.9, 2.2), (0.75, 0.45, -1.15), 56), at(tv, T_UN, T_DEUX))
+    cam = cam_lerp(((1.3, 3.0, 2.5), (0.6, 0.45, -1.2), 58), ((1.25, 2.9, 2.3), (0.6, 0.45, -1.15), 58), at(tv, T_UN, T_DEUX))
     def post(img, cam):
         ov.paste(img, ov.pill("1 · DÉGAGE LE DEVANT", 54, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_UN))
         if tv >= K("buffet") - 0.1:
