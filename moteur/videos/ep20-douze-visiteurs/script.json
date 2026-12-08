@@ -318,7 +318,7 @@
         "title": "“PROMPT”"
       },
       "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
-      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente : “prompt”, pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
       "chips": [
         "Repérer",
         "La pancarte",

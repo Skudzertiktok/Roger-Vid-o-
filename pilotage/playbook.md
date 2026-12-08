@@ -57,7 +57,9 @@ modèles (ep20 à ep24).
   (3) Claude explique la cause en une phrase ; (4) trois gestes, bandeaux « 1/3 », « 2/3 », « 3/3 », chacun avec sa
   ligne sur la carte (`card`) et, si utile, l'écran du problème (`site`) ; (5) « RÉSOLU » ; (6) une chute drôle ;
   (7) la dernière réplique de Claude : « Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les
-  consignes à copier-coller dans ton chat avec Claude. » avec le bandeau « COMMENTE / “PROMPT” ».
+  consignes à copier-coller dans ton chat avec Claude. » avec le bandeau « COMMENTE / “PROMPT” », et toujours ce
+  `tts` : « Abonne-toi pour d'autres astuces, et commente : “prompt”, pour recevoir les consignes à copier-coller dans
+  ton chat avec Claude. » (sans la pause après « commente », la voix de Claude dit « commande »).
   Vers le tiers de la vidéo, un bandeau `{ "kicker": "COMMENTE “PROMPT”", "title": "LE GUIDE COMPLET" }`.
 - 15 à 23 répliques courtes (une idée chacune, 12 mots au plus pour Léo). Léo : vif, familier, inquiet puis ravi.
   Claude : posé, précis, une pointe d'humour sec (`mood: "blase"`). Tutoiement. Français correct, ponctuation qui
