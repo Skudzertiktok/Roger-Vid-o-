@@ -15,7 +15,7 @@ def K(word, n=1):
     raise KeyError(word)
 
 MERGE = [(("trois", "à", "six", "mois,"), "3 À 6 MOIS"), (("trois", "gestes."), "3 GESTES")]
-HL = {"GRILLE", "GRISE", "ÉTOUFFE", "L'HUMIDITÉ", "ROGER", "3 GESTES", "VMC", "HUMIDE", "ENCRASSÉE", "MOISISSURE", "UN", "COUPE", "DÉMONTE",
+HL = {"GRILLE", "GRISE", "ÉTOUFFE", "L'HUMIDITÉ", "ROGER", "3 GESTES", "VMC", "HUMIDE", "ENCRASSÉE", "MOISISSURE", "BUÉE", "ODEURS", "NOIRCISSENT", "UN", "COUPE", "DÉMONTE",
       "DEUX", "LAVE-LA", "SAVONNEUSE", "SÈCHE", "ATTENTION", "CAPTEUR", "SEC", "TROIS", "REMONTE-LA", "MARCHE", "FENÊTRES", "D'AIR", "JAMAIS",
       "SCOTCH", "3 À 6 MOIS", "SAIN", "FOIS ?"}
 SUBS = build_subs(WORDS, MERGE)
@@ -143,6 +143,9 @@ def S3(tv):
         else:
             ov.paste(img, ov.pill("ENCRASSÉE = ASPIRE MOINS", 50, HOT), W / 2, 300, scale=ov.pop(tv - t_enc + 0.2))
             if tv >= K("moisissure") - 0.1: ov.paste(img, ov.pill("MOISISSURE", 52, (60, 110, 70)), W / 2, 1460, scale=ov.pop(tv - K("moisissure") + 0.1))
+            for k, lab in enumerate(("BUÉE", "ODEURS", "MURS NOIRS")):
+                tt = K("Résultat") + 0.5 + 0.7 * k
+                if tv >= tt: ov.paste(img, ov.pill(lab, 46, (30, 30, 40)), W / 2, 1570 + 95 * k, scale=ov.pop(tv - tt))
     return items, cam, env_b(0.15), post
 
 def S4(tv):
@@ -237,6 +240,7 @@ def sfx(P):
     P(aud.wind(1.6), T_EXPL + 0.2, 0.35)
     for k in range(3): P(aud.pop(), K("salle", 2) + 0.45 * k, 0.4)
     P(aud.thud(0.3, 120), K("Encrassée"), 0.6); P(aud.pop(), K("moisissure"), 0.4)
+    for k in range(3): P(aud.pop(), K("Résultat") + 0.5 + 0.7 * k, 0.4)
     P(aud.pop(), T_UN, 0.5); P(aud.clunk(), T_UN + 0.4, 0.6); P(aud.creak(), K("démonte"), 0.5); P(aud.pop(), K("tirant"), 0.4)
     P(aud.pop(), T_DEUX, 0.5); P(aud.rainnoise(2.5), T_DEUX + 0.3, 0.25); P(aud.pop(), K("rince"), 0.4); P(aud.ding(), K("rince") + 0.7, 0.5)
     P(aud.pop(), T_ATT, 0.5); P(aud.beep(0.1, 1800), K("capteur"), 0.5); P(aud.pop(), K("sec"), 0.4)
