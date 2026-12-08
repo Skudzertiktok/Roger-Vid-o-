@@ -6,6 +6,8 @@
 | 2026-12-06 | 18:30 | B | Piscine abandonnée → bain nordique | 6b1556da1c202fc1dc879bb6 | 62,5 s |
 | 2026-12-06 | 22:00 | B | Phare abandonné → refuge d'hiver | 6b15600c1c202fc1dc8cdfab | 62,5 s |
 | 2026-12-07 | 12:00 | B | Wagon abandonné → chalet en forêt | 6b149c191835e1e9e9f6b0fe | 62,5 s |
+| 2026-12-07 | 18:00 | A | Fenêtre fermée mais froid : le test de la feuille (vidéo de secours, ancienne voix ElevenLabs, programmée par le gestionnaire) | 6b16aa85ade6f29473f7487a | 62,5 s |
+| 2026-12-07 | 22:00 | A | 22 °C chez toi ? La bonne température pièce par pièce (vidéo de secours, ancienne voix ElevenLabs, programmée par le gestionnaire) | 6b16aa868c7ac14f0dc872e7 | 62,2 s |
 | 2026-12-07 | 20:00 | B | Serre abandonnée → jardin d'hiver | 6b16f9fcef482d194dc6ca47 | 62,5 s |
 | 2026-12-07 | 22:00 | B | Kiosque abandonné → patinoire de Noël (sortie en même temps que la vidéo température, supprimée sur TikTok par le propriétaire, republiée le 8 à 18 h) | 6b1717b202be411e0777e436 | 62,5 s |
 | 2026-12-08 | 12:00 | B | Moulin abandonné → maison d'hiver | 6b173dbeed2dd96a90685810 | 62,5 s |
@@ -15,5 +17,18 @@
 ## Vidéos produites, en attente (videos/secours/)
 | date | créneau visé | format | titre | sujet | accroche | durée | id Buffer | URL |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-07 | 18:00 (non programmée : Buffer plein, 11/10) | A | Fenêtre fermée mais froid : le test de la feuille | joints de fenêtre, volets/rideaux, ne pas boucher la grille d'aération | question + promesse « test à 0 € » | 62,5 s | — | https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/secours/Roger_20261207_fenetre-courant-air.mp4 |
-| 2026-12-07 | 22:00 (non programmée : Buffer plein, 11/10) | A | 22 °C chez toi ? La bonne température pièce par pièce | 19 °C séjour, 16-17 °C chambre, 16 °C/hors-gel en absence, -7 %/°C (ADEME) | chiffre choc + « tu jettes ton argent » | 62,2 s | — | https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/secours/Roger_20261207_temperature-par-piece.mp4 |
+| 2026-12-07 | utilisée le 7 déc. à 18:00 | A | Fenêtre fermée mais froid : le test de la feuille | joints de fenêtre, volets/rideaux, grille d'aération | question + « test à 0 € » | 62,5 s | 6b16aa85ade6f29473f7487a | https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/secours/Roger_20261207_fenetre-courant-air.mp4 |
+| 2026-12-07 | utilisée le 7 déc. à 22:00 | A | 22 °C chez toi ? La bonne température pièce par pièce | 19 °C séjour, 16-17 °C chambre, hors-gel (ADEME) | chiffre choc | 62,2 s | 6b16aa868c7ac14f0dc872e7 | https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/secours/Roger_20261207_temperature-par-piece.mp4 |
+
+## claudeetleo en attente (brouillons à reprogrammer, heure d'origine en UTC)
+| id | heure d'origine |
+|---|---|
+| 6b12977bab1784d881601460 | 2026-12-09T17:30Z |
+| 6b12977ed2344030d8cd3c2e | 2026-12-09T21:00Z |
+| 6b14af981835e1e9e9ffde5b | 2026-12-10T11:30Z |
+| 6b14af9d8f3fff7d72a4940f | 2026-12-10T17:30Z |
+| 6b14afa1917a597feb73553a | 2026-12-10T21:00Z |
+
+## claudeetleo reprogrammés
+| date | id | nouvelle heure |
+|---|---|---|
