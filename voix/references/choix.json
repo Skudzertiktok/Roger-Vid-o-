@@ -1,0 +1,15 @@
+{
+ "leo": {
+  "graine": 7,
+  "instruct": "A young Frenchman about 20 years old with a warm male voice and a slight husky grain, medium pitch. Lively and spontaneous, like a student telling a funny story to a friend, with a touch of worry. Natural native French from Paris, casual.",
+  "description_fr": "Jeune Français d'environ 20 ans, voix d'homme chaude avec un léger grain, hauteur moyenne. Vif et spontané, comme un étudiant qui raconte une histoire drôle à un ami, avec une pointe d'inquiétude. Accent parisien naturel, décontracté.",
+  "candidat": "leo_C"
+ },
+ "claude": {
+  "graine": 11,
+  "instruct": "A 35-year-old French man with a light, clear tenor voice, crisp and precise articulation, calm and friendly, like a patient tech support engineer guiding someone step by step. Native French from France, natural and human, not robotic, not deep.",
+  "description_fr": "Homme de 35 ans, voix de ténor léger, claire et nette, articulation précise, calme et aimable, comme un technicien patient qui guide quelqu'un pas à pas. Français natif de France, naturel, pas robotique.",
+  "candidat": "claude_C"
+ },
+ "note": "Voix inventées avec Qwen3-TTS-12Hz-1.7B-VoiceDesign (description + graine), choisies par le propriétaire le 8 déc. 2026 parmi 3 candidates par personnage. Aucune voix réelle."
+}

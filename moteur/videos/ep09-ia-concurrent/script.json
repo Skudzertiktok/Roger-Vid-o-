@@ -1,0 +1,290 @@
+{
+  "title": "L'IA recommande ton concurrent : les trois clés pour être cité",
+  "hook": {
+    "kicker": "ÉPISODE 9",
+    "title": "L'IA recommande\n*ton concurrent*",
+    "sub": "Et pas toi",
+    "until": "Il"
+  },
+  "set": "salle-de-bain",
+  "ambiance": "fuite",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "r01",
+      "speaker": "leo",
+      "pose": "fuite",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "L'IA T'IGNORE"
+      },
+      "text": "J'ai demandé un plombier à ChatGPT. Il recommande le concurrent de mon père !",
+      "tts": "[stressed] J'ai demandé un plombier à ChatGPT. [surprised] Il recommande le concurrent de mon père !"
+    },
+    {
+      "id": "r02",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "Normal",
+          "interdit"
+        ]
+      },
+      "pauseAfter": 0.3,
+      "text": "Normal. Le site de ton père est interdit aux robots. Je l'ai mal pris."
+    },
+    {
+      "id": "r03",
+      "speaker": "leo",
+      "pose": "surprise",
+      "shot": "leo_close",
+      "text": "Interdit ? C'est écrit où ?",
+      "tts": "[surprised] Interdit ? C'est écrit où ?"
+    },
+    {
+      "id": "r04",
+      "speaker": "claude",
+      "shot": "two",
+      "site": {
+        "add": [
+          "robots"
+        ]
+      },
+      "text": "Dans robots.txt. Un fichier que les IA lisent en premier.",
+      "tts": "Dans robots.txt. Un fichier que les I.A. lisent en premier."
+    },
+    {
+      "id": "r05",
+      "speaker": "claude",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "OUVRIR LA PORTE"
+      },
+      "card": {
+        "title": "ÊTRE CITÉ PAR L'IA",
+        "add": {
+          "label": "robots.txt",
+          "mono": true,
+          "text": "User-agent: OAI-SearchBot\nAllow: /"
+        }
+      },
+      "text": "Un : j'ouvre la porte au robot de ChatGPT. Sinon, ton père n'existe pas."
+    },
+    {
+      "id": "r06",
+      "speaker": "leo",
+      "pose": "indigne",
+      "text": "Un expert lui a vendu un fichier spécial IA. 500 € !",
+      "tts": "[stressed] Un expert lui a vendu un fichier spécial I.A. Cinq cents euros !"
+    },
+    {
+      "id": "r07",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.4,
+      "card": {
+        "reply": "Fichier « llms.txt » : Google écrit qu'il ne s'en sert pas."
+      },
+      "text": "Google l'ignore. Ça fait cher, le fichier texte."
+    },
+    {
+      "id": "r08",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LA FICHE GOOGLE"
+      },
+      "card": {
+        "add": {
+          "label": "Fiche Google",
+          "text": "Horaires, zone, photos, avis : à jour"
+        }
+      },
+      "text": "Deux : la fiche Google. Horaires, photos, avis. L'IA pioche dedans.",
+      "tts": "Deux : la fiche Google. Horaires, photos, avis. L'I.A. pioche dedans."
+    },
+    {
+      "id": "r09",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "Il a un seul avis. C'est ma mère.",
+      "tts": "[nervous] Il a un seul avis. C'est ma mère."
+    },
+    {
+      "id": "r10",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.55,
+      "text": "Deux étoiles. Elle attend toujours."
+    },
+    {
+      "id": "r11",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "DU VRAI"
+      },
+      "card": {
+        "add": {
+          "label": "Contenu",
+          "text": "« Fuite réparée rue Pasteur : 2 h, 140 €, avec photos »"
+        }
+      },
+      "text": "Trois : du vrai. Ses chantiers, ses photos, ses prix."
+    },
+    {
+      "id": "r12",
+      "speaker": "leo",
+      "pose": "listen",
+      "shot": "two",
+      "spot": "near",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "SEARCH CONSOLE"
+      },
+      "text": "Et comment je sais si ça marche ?",
+      "tts": "[curious] Et comment je sais si ça marche ?"
+    },
+    {
+      "id": "r13",
+      "speaker": "claude",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "BONUS",
+        "add": {
+          "label": "Gratuit",
+          "text": "Search Console → rapport « IA générative »"
+        }
+      },
+      "text": "Dans la Search Console. Google te montre quand son IA cite ton site.",
+      "tts": "Dans la Search Console. Google te montre quand son I.A. cite ton site."
+    },
+    {
+      "id": "r14",
+      "speaker": "leo",
+      "pose": "victoire",
+      "shot": "leo",
+      "spot": "home",
+      "decor": "semaine",
+      "decorDt": -0.06,
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "1 SEMAINE APRÈS",
+        "title": "RÉSOLU"
+      },
+      "text": "Ça y est ! ChatGPT recommande mon père !",
+      "tts": "[excited] Ça y est ! ChatGPT recommande mon père !"
+    },
+    {
+      "id": "r15",
+      "speaker": "claude",
+      "shot": "two_wide",
+      "mood": "blase",
+      "pose": "happy",
+      "text": "Parfait. Il la répare quand, la fuite ?"
+    },
+    {
+      "id": "r16",
+      "speaker": "leo",
+      "pose": "attend",
+      "shot": "leo",
+      "text": "Jeudi. Entre 8 h et 18 h.",
+      "tts": "[nervous] Jeudi. Entre huit heures et dix-huit heures."
+    },
+    {
+      "id": "r17",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "pose": "fige",
+      "pauseAfter": 1,
+      "reaction": "leo_close",
+      "sfx": {
+        "name": "goutte",
+        "at": "fin",
+        "dt": 0.25,
+        "vol": 5
+      },
+      "text": "J'appelle le concurrent."
+    },
+    {
+      "id": "r18",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Ouvrir",
+        "Fiche Google",
+        "Du vrai"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 9",
+    "title": "L'IA recommande ton concurrent",
+    "next": ""
+  }
+}

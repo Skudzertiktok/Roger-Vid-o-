@@ -1,0 +1,274 @@
+{
+  "title": "Ton site parle japonais : il est piraté, les trois étapes pour le récupérer",
+  "hook": {
+    "kicker": "ÉPISODE 15",
+    "title": "Ton site parle\n*japonais*",
+    "sub": "Il est piraté",
+    "until": "Alors"
+  },
+  "set": "jardin",
+  "ambiance": "jardin",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "j01",
+      "speaker": "leo",
+      "pose": "etudie",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "SITE EN JAPONAIS"
+      },
+      "text": "Sur Google, le site de la crêperie de Mamie est en japonais. Alors j'apprends !",
+      "tts": "[stressed] Sur Google, le site de la crêperie de Mamie est en japonais. [determined] Alors j'apprends !"
+    },
+    {
+      "id": "j02",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "site": {
+        "show": "avant",
+        "steps": [
+          "Il",
+          "piraté"
+        ]
+      },
+      "text": "Il n'a pas changé de langue, Léo. Il est piraté."
+    },
+    {
+      "id": "j03",
+      "speaker": "leo",
+      "pose": "surprise",
+      "shot": "leo_close",
+      "text": "Piraté ? Quand je l'ouvre, il est normal !",
+      "tts": "[surprised] Piraté ? Quand je l'ouvre, il est normal !"
+    },
+    {
+      "id": "j04",
+      "speaker": "claude",
+      "shot": "two",
+      "text": "C'est le piège. Le pirate montre ses fausses pages à Google, pas à toi."
+    },
+    {
+      "id": "j05",
+      "speaker": "claude",
+      "site": {
+        "add": [
+          "tape"
+        ]
+      },
+      "text": "Vérifie : dans Google, tape « site: » collé à ton adresse. Tu verras toutes tes pages.",
+      "tts": "Vérifie : dans Google, tape “site, deux-points”, collé à ton adresse. Tu verras toutes tes pages."
+    },
+    {
+      "id": "j06",
+      "speaker": "leo",
+      "pose": "recul",
+      "site": {
+        "add": [
+          "Douze"
+        ]
+      },
+      "text": "Douze mille pages ?! Mamie n'en a écrit que quatre !",
+      "tts": "[surprised] Douze mille pages ?! Mamie n'en a écrit que quatre !"
+    },
+    {
+      "id": "j07",
+      "speaker": "claude",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "LE PIRATE DEHORS"
+      },
+      "card": {
+        "title": "SITE PIRATÉ",
+        "add": {
+          "label": "Comptes",
+          "mono": true,
+          "text": "WordPress → Comptes\n✗ support_2 (admin) : inconnu"
+        }
+      },
+      "text": "Un : on met le pirate dehors. Supprime les comptes que tu ne connais pas, et change le mot de passe."
+    },
+    {
+      "id": "j08",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "Le mot de passe, c'était « crêpe ».",
+      "tts": "[nervous] Le mot de passe, c'était “crêpe”."
+    },
+    {
+      "id": "j09",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.55,
+      "text": "Je sais. Le pirate aussi."
+    },
+    {
+      "id": "j10",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LE GRAND MÉNAGE"
+      },
+      "card": {
+        "add": {
+          "label": "Fichiers",
+          "mono": true,
+          "text": "wp core verify-checksums\n✗ 14 fichiers modifiés"
+        }
+      },
+      "text": "Deux : on nettoie. Je compare ton site aux fichiers d'origine, et je remplace ceux qu'il a touchés."
+    },
+    {
+      "id": "j11",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LA PORTE FERMÉE"
+      },
+      "card": {
+        "add": {
+          "label": "Porte",
+          "text": "Mises à jour automatiques + code sur ton téléphone"
+        }
+      },
+      "text": "Trois : on ferme la porte. Mises à jour automatiques, et un code sur ton téléphone pour te connecter."
+    },
+    {
+      "id": "j12",
+      "speaker": "leo",
+      "pose": "listen",
+      "shot": "two",
+      "spot": "near",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "PRÉVENIR GOOGLE"
+      },
+      "text": "Et sur Google, ça reste en japonais ?",
+      "tts": "[curious] Et sur Google, ça reste en japonais ?"
+    },
+    {
+      "id": "j13",
+      "speaker": "claude",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "BONUS, GRATUIT",
+        "add": {
+          "label": "Google",
+          "text": "Search Console → Problèmes de sécurité → Demander un examen"
+        }
+      },
+      "text": "Demande un examen dans la Search Console, l'outil gratuit de Google. Il revient vérifier."
+    },
+    {
+      "id": "j14",
+      "speaker": "leo",
+      "pose": "victoire",
+      "shot": "leo",
+      "spot": "home",
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "EN FRANÇAIS"
+      },
+      "text": "Google affiche le site en français ! Et moi, j'ai commandé un bol de nouilles en japonais !",
+      "tts": "[excited] Google affiche le site en français ! Et moi, j'ai commandé un bol de nouilles en japonais !"
+    },
+    {
+      "id": "j15",
+      "speaker": "claude",
+      "shot": "bols",
+      "mood": "blase",
+      "pose": "bols",
+      "decor": "nouilles",
+      "decorDt": -0.06,
+      "pauseAfter": 1.5,
+      "sfx": {
+        "name": "bambou",
+        "at": "fin",
+        "dt": 0.45,
+        "vol": 0.75
+      },
+      "text": "Tu en as commandé trente."
+    },
+    {
+      "id": "j16",
+      "speaker": "claude",
+      "shot": "fin",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "pose": "mange",
+      "chips": [
+        "Dehors",
+        "Ménage",
+        "Porte fermée"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 15",
+    "title": "Ton site parle japonais",
+    "next": ""
+  }
+}

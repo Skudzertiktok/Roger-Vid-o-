@@ -1,0 +1,58 @@
+# Journal « Claude et Léo » (TikTok @claudeetleo)
+
+Une ligne par vidéo publiée ou programmée, la plus récente en bas. La routine quotidienne lit ce journal pour ne
+jamais refaire un sujet, et y ajoute une ligne après chaque programmation (commit + push de `claude/claudeetleo`).
+Heures en heure de Paris. Durées : celles de la vidéo publiée.
+
+## Publiées ou programmées
+
+| Date | Heure | Épisode | Sujet | Id Buffer | Durée |
+|---|---|---|---|---|---|
+| 2026-12-02 | 19:30 | ep01-site-pas-ia | Site « fait IA » : un skill Claude Code avec ta charte graphique | 6b11fe1da915c1e3152a2b8d | 68 s |
+| 2026-12-03 | 12:35 | ep03-chat-publie | Le chat a publié le site : les permissions de Claude Code | 6b11fe1da915c1e3152a2b89 | 68 s |
+| 2026-12-03 | 18:30 | ep07-client-relou | « Client relou » en ligne : le hook qui relit avant de publier | 6b11fe1da915c1e3152a2b87 | 71 s |
+| 2026-12-03 | 22:00 | ep06-facture-3000 | 3 000 € de facture : clé API visible dans le site | 6b11fe1da915c1e3152a2b8b | 72 s |
+| 2026-12-04 | 12:30 | ep05-kebab-etoile | Kebab 3 étoiles : empêcher l'IA d'inventer | 6b16d96af53db15c80dae974 | 69 s |
+| 2026-12-04 | 18:00 | ep02-site-casse | Claude a cassé le site : Échap Échap, mode plan, Git | 6b16d96af53db15c80dae977 | 75 s |
+| 2026-12-04 | 22:00 | ep08-invisible-google | Invisible sur Google : la ligne noindex | 6b16d96af53db15c80dae979 | 66 s |
+| 2026-12-05 | 12:30 | ep23-site-illisible | Site illisible sur téléphone | 6b132bb08375ebce2d83a06e | 66 s |
+| 2026-12-05 | 18:30 | ep04-zero-vente | 0 vente : Claude teste la boutique comme un client (bandeau cookies) | 6b14b2092d22de2f1071f7db | 67 s |
+| 2026-12-05 | 22:00 | (hors dépôt) | Client qui ne paie pas : trois relances, pénalités et 40 € | 6b14b1fac73293bdaac1f056 | 63 s |
+| 2026-12-06 | 12:30 | ep11-voiture-1-euro | Chatbot qui vend une voiture 1 € : ses limites | 6b154c010df7e9021c40c624 | 64 s |
+| 2026-12-06 | 18:30 | ep09-ia-concurrent | L'IA recommande le concurrent : être cité par les IA | 6b16d96af53db15c80dae972 | 65 s |
+| 2026-12-06 | 22:00 | ep12-site-illegal | Site illégal : cookies, mentions légales, bouton d'annulation | 6b16d96af53db15c80dae96f | 64 s |
+| 2026-12-07 | 18:00 | ep19-google-ferme | Google dit « fermé » : reprendre sa fiche | 6b12977712ffb28ae13bb680 | 62 s |
+| 2026-12-08 | 12:00 | ep16-site-a-vendre | Nom de domaine qui expire | 6b120a1e87adb08dd0ab79be | 69 s |
+| 2026-12-08 | 18:00 | ep17-site-brule | Sauvegardes : le site a brûlé avec sa copie | 6b120a22714919c4a8511e85 | 69 s |
+| 2026-12-08 | 22:00 | ep18-site-fait-peur | Certificat expiré : l'alerte rouge de Chrome | 6b120a2687adb08dd0ab80d7 | 65 s |
+
+## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
+
+Leur créneau d'origine leur reste réservé : la routine Claude et Léo n'y programme rien d'autre. Quand la routine de
+Roger les reprogramme, elle le note dans son propre journal (branche `claude/pilotage`, section « claudeetleo en
+attente ») : déplace alors la ligne dans le tableau du haut.
+
+| Créneau d'origine | Épisode | Sujet | Id Buffer | Durée |
+|---|---|---|---|---|
+| 2026-12-09 18:30 | ep20-douze-visiteurs | 12 humains, 49 988 robots : robots.txt et pare-feu | 6b12977bab1784d881601460 | 65 s |
+| 2026-12-09 22:00 | ep21-site-tout-blanc | Erreur 500, page blanche WordPress | 6b12977ed2344030d8cd3c2e | 63 s |
+| 2026-12-10 12:30 | (hors dépôt) | Formulaire de contact qui n'envoie plus rien (SMTP) | 6b14af981835e1e9e9ffde5b | 85 s |
+| 2026-12-10 18:30 | (hors dépôt) | 300 visites, 0 devis : le haut de la page | 6b14af9d8f3fff7d72a4940f | 87 s |
+| 2026-12-10 22:00 | (hors dépôt) | Page « non indexée » dans la Search Console | 6b14afa1917a597feb73553a | 80 s |
+
+## Stock : épisodes écrits, jamais publiés
+
+À publier en premier, dans cet ordre. Retire la ligne quand l'épisode est programmé.
+
+- ep24-erreur-404 : erreurs 404, permaliens WordPress, extension Redirection
+- ep10-devis-spam : devis qui partent en spam (SPF, DKIM, DMARC)
+- ep13-site-lent : site qui met 9 secondes à s'ouvrir
+- ep14-noel-2019 : site jamais mis à jour (Noël 2019)
+- ep15-site-japonais : site piraté qui parle japonais
+- ep22-colis-vide : colis trop grands, poids volumétrique
+
+(ep00-le-rapport est un brouillon de démonstration sans décor ni écran : ne pas le publier.)
+
+## Vidéos de secours (mp4/secours/)
+
+Aucune pour l'instant.

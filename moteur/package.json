@@ -1,0 +1,22 @@
+{
+  "name": "video-ia-au-travail",
+  "version": "1.0.0",
+  "description": "Vidéos animées 3D (Léo et Bip) pour TikTok : script -> voix -> musique -> rendu 3D -> MP4",
+  "scripts": {
+    "video": "node scripts/make.mjs",
+    "voix": "node scripts/tts.mjs",
+    "montage": "node scripts/plan.mjs",
+    "musique": "node scripts/music.mjs",
+    "rendu": "node scripts/render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "msedge-tts": "^2.1.1",
+    "puppeteer-core": "^25.19.0",
+    "three": "^0.187.0"
+  }
+}

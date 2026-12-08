@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Scène</title>
+<style>
+  /* Polices : celles de Windows si elles sont installées (local), sinon leurs remplaçantes libres (OFL) de fonts/,
+     déclarées sous les mêmes noms pour passer avant les polices du système (scene.js les charge avant de dessiner les textures).
+     Segoe UI → Selawik (Microsoft, mêmes largeurs) ; Segoe UI Black → Nunito Sans Black ; Consolas → Cascadia Mono.
+     Hauteurs de ligne de Segoe UI (2210 / 514 sur 2048) : les textes tombent au même endroit qu'avec la vraie police. */
+  @font-face { font-family: "Segoe UI"; font-weight: 300; src: local("Segoe UI Light"), url(/fonts/selawkl.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Segoe UI"; font-weight: 350; src: local("Segoe UI Semilight"), url(/fonts/selawksl.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Segoe UI"; font-weight: 400; src: local("Segoe UI"), url(/fonts/selawk.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Segoe UI"; font-weight: 600; src: local("Segoe UI Semibold"), url(/fonts/selawksb.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Segoe UI"; font-weight: 700; src: local("Segoe UI Bold"), url(/fonts/selawkb.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Segoe UI"; font-weight: 900; src: local("Segoe UI Black"), url(/fonts/NunitoSans-Black.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Segoe UI Black"; font-weight: 900; src: local("Segoe UI Black"), url(/fonts/NunitoSans-Black.ttf) format("truetype"); ascent-override: 107.91%; descent-override: 25.1%; line-gap-override: 0%; }
+  @font-face { font-family: "Consolas"; font-weight: 400; src: local("Consolas"), url(/fonts/CascadiaMono-Regular.ttf) format("truetype"); }
+  @font-face { font-family: "Consolas"; font-weight: 700; src: local("Consolas Bold"), url(/fonts/CascadiaMono-Bold.ttf) format("truetype"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1b1320; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  canvas { display: block; }
+  .vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(20,8,24,0.55) 100%); }
+  .ui { font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900; }
+
+  /* Bandeau d'astuce (en haut) */
+  #banner { position: absolute; left: 0; right: 0; top: 200px; display: flex; justify-content: center; opacity: 0; }
+  #banner .pill { display: flex; align-items: center; gap: 16px; padding: 12px 28px 14px 14px; border-radius: 60px;
+    background: #1f1726; border: 5px solid #1b1320; box-shadow: 0 8px 0 rgba(0,0,0,.35); }
+  #banner .k { background: #ffa064; color: #1b1320; font-size: 30px; padding: 6px 16px 8px; border-radius: 40px; letter-spacing: 1px; }
+  #banner .t { color: #fff; font-size: 40px; letter-spacing: 2px; }
+
+  /* Sous-titres */
+  #subs { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; }
+  #speaker { display: inline-block; font-size: 32px; letter-spacing: 3px;
+    padding: 7px 22px 9px; border-radius: 40px; color: #1b1320; margin-bottom: 18px; opacity: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  #line { font-size: 88px; line-height: 1.1; color: #fff; transform-origin: 50% 60%;
+    -webkit-text-stroke: 15px #1b1320; paint-order: stroke fill; text-shadow: 0 9px 0 rgba(27,19,32,.55); }
+  #line .w { display: inline-block; margin: 0 8px; transform-origin: 50% 80%; }
+  #line .w.hidden { opacity: 0; }
+
+  /* Carte : le prompt qui se construit */
+  #card { position: absolute; left: 60px; width: 840px; top: 990px; opacity: 0; transform-origin: 50% 0;
+    background: rgba(31,23,38,.94); border: 6px solid #1b1320; border-radius: 34px; box-shadow: 0 14px 0 rgba(0,0,0,.35);
+    padding: 26px 32px 30px; box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+  #card .head { display: flex; align-items: center; gap: 14px; font: 900 30px "Segoe UI Black", sans-serif; color: #ffa064; letter-spacing: 3px; margin-bottom: 14px; }
+  #card .head i { width: 18px; height: 18px; border-radius: 50%; background: #ffa064; box-shadow: 0 0 0 6px rgba(255,160,100,.25); }
+  #card #cardDone { display: none; flex-wrap: wrap; gap: 10px; margin: 4px 0 6px; }
+  #card .ok { font: 900 24px "Segoe UI Black", sans-serif; color: #c7a8ff; background: rgba(199,168,255,.14); padding: 6px 12px 7px; border-radius: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  #card .row { display: flex; gap: 16px; align-items: flex-start; margin-top: 14px; }
+  #card .lab { flex: 0 0 auto; font: 900 24px "Segoe UI Black", sans-serif; color: #1b1320; background: #c7a8ff;
+    padding: 6px 12px 7px; border-radius: 12px; margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
+  #card .txt { color: #fff5ea; font-size: 39px; line-height: 1.28; font-weight: 600; }
+  #card .txt.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 28px; line-height: 1.3; color: #ffe2c8; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #card .caret { display: inline-block; width: 4px; height: 36px; background: #ffa064; margin-left: 4px; vertical-align: -6px; }
+  #card .reply { margin-top: 22px; padding: 18px 22px 20px; border-radius: 22px; background: #ffa064; color: #1b1320; }
+  #card .reply .who { font: 900 24px "Segoe UI Black", sans-serif; letter-spacing: 3px; margin-bottom: 6px; }
+  #card .reply .txt { color: #1b1320; font-size: 34px; }
+  #card .reply .caret { background: #1b1320; }
+
+  /* Pastilles */
+  #chips { position: absolute; left: 70px; right: 70px; top: 1240px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 18px; }
+  .chip { font-size: 42px; color: #1b1320; background: #fff7ea;
+    padding: 16px 26px 20px 16px; border-radius: 26px; border: 6px solid #1b1320; box-shadow: 0 10px 0 #1b1320;
+    transform-origin: 50% 100%; opacity: 0; display: flex; align-items: center; gap: 12px; }
+  .chip i { font-style: normal; display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%;
+    background: #ffa064; border: 4px solid #1b1320; font-size: 28px; }
+
+  /* Titre-accroche : dès la première image, centré dans la zone gardée par la couverture du profil (3:4) */
+  #hook { position: absolute; left: 40px; right: 40px; top: 285px; text-align: center; opacity: 0; transform-origin: 50% 30%; }
+  #hook .kicker { display: inline-block; font-size: 30px; letter-spacing: 5px; color: #1b1320; background: #ffa064;
+    padding: 8px 22px 10px; border-radius: 40px; border: 5px solid #1b1320; box-shadow: 0 6px 0 #1b1320; }
+  #hook h1 { margin: 14px 0 16px; font-size: 104px; line-height: .98; color: #fff; font-weight: 900;
+    -webkit-text-stroke: 18px #1b1320; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(27,19,32,.6); }
+  #hook h1 em { font-style: normal; color: #ffa064; }
+  #hook .sub { display: inline-block; font-size: 48px; color: #1b1320; background: #c7a8ff;
+    padding: 10px 30px 14px; border-radius: 60px; border: 6px solid #1b1320; box-shadow: 0 10px 0 #1b1320; }
+
+  /* Le site à l'écran : « avant » (le site moyen) / « après » (avec la charte) */
+  #site { position: absolute; left: 60px; top: 960px; width: 840px; height: 600px; opacity: 0; transform-origin: 50% 0;
+    border: 6px solid #1b1320; border-radius: 28px; overflow: hidden; background: #f6f4ff; box-shadow: 0 14px 0 rgba(0,0,0,.35); box-sizing: border-box; }
+  #site .bar { position: absolute; left: 0; right: 0; top: 0; height: 52px; background: #2a2238; display: flex; align-items: center; gap: 10px; padding: 0 20px; }
+  #site .bar i { width: 15px; height: 15px; border-radius: 50%; background: #ff6b5e; }
+  #site .bar i:nth-child(2) { background: #ffc24b; }
+  #site .bar i:nth-child(3) { background: #4fd17a; }
+  #site .url { margin-left: 18px; flex: 1; height: 32px; border-radius: 16px; background: #3b3252; color: #d9cff0;
+    font: 600 19px "Segoe UI", sans-serif; display: flex; align-items: center; padding-left: 18px; }
+  #site .page { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; overflow: hidden; }
+  /* le contenu de la fenêtre et ses styles sont propres à chaque épisode : videos/<épisode>/ecran.html */
+  #site .apres { clip-path: inset(0 100% 0 0); }
+  #site [data-step] { opacity: 0; }
+  #site .wipe { position: absolute; top: 52px; bottom: 0; width: 10px; margin-left: -5px; background: #ffa064; box-shadow: 0 0 24px 6px rgba(255,160,100,.7); opacity: 0; }
+
+  /* Carton de fin */
+  #outro { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(40,20,48,.55), rgba(20,10,26,.9)); }
+  #outro .box { text-align: center; transform: scale(.9); padding: 0 60px; }
+  #outro .kicker { font-size: 34px; letter-spacing: 5px; color: #ffa064; }
+  #outro h1 { margin: 20px 0 44px; font-size: 112px; line-height: 1.02; color: #fff; font-weight: 900;
+    -webkit-text-stroke: 16px #1b1320; paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,.35); }
+  #outro .next { display: inline-block; font-size: 40px; color: #1b1320; background: #c7a8ff;
+    padding: 20px 38px 24px; border-radius: 60px; border: 6px solid #1b1320; box-shadow: 0 10px 0 #1b1320; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="vignette"></div>
+  <div id="banner" class="ui"><div class="pill"><span class="k" id="bannerK"></span><span class="t" id="bannerT"></span></div></div>
+  <div id="subs" class="ui"><div id="speaker"></div><div id="line"></div></div>
+  <div id="card"><div class="head"><i></i><span id="cardTitle"></span></div><div id="cardDone"></div><div id="cardRows"></div>
+    <div class="reply" id="cardReply"><div class="who">CLAUDE</div><div class="txt" id="cardReplyTxt"></div></div></div>
+  <div id="site"></div>
+  <div id="chips" class="ui"></div>
+  <div id="hook" class="ui"><div class="kicker" id="hookK"></div><h1 id="hookT"></h1><div class="sub" id="hookS"></div></div>
+  <div id="outro" class="ui"><div class="box">
+    <div class="kicker" id="outroKicker"></div>
+    <h1 id="outroTitle"></h1>
+    <div class="next" id="outroNext"></div>
+  </div></div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!-- Écran de l'épisode 17 : 0 = l'ordinateur : pas de site ici ; 1 = chez l'hébergeur, qui brûle ; 2 = l'incendie de 2021 ; 3 = la copie dans le même bâtiment. -->
+<style>
+  #site .feu { background: #fff6e6; font-family: "Segoe UI", sans-serif; color: #1b1320; text-align: center; }
+  #site .feu .c { position: absolute; top: 40px; box-sizing: border-box; width: 378px; height: 468px; border: 8px solid #1b1320; border-radius: 34px; }
+  #site .feu .c svg { display: block; width: 300px; height: 300px; margin: 14px auto 0; }
+  #site .feu .c b { display: block; white-space: nowrap; font: 900 39px/1.15 "Segoe UI Black", sans-serif; }
+  #site .feu .c i { display: block; margin-top: 8px; font: 800 36px/1.1 "Segoe UI", sans-serif; font-style: normal; }
+  #site .feu .g { left: 26px; background: #cfeaff; } #site .feu .d { right: 26px; background: #ffd9b8; }
+  #site .feu .n { position: absolute; inset: 0; background: #1f1b2e; color: #fff; padding-top: 34px; }
+  #site .feu .n s { display: inline-block; text-decoration: none; background: #f2843f; color: #1b1320; border-radius: 18px; padding: 2px 28px 10px; font: 900 44px "Segoe UI Black", sans-serif; }
+  #site .feu .n b { display: block; margin-top: 18px; font: 900 74px/1.12 "Segoe UI Black", sans-serif; }
+  #site .feu .n i { display: block; margin-top: 20px; color: #ffb27a; font: 900 56px/1.1 "Segoe UI Black", sans-serif; font-style: normal; }
+  #site .feu .m { position: absolute; inset: 0; background: #ffe9d6; }
+  #site .feu .m svg { position: absolute; left: 70px; top: 8px; width: 700px; height: 440px; }
+  #site .feu .m b { position: absolute; left: 0; right: 0; bottom: 16px; color: #e2473b; font: 900 60px/1.1 "Segoe UI Black", sans-serif; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">où est ton site ?</span></div>
+<div class="page feu">
+  <div class="c d" data-step="1"><svg viewBox="0 0 300 300"><g stroke="#1b1320" stroke-width="10" stroke-linejoin="round"><rect x="52" y="104" width="196" height="186" rx="14" fill="#8a84b5"/><path d="M52 166h196M52 228h196" fill="none"/><path d="M98 104c-14-38 20-46 16-84 34 18 40 44 38 58 10-8 12-20 12-28 26 20 34 40 30 54z" fill="#ff7a2e"/><path d="M128 104c-4-20 12-26 12-42 18 12 24 28 20 42z" fill="#ffd23f"/></g><g fill="#5ce1b9"><circle cx="84" cy="136" r="9"/><circle cx="84" cy="198" r="9"/><circle cx="84" cy="260" r="9"/></g></svg><b>TON HÉBERGEUR</b><i>ton site était là</i></div>
+  <div class="c g" data-step="0"><svg viewBox="0 0 300 300"><g stroke="#1b1320" stroke-width="10" stroke-linejoin="round"><rect x="60" y="112" width="180" height="122" rx="12" fill="#dcd9e8"/><path d="M28 246h244l-18 30H46z" fill="#b9b4cc"/><circle cx="150" cy="172" r="16" fill="#f2843f"/></g><g fill="#3fa4e6" stroke="#1b1320" stroke-width="7"><path d="M80 24c16 24 22 32 22 44a22 22 0 0 1-44 0c0-12 6-20 22-44z"/><path d="M150 4c16 24 22 32 22 44a22 22 0 0 1-44 0c0-12 6-20 22-44z"/><path d="M220 24c16 24 22 32 22 44a22 22 0 0 1-44 0c0-12 6-20 22-44z"/></g></svg><b>TON ORDINATEUR</b><i>pas de site ici</i></div>
+  <div class="n" data-step="2" data-anim="fade"><s>MARS 2021 · STRASBOURG</s><b>Un hébergeur<br>prend feu</b><i>des millions de sites coupés</i></div>
+  <div class="m" data-step="3" data-anim="fade"><svg viewBox="0 0 700 440"><g stroke="#1b1320" stroke-width="10" stroke-linejoin="round"><path d="M90 430V150l260-96 260 96v280z" fill="#c9c2de"/><rect x="150" y="210" width="180" height="170" rx="16" fill="#fffaf0"/><rect x="370" y="210" width="180" height="170" rx="16" fill="#fffaf0"/><path d="M250 92c-18-40 26-50 20-86 44 20 52 46 48 62 12-8 14-20 14-30 34 22 44 46 36 66l-18-8z" fill="#ff7a2e"/><path d="M560 190c-10-26 16-34 14-58 28 14 34 32 32 42 8-6 10-12 10-18 20 16 26 34 20 48z" fill="#ff7a2e"/></g><g font-family="Segoe UI Black" font-weight="900" font-size="46" text-anchor="middle" fill="#1b1320"><text x="240" y="312">SITE</text><text x="460" y="312">COPIE</text></g></svg><b>MÊME BÂTIMENT</b></div>
+</div>

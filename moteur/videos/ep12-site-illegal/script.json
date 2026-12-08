@@ -1,0 +1,303 @@
+{
+  "title": "Ton site est illégal : les trois points à vérifier",
+  "hook": {
+    "kicker": "ÉPISODE 12",
+    "title": "Ton site est\n*illégal*",
+    "sub": "Jusqu'à 75 000 €",
+    "until": "Je"
+  },
+  "set": "cave",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "i01",
+      "speaker": "leo",
+      "pose": "barreaux",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "SITE ILLÉGAL"
+      },
+      "text": "Claude, mon site est illégal. Je risque un an de prison !",
+      "tts": "[stressed] Claude, mon site est illégal. Je risque un an de prison !"
+    },
+    {
+      "id": "i02",
+      "speaker": "claude",
+      "shot": "claude",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "Et",
+          "trouvé"
+        ]
+      },
+      "text": "Et 75 000 € d'amende. J'ai trouvé trois problèmes.",
+      "tts": "Et soixante-quinze mille euros d'amende. J'ai trouvé trois problèmes."
+    },
+    {
+      "id": "i03",
+      "speaker": "leo",
+      "pose": "shrug",
+      "shot": "leo_close",
+      "text": "Mais je vends des chaussettes !",
+      "tts": "[stressed] Mais je vends des chaussettes !"
+    },
+    {
+      "id": "i04",
+      "speaker": "claude",
+      "shot": "two",
+      "mood": "blase",
+      "site": {
+        "add": [
+          "fusées"
+        ]
+      },
+      "pauseAfter": 0.3,
+      "text": "Chaussettes ou fusées, c'est la même loi."
+    },
+    {
+      "id": "i05",
+      "speaker": "claude",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "LES COOKIES"
+      },
+      "card": {
+        "title": "SITE EN RÈGLE",
+        "add": {
+          "label": "Cookies",
+          "mono": true,
+          "text": "_fbp (Facebook)\n✗ déjà là, sans mon accord"
+        }
+      },
+      "text": "Un : les cookies. J'ouvre ton site, je ne clique sur rien… et Facebook me suit déjà."
+    },
+    {
+      "id": "i06",
+      "speaker": "leo",
+      "pose": "recul",
+      "text": "Tu vois ça où ?",
+      "tts": "[surprised] Tu vois ça où ?"
+    },
+    {
+      "id": "i07",
+      "speaker": "claude",
+      "card": {
+        "reply": "F12 → Application → Cookies : rien de publicitaire avant « Accepter »."
+      },
+      "text": "Touche F12, puis Cookies. Avant « Accepter », aucun cookie de pub.",
+      "tts": "Touche F douze, puis cookies. Avant “accepter”, aucun cookie de pub."
+    },
+    {
+      "id": "i08",
+      "speaker": "leo",
+      "pose": "think",
+      "text": "Et mon bouton « Refuser », il est bien ?",
+      "tts": "[curious] Et mon bouton “refuser”, il est bien ?"
+    },
+    {
+      "id": "i09",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.45,
+      "text": "Quel bouton « Refuser » ?",
+      "tts": "Quel bouton refuser ?"
+    },
+    {
+      "id": "i10",
+      "speaker": "leo",
+      "pose": "souffle",
+      "text": "En bas. En gris, sur fond gris.",
+      "tts": "[nervous] En bas. En gris, sur fond gris."
+    },
+    {
+      "id": "i11",
+      "speaker": "claude",
+      "text": "Aussi facile que « Accepter ». C'est la loi.",
+      "tts": "Aussi facile que “accepter”. C'est la loi."
+    },
+    {
+      "id": "i12",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "2/3",
+        "title": "MENTIONS LÉGALES"
+      },
+      "card": {
+        "add": {
+          "label": "Mentions",
+          "text": "Nom, adresse, téléphone, n° d'entreprise, hébergeur"
+        }
+      },
+      "text": "Deux : les mentions légales. Qui tu es, où te joindre, et qui héberge le site."
+    },
+    {
+      "id": "i13",
+      "speaker": "leo",
+      "pose": "surprise",
+      "text": "La prison, c'est pour ça ?!",
+      "tts": "[surprised] La prison, c'est pour ça ?!"
+    },
+    {
+      "id": "i14",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.4,
+      "text": "Oui. Pour une page que personne ne lit."
+    },
+    {
+      "id": "i15",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LE BOUTON"
+      },
+      "card": {
+        "add": {
+          "label": "Si tu vends",
+          "text": "« Renoncer au contrat ici » : obligatoire depuis le 19 juin 2026"
+        }
+      },
+      "text": "Trois : si tu vends, un bouton pour changer d'avis. C'est tout nouveau."
+    },
+    {
+      "id": "i16",
+      "speaker": "leo",
+      "pose": "listen",
+      "shot": "two",
+      "spot": "near",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "TEST AUTOMATIQUE"
+      },
+      "text": "Et si j'en oublie un ?",
+      "tts": "[curious] Et si j'en oublie un ?"
+    },
+    {
+      "id": "i17",
+      "speaker": "claude",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "BONUS",
+        "add": {
+          "label": "Test",
+          "mono": true,
+          "text": "loi.spec.js\n✗ illégal → pas de mise en ligne"
+        }
+      },
+      "text": "J'écris un test. Si c'est illégal, la mise en ligne est bloquée."
+    },
+    {
+      "id": "i18",
+      "speaker": "leo",
+      "pose": "libre",
+      "shot": "leo",
+      "spot": "dehors",
+      "decor": "fini",
+      "decorDt": -0.06,
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "SITE EN RÈGLE"
+      },
+      "text": "Tout est en règle ! Je suis libre !",
+      "tts": "[excited] Tout est en règle ! Je suis libre !"
+    },
+    {
+      "id": "i19",
+      "speaker": "claude",
+      "shot": "grille",
+      "mood": "blase",
+      "pose": "vide",
+      "decor": "ouvre",
+      "decorDt": -0.06,
+      "pauseAfter": 1.25,
+      "sfx": {
+        "name": "grincement",
+        "at": "porte",
+        "dt": 0.1,
+        "vol": 0.9
+      },
+      "text": "C'est ta cave, Léo. La porte est ouverte."
+    },
+    {
+      "id": "i20",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "decor": "",
+      "decorDt": -0.06,
+      "spot": "home",
+      "spotCut": true,
+      "chips": [
+        "Cookies",
+        "Mentions légales",
+        "Le bouton"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 12",
+    "title": "Ton site est illégal",
+    "next": ""
+  }
+}

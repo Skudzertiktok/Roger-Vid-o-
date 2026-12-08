@@ -1,0 +1,286 @@
+{
+  "title": "« Client relou » écrit sur son site : le hook qui bloque avant de publier",
+  "hook": {
+    "kicker": "ÉPISODE 7",
+    "title": "« Client relou »\n*marqué sur ton site*",
+    "sub": "Tu le vois dans 10 min",
+    "until": "Bienvenue"
+  },
+  "set": "entree",
+  "ambiance": "neige",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "r01",
+      "speaker": "leo",
+      "pose": "tel_choc",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "« CLIENT RELOU »"
+      },
+      "text": "Claude ! Sur le site de mon client, il y a écrit : “Bienvenue chez Client Relou” !",
+      "tts": "[stressed] Claude ! Sur le site de mon client, il y a écrit : “Bienvenue chez Client Relou” !"
+    },
+    {
+      "id": "r02",
+      "speaker": "claude",
+      "shot": "claude",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "écrit",
+          "notes",
+          "famille"
+        ]
+      },
+      "pauseAfter": 0.2,
+      "text": "C'est écrit dans tes notes. J'ai cru que c'était son nom de famille."
+    },
+    {
+      "id": "r03",
+      "speaker": "leo",
+      "pose": "stress",
+      "shot": "leo_close",
+      "text": "Je le vois dans dix minutes !",
+      "tts": "[stressed] Je le vois dans dix minutes !"
+    },
+    {
+      "id": "r04",
+      "speaker": "claude",
+      "shot": "two",
+      "mood": "blase",
+      "site": {
+        "add": [
+          "cartes"
+        ]
+      },
+      "pauseAfter": 0.55,
+      "sfx": {
+        "name": "brille",
+        "at": "fin",
+        "dt": -0.05,
+        "vol": 2
+      },
+      "text": "Alors autant te le dire : c'est aussi sur ses cartes de visite. En doré."
+    },
+    {
+      "id": "r05",
+      "speaker": "leo",
+      "pose": "facepalm",
+      "site": "off",
+      "shot": "leo",
+      "text": "Comment on évite ça, la prochaine fois ?",
+      "tts": "[sighs] Comment on évite ça, la prochaine fois ?"
+    },
+    {
+      "id": "r06",
+      "speaker": "claude",
+      "shot": "claude_low",
+      "emph": true,
+      "banner": {
+        "kicker": "LA SOLUTION",
+        "title": "UN HOOK"
+      },
+      "text": "Avec un hook : un contrôle qui se lance tout seul, juste avant que je publie.",
+      "tts": "Avec un houk : un contrôle qui se lance tout seul, juste avant que je publie."
+    },
+    {
+      "id": "r07",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "1/3",
+        "title": "LES MOTS INTERDITS"
+      },
+      "card": {
+        "title": "HOOK ANTI-BOULETTE",
+        "add": {
+          "label": "Liste",
+          "mono": true,
+          "text": "mots-interdits.txt\nrelou, lorem ipsum, à compléter"
+        }
+      },
+      "text": "Un : la liste des mots interdits. Relou, lorem ipsum, à compléter."
+    },
+    {
+      "id": "r08",
+      "speaker": "leo",
+      "pose": "type",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LE HOOK"
+      },
+      "card": {
+        "add": {
+          "label": "Hook",
+          "mono": true,
+          "text": "PreToolUse → Bash(git push *)"
+        }
+      },
+      "text": "Deux : je branche le hook sur git push, la commande qui publie ?",
+      "tts": "[thoughtful] Deux : je branche le houk sur guit push, la commande qui publie ?"
+    },
+    {
+      "id": "r09",
+      "speaker": "claude",
+      "text": "Oui. Il relit tout le site avant chaque publication. Même à minuit, même le vendredi."
+    },
+    {
+      "id": "r10",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LE CODE 2"
+      },
+      "card": {
+        "add": {
+          "label": "Bloquer",
+          "mono": true,
+          "text": "mot trouvé → exit 2\n→ publication bloquée"
+        }
+      },
+      "text": "Trois : s'il trouve un mot, il renvoie le code 2. Tout est bloqué, et je corrige.",
+      "tts": "Trois : s'il trouve un mot, il renvoie le code deux. Tout est bloqué, et je corrige."
+    },
+    {
+      "id": "r11",
+      "speaker": "leo",
+      "pose": "point",
+      "text": "Et si j'écris “client pénible” ?",
+      "tts": "[skeptical] Et si j'écris “client pénible” ?"
+    },
+    {
+      "id": "r12",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "BONUS",
+        "title": "TYPE : PROMPT"
+      },
+      "card": {
+        "add": {
+          "label": "Bonus",
+          "mono": true,
+          "text": "PreToolUse → Edit|Write\n\"type\": \"prompt\""
+        }
+      },
+      "text": "Ajoute un hook de type prompt : un modèle relit ce que j'écris. Le sens, pas seulement les mots.",
+      "tts": "Ajoute un houk de type prompt : un modèle relit ce que j'écris. Le sens, pas seulement les mots."
+    },
+    {
+      "id": "r13",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "Et quand c'est moi qui publie ?",
+      "tts": "[curious] Et quand c'est moi qui publie ?"
+    },
+    {
+      "id": "r14",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.35,
+      "card": {
+        "reply": "Un hook Claude Code ne voit que les actions de Claude. Pour les tiennes : un hook Git, pre-push."
+      },
+      "text": "Le hook ne surveille que moi. Pour toi, il y a les hooks Git… et la politesse.",
+      "tts": "Le houk ne surveille que moi. Pour toi, il y a les houks Guit… et la politesse."
+    },
+    {
+      "id": "r15",
+      "speaker": "leo",
+      "pose": "victoire",
+      "shot": "leo",
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "DEVIS SIGNÉ"
+      },
+      "text": "Corrigé ! Il n'a rien vu, et il a signé le devis !",
+      "tts": "[excited] Corrigé ! Il n'a rien vu, et il a signé le devis !"
+    },
+    {
+      "id": "r16",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 1.1,
+      "reaction": "leo_close",
+      "pose": "fige",
+      "sfx": {
+        "name": "grillons",
+        "at": "fin",
+        "dt": 0.1
+      },
+      "text": "Lis la signature : “Cordialement, Client Relou.”"
+    },
+    {
+      "id": "r17",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Mots interdits",
+        "PreToolUse",
+        "exit 2",
+        "type: prompt"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 7",
+    "title": "Client relou",
+    "next": ""
+  }
+}

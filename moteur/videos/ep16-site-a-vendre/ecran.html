@@ -1,0 +1,24 @@
+<!-- Écran de l'épisode 16 : 0 = le site est introuvable ; 1 = c'est l'adresse qui a expiré ; 2 = le paiement refusé ; 3 = 30 jours, puis à vendre. -->
+<style>
+  #site .dom { background: #efe6ff; font-family: "Segoe UI", sans-serif; color: #1b1320; text-align: center; }
+  #site .dom .v svg { display: block; width: 190px; height: 190px; margin: 92px auto 0; }
+  #site .dom .v b { display: block; margin-top: 16px; font: 900 76px/1.1 "Segoe UI Black", sans-serif; }
+  #site .dom .v i { display: block; margin-top: 8px; color: #6b6280; font: 800 38px "Segoe UI", sans-serif; font-style: normal; }
+  #site .dom .f { position: absolute; left: 40px; top: 8px; background: #e2473b; color: #fff; border: 6px solid #1b1320; border-radius: 22px; padding: 4px 28px 14px; font: 900 46px "Segoe UI Black", sans-serif; }
+  #site .dom .p { position: absolute; inset: 0; background: #1f1b2e; color: #fff; padding: 46px 44px; }
+  #site .dom .p u { display: block; text-decoration: none; font: 900 50px/1.2 "Segoe UI Black", sans-serif; }
+  #site .dom .p div { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; height: 124px; padding: 0 34px 6px; background: #342b4c; border-radius: 24px; font: 900 48px "Segoe UI Black", sans-serif; }
+  #site .dom .p div b { color: #1b1320; background: #ff7a6b; border-radius: 18px; padding: 2px 24px 10px; font-size: 46px; }
+  #site .dom .j { position: absolute; inset: 0; background: #fff7ea; padding-top: 26px; }
+  #site .dom .j b { display: block; color: #f2843f; -webkit-text-stroke: 8px #1b1320; paint-order: stroke fill; white-space: nowrap; font: 900 150px/1.12 "Segoe UI Black", sans-serif; }
+  #site .dom .j i { display: block; font: 900 54px/1.1 "Segoe UI Black", sans-serif; font-style: normal; }
+  #site .dom .s { position: absolute; left: 110px; top: 330px; rotate: -4deg; background: #e2473b; color: #fff; border: 8px solid #1b1320; border-radius: 26px; padding: 0 40px 18px; font: 900 104px/1.1 "Segoe UI Black", sans-serif; box-shadow: 0 12px 0 #1b1320; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">le-site-de-leo.fr</span></div>
+<div class="page dom">
+  <div class="v" data-step="0"><svg viewBox="0 0 190 190"><g stroke="#1b1320" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><path d="M38 14h78l40 40v122H38z" fill="#fff"/><path d="M116 14v40h40" fill="#d9cff0"/><path d="M66 92l16 16M82 92l-16 16M112 92l16 16M128 92l-16 16M72 146c14-16 36-16 50 0" fill="none"/></g></svg><b>Site introuvable</b><i>cette adresse ne répond plus</i></div>
+  <div class="f" data-step="1">↑ ADRESSE EXPIRÉE</div>
+  <div class="p" data-step="2" data-anim="fade"><u>Renouveler l'adresse</u><div>Carte bancaire<b>EXPIRÉE</b></div><div>Paiement<b>REFUSÉ</b></div></div>
+  <div class="j" data-step="3" data-anim="fade"><b>30 JOURS</b><i>pour la récupérer. Après :</i></div>
+  <div class="s" data-step="4">À VENDRE</div>
+</div>

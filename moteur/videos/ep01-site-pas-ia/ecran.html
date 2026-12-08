@@ -1,0 +1,70 @@
+<!-- Écran de l'épisode 1, dans la fenêtre #site (scene/index.html) : le site « moyen » qui « fait IA ».
+     data-step="k" : l'élément apparaît sur le k-ième mot de "steps" (script.json) ; data-anim="fade" : fondu seul.
+     La page .apres (version charte) n'est plus montrée dans la vidéo : pas de résultat après le prompt. -->
+<style>
+  #site .avant { background: #f6f4ff; font-family: "Segoe UI", sans-serif; }
+  #site .avant .nav { height: 60px; display: flex; align-items: center; gap: 28px; padding: 0 28px; background: #fff; color: #6b6880; font-size: 19px; font-weight: 600; }
+  #site .avant .logo { margin-right: auto; font-size: 24px; font-weight: 800; color: #7b5cff; }
+  #site .avant .btn { color: #fff; background: #8b5cff; padding: 8px 18px 10px; border-radius: 22px; }
+  #site .avant .hero { position: relative; height: 248px; background: #e8e5f3; display: grid; place-items: center; text-align: center; }
+  #site .avant .grad { position: absolute; inset: 0; background: linear-gradient(120deg, #5b6cff 0%, #9d4dff 50%, #f45fd0 100%); }
+  #site .avant .htxt { position: relative; color: #fff; }
+  #site .avant .htxt h2 { margin: 0; font: 800 52px "Segoe UI", sans-serif; letter-spacing: -1px; }
+  #site .avant .htxt p { margin: 8px 0 18px; font-size: 21px; opacity: .88; }
+  #site .avant .htxt span { display: inline-block; background: #fff; color: #7b4dff; font-weight: 700; font-size: 19px; padding: 10px 24px 12px; border-radius: 26px; }
+  #site .avant .cards { display: flex; gap: 18px; padding: 22px 26px; }
+  #site .avant .card { flex: 1; background: #fff; border-radius: 22px; padding: 18px; box-shadow: 0 8px 24px rgba(91,76,180,.18); }
+  #site .avant .card i { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; font-style: normal; font-size: 28px;
+    background: linear-gradient(135deg, #7b5cff, #f45fd0); }
+  #site .avant .card b { display: block; margin: 12px 0 6px; font-size: 23px; color: #2d2a3e; }
+  #site .avant .card u { display: block; height: 10px; border-radius: 5px; background: #e6e3f2; margin-top: 8px; }
+  #site .avant .card u + u { width: 70%; }
+  #site .apres { background: #F2E6D0; color: #2b1d16; font-family: "Segoe UI", sans-serif; }
+  #site .apres .nav { height: 60px; display: flex; align-items: center; gap: 26px; padding: 0 30px; border-bottom: 3px solid #2b1d16; font-size: 17px; font-weight: 700; }
+  #site .apres .logo { margin-right: auto; font: 400 21px "Archivo Black", "Arial Black", sans-serif; letter-spacing: 2px; }
+  #site .apres .hero { display: flex; gap: 24px; padding: 30px 30px 0; height: 272px; box-sizing: border-box; }
+  #site .apres .txt { flex: 1.3; }
+  #site .apres h2 { margin: 0; font: 400 54px/1 "Archivo Black", "Arial Black", sans-serif; letter-spacing: -1px; }
+  #site .apres h2 em { font-style: normal; color: #B5482E; }
+  #site .apres p { margin: 16px 0 18px; font-size: 20px; font-weight: 600; }
+  #site .apres .cta { display: inline-block; background: #B5482E; color: #F2E6D0; font: 400 17px "Archivo Black", "Arial Black", sans-serif; letter-spacing: 1.5px; padding: 12px 22px 14px; }
+  #site .apres .img { flex: 1; position: relative; height: 224px; background: #e3cfae; border: 3px solid #2b1d16; box-sizing: border-box; }
+  #site .apres .img b { position: absolute; }
+  #site .apres .row { display: flex; gap: 16px; padding: 22px 30px; }
+  #site .apres .wide { flex: 2; background: #2b1d16; color: #F2E6D0; padding: 18px 22px 20px; }
+  #site .apres .wide b { display: block; font: 400 26px "Archivo Black", "Arial Black", sans-serif; margin-bottom: 6px; }
+  #site .apres .wide span { font-size: 18px; }
+  #site .apres .narrow { flex: 1; background: #B5482E; color: #F2E6D0; padding: 16px 20px 18px; }
+  #site .apres .narrow b { display: block; font: 400 46px/1 "Archivo Black", "Arial Black", sans-serif; }
+  #site .apres .narrow span { font-size: 17px; font-weight: 700; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">localhost:3000</span></div>
+<div class="page avant">
+  <div class="nav"><span class="logo">✦ Atelier Durand</span><span>Services</span><span>À propos</span><span class="btn">Commencer</span></div>
+  <div class="hero">
+    <div class="grad" data-step="0" data-anim="fade"></div>
+    <div class="htxt" data-step="2"><h2>Boostez votre activité</h2><p>Des solutions innovantes pour transformer votre entreprise.</p><span>Découvrir →</span></div>
+  </div>
+  <div class="cards">
+    <div class="card" data-step="1"><i>🚀</i><b>Rapide</b><u></u><u></u></div>
+    <div class="card" data-step="1"><i>⚡</i><b>Fiable</b><u></u><u></u></div>
+    <div class="card" data-step="1"><i>✨</i><b>Innovant</b><u></u><u></u></div>
+  </div>
+</div>
+<div class="page apres">
+  <div class="nav"><span class="logo">ATELIER DURAND</span><span>Réalisations</span><span>L'atelier</span><span>Contact</span></div>
+  <div class="hero">
+    <div class="txt"><h2>Des meubles<br>qui <em>durent.</em></h2><p>Menuiserie sur mesure depuis 1987.</p><span class="cta">VOIR L'ATELIER</span></div>
+    <div class="img">
+      <b style="left:34%;top:12%;width:30%;height:40%;background:#B5482E"></b>
+      <b style="left:29%;top:52%;width:42%;height:9%;background:#7a4a2a"></b>
+      <b style="left:32%;top:61%;width:5%;height:29%;background:#2b1d16"></b>
+      <b style="left:63%;top:61%;width:5%;height:29%;background:#2b1d16"></b>
+      <b style="left:0;right:0;bottom:0;height:10%;background:#c9b18a"></b>
+    </div>
+  </div>
+  <div class="row">
+    <div class="wide"><b>Sur mesure</b><span>De la cuisine à la bibliothèque, dessiné avec vous.</span></div>
+    <div class="narrow"><b>37 ans</b><span>d'atelier</span></div>
+  </div>
+</div>

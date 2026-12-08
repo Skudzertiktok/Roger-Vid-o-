@@ -1,0 +1,97 @@
+{
+  "title": "Le rapport de demain matin",
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "ctilxqiD5xHFsAqEwjvS",
+        "name": "Grégory - Dynamic",
+        "model": "eleven_v4"
+      }
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      }
+    }
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "speaker": "leo",
+      "text": "Claude… mon chef veut le rapport pour demain matin.",
+      "pose": "stress",
+      "emph": true,
+      "shot": "leo"
+    },
+    {
+      "id": "l2",
+      "speaker": "claude",
+      "text": "Donne-moi tes chiffres. Je te prépare le brouillon.",
+      "pauseAfter": 0.7,
+      "fx": "rapport",
+      "shot": "claude"
+    },
+    {
+      "id": "l3",
+      "speaker": "leo",
+      "text": "Attends… et moi, je sers à quoi ?",
+      "pose": "shrug",
+      "shot": "leo_close"
+    },
+    {
+      "id": "l4",
+      "speaker": "claude",
+      "text": "C'est toi qui vérifies, qui corriges, et qui signes.",
+      "chips": [
+        "Vérifier",
+        "Corriger",
+        "Signer"
+      ],
+      "pauseAfter": 0.4,
+      "shot": "two"
+    },
+    {
+      "id": "l5",
+      "speaker": "leo",
+      "text": "Donc l'IA fait le brouillon…",
+      "tts": "Donc l’I.A. fait le brouillon…",
+      "pose": "happy",
+      "shot": "two_wide"
+    },
+    {
+      "id": "l6",
+      "speaker": "claude",
+      "text": "…et toi, tu gardes la décision.",
+      "pose": "thumbs",
+      "mood": "happy"
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL",
+    "title": "Le rapport de demain matin",
+    "next": ""
+  },
+  "claudeFromStart": false
+}

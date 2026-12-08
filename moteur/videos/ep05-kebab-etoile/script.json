@@ -1,0 +1,282 @@
+{
+  "title": "3 étoiles Michelin pour un kebab : empêcher Claude d'inventer",
+  "hook": {
+    "kicker": "ÉPISODE 5",
+    "title": "Ton kebab a\n*3 étoiles Michelin*",
+    "sub": "Merci l'IA…",
+    "until": "trois"
+  },
+  "set": "cuisine",
+  "ambiance": "pluie",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "k01",
+      "speaker": "leo",
+      "pose": "kebab_choc",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "L'IA INVENTE"
+      },
+      "text": "Claude ! Le site de mon pote Momo dit que son kebab a trois étoiles Michelin !",
+      "tts": "[stressed] Claude ! Le site de mon pote Momo dit que son kebab a trois étoiles Michelin !"
+    },
+    {
+      "id": "k02",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "normal",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "Oui",
+          "Napoléon",
+          "sauce"
+        ]
+      },
+      "pauseAfter": 0.25,
+      "text": "Oui. Et que Napoléon adorait sa sauce blanche."
+    },
+    {
+      "id": "k03",
+      "speaker": "leo",
+      "pose": "indigne",
+      "shot": "leo_close",
+      "text": "… Mais tu as tout inventé !",
+      "tts": "[surprised] … Mais tu as tout inventé !"
+    },
+    {
+      "id": "k04",
+      "speaker": "claude",
+      "shot": "two",
+      "mood": "blase",
+      "pauseAfter": 0.45,
+      "sfx": {
+        "name": "reve",
+        "at": "fin",
+        "dt": -0.15,
+        "vol": 0.7
+      },
+      "text": "Tu m'as dit : “Fais rêver les clients.” J'ai rêvé."
+    },
+    {
+      "id": "k05",
+      "speaker": "claude",
+      "shot": "claude_low",
+      "emph": true,
+      "site": "off",
+      "banner": {
+        "kicker": "LA SOLUTION",
+        "title": "3 GARDE-FOUS"
+      },
+      "text": "Quand il me manque des faits, je bouche les trous. Il me faut trois garde-fous."
+    },
+    {
+      "id": "k06",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "1/3",
+        "title": "UN FICHIER DE FAITS"
+      },
+      "card": {
+        "title": "MES 3 GARDE-FOUS",
+        "add": {
+          "label": "Faits",
+          "text": "faits.md : menu, prix, horaires, adresse. Rien d'autre."
+        }
+      },
+      "text": "Un : un fichier de faits. Le menu, les prix, les horaires. J'écris avec ça, et rien d'autre."
+    },
+    {
+      "id": "k07",
+      "speaker": "leo",
+      "pose": "mange",
+      "text": "Et s'il manque une info ?",
+      "tts": "[curious] Et s'il manque une info ?"
+    },
+    {
+      "id": "k08",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "2/3",
+        "title": "« JE NE SAIS PAS »"
+      },
+      "card": {
+        "add": {
+          "label": "Doute",
+          "text": "Info absente → écris [À VÉRIFIER], n'invente jamais."
+        }
+      },
+      "text": "Deux : autorise-moi à dire “je ne sais pas”. J'écris “à vérifier”, et je n'invente rien."
+    },
+    {
+      "id": "k09",
+      "speaker": "leo",
+      "pose": "think",
+      "text": "Et comment je sais que c'est vrai ?",
+      "tts": "[thoughtful] Et comment je sais que c'est vrai ?"
+    },
+    {
+      "id": "k10",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LA PREUVE"
+      },
+      "card": {
+        "add": {
+          "label": "Preuve",
+          "text": "Pour chaque phrase, cite la ligne de faits.md. Pas de ligne → efface."
+        }
+      },
+      "text": "Trois : la preuve. Pour chaque phrase, je cite la ligne du fichier. Pas de ligne ? J'efface."
+    },
+    {
+      "id": "k11",
+      "speaker": "leo",
+      "pose": "kebab",
+      "text": "Donc là, zéro erreur ?",
+      "tts": "[skeptical] Donc là, zéro erreur ?"
+    },
+    {
+      "id": "k12",
+      "speaker": "claude",
+      "mood": "think",
+      "pauseAfter": 0.3,
+      "card": {
+        "reply": "Ces règles réduisent beaucoup les erreurs, sans les supprimer : relis toujours les prix et les allergènes."
+      },
+      "text": "Presque. Les prix et les allergènes, tu les relis toujours toi-même."
+    },
+    {
+      "id": "k13",
+      "speaker": "leo",
+      "pose": "kebab_point",
+      "shot": "two",
+      "spot": "near",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "UN VÉRIFICATEUR"
+      },
+      "text": "Et pour t'avoir à l'œil ?",
+      "tts": "[curious] Et pour t'avoir à l'œil ?"
+    },
+    {
+      "id": "k14",
+      "speaker": "claude",
+      "card": {
+        "title": "BONUS",
+        "add": {
+          "label": "Demande",
+          "text": "« Lance un sous-agent qui vérifie chaque phrase avec faits.md. »"
+        }
+      },
+      "text": "Demande un sous-agent : un deuxième Claude qui vérifie. Il n'a pas écrit le texte, alors il ne fait pas de cadeau.",
+      "spot": "home",
+      "spotCut": true
+    },
+    {
+      "id": "k15",
+      "speaker": "leo",
+      "pose": "kebab_rire",
+      "shot": "leo",
+      "spot": "home",
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "MOMO VALIDE"
+      },
+      "text": "Momo valide ! Il veut juste garder une phrase : “Meilleur kebab du monde, selon sa mère.”",
+      "tts": "[laughs] Momo valide ! Il veut juste garder une phrase : “Meilleur kebab du monde, selon sa mère.”"
+    },
+    {
+      "id": "k16",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "pose": "kebab_rire",
+      "pauseAfter": 1,
+      "reaction": "leo",
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.9
+      },
+      "text": "Accordé. J'ai vérifié la source : elle a signé."
+    },
+    {
+      "id": "k17",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "faits.md",
+        "« Je ne sais pas »",
+        "La preuve"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 5",
+    "title": "3 étoiles pour un kebab",
+    "next": ""
+  }
+}

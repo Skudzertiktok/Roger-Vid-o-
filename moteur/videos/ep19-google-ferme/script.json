@@ -1,0 +1,347 @@
+{
+  "title": "Google dit que tu es fermé : qui t'a dénoncé ?",
+  "theme": "Être trouvé",
+  "format": "Humour",
+  "hook": {
+    "kicker": "ÉPISODE 19",
+    "title": "Google dit que\n*tu es fermé*",
+    "sub": "200 frites, 0 client",
+    "until": 1.7
+  },
+  "set": "friterie",
+  "ambiance": "plage",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "f01",
+      "speaker": "leo",
+      "pose": "enseigne",
+      "text": "Claude, je suis ouvert, là ?",
+      "tts": "[curious] Claude, je suis ouvert, là ?",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "ZÉRO CLIENT"
+      }
+    },
+    {
+      "id": "f02",
+      "speaker": "claude",
+      "text": "Oui. Et tu sens la frite.",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "f03",
+      "speaker": "leo",
+      "pose": "indigne",
+      "text": "Alors pourquoi Google dit « fermé » ?!",
+      "tts": "[stressed] Alors pourquoi Google dit “fermé” ?!",
+      "shot": "leo_close",
+      "site": {
+        "show": "avant",
+        "steps": [
+          0,
+          "fermé",
+          999,
+          999,
+          999,
+          999
+        ]
+      }
+    },
+    {
+      "id": "f04",
+      "speaker": "claude",
+      "text": "Quelqu'un t'a dénoncé.",
+      "shot": "two",
+      "mood": "blase"
+    },
+    {
+      "id": "f05",
+      "speaker": "leo",
+      "pose": "surprise",
+      "text": "Qui ?!",
+      "tts": "[surprised] Qui ?!",
+      "shot": "leo_close",
+      "site": "off",
+      "pauseAfter": 1.15,
+      "reaction": "mouette",
+      "decor": "suspect",
+      "sfx": {
+        "name": "mouette",
+        "at": "fin",
+        "dt": 0.2,
+        "vol": 0.3
+      }
+    },
+    {
+      "id": "f06",
+      "speaker": "claude",
+      "text": "On enquête après. D'abord, il faut rouvrir.",
+      "shot": "claude",
+      "decor": "",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "f07",
+      "speaker": "claude",
+      "text": "Sur Google Maps, n'importe qui peut écrire que tu es fermé.",
+      "site": {
+        "show": "avant",
+        "steps": [
+          999,
+          999,
+          0,
+          "fermé",
+          999,
+          999
+        ]
+      }
+    },
+    {
+      "id": "f08",
+      "speaker": "leo",
+      "pose": "surprise",
+      "text": "N'importe qui ?!",
+      "tts": "[surprised] N'importe qui ?!"
+    },
+    {
+      "id": "f09",
+      "speaker": "claude",
+      "text": "Même une mouette, si elle a un compte.",
+      "mood": "blase"
+    },
+    {
+      "id": "f10",
+      "speaker": "claude",
+      "text": "Un : ouvre la fiche Google de ta friterie. Clique sur « Revendiquer » : elle devient la tienne.",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "PRENDRE LA FICHE"
+      },
+      "card": {
+        "title": "TU ES OUVERT",
+        "add": {
+          "label": "Fiche Google",
+          "text": "« Revendiquer cet établissement »"
+        }
+      }
+    },
+    {
+      "id": "f11",
+      "speaker": "leo",
+      "pose": "think",
+      "text": "Avant, elle était à qui ?",
+      "tts": "[curious] Avant, elle était à qui ?"
+    },
+    {
+      "id": "f12",
+      "speaker": "claude",
+      "text": "À tout le monde. C'est bien le problème.",
+      "mood": "blase"
+    },
+    {
+      "id": "f13",
+      "speaker": "claude",
+      "text": "Deux : ouvre « Horaires », et coche « Ouvert ».",
+      "banner": {
+        "kicker": "2/3",
+        "title": "ROUVRIR"
+      },
+      "card": {
+        "add": {
+          "label": "Horaires",
+          "text": "« Ouvert », puis tes heures"
+        }
+      }
+    },
+    {
+      "id": "f14",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "C'est tout ?! J'ai pleuré dans les frites !",
+      "tts": "[stressed] C'est tout ?! J'ai pleuré dans les frites !"
+    },
+    {
+      "id": "f15",
+      "speaker": "claude",
+      "text": "Elles étaient déjà salées.",
+      "mood": "blase",
+      "pauseAfter": 0.45
+    },
+    {
+      "id": "f16",
+      "speaker": "claude",
+      "text": "Trois : lis les mails de Google. Si quelqu'un recommence, tu as quatre jours pour dire non.",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LIRE LES MAILS"
+      },
+      "card": {
+        "add": {
+          "label": "4 jours",
+          "text": "pour refuser une modification"
+        }
+      }
+    },
+    {
+      "id": "f17",
+      "speaker": "leo",
+      "pose": "victoire",
+      "text": "Trente commandes ! Google dit « ouvert » !",
+      "tts": "[excited] Trente commandes ! Google dit “ouvert” !",
+      "shot": "leo",
+      "emph": true,
+      "mood": "happy",
+      "decor": "commandes",
+      "decorDt": -0.06,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "30 COMMANDES"
+      }
+    },
+    {
+      "id": "f18",
+      "speaker": "leo",
+      "pose": "hanches",
+      "text": "Bon. C'est qui, le traître ?",
+      "tts": "[determined] Bon. C'est qui, le traître ?",
+      "shot": "leo_close",
+      "banner": {
+        "kicker": "L'ENQUÊTE",
+        "title": "QUI A DIT « FERMÉ » ?"
+      }
+    },
+    {
+      "id": "f19",
+      "speaker": "claude",
+      "text": "Regarde ton historique, sur Google Maps.",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "f20",
+      "speaker": "leo",
+      "pose": "fige",
+      "text": "« Fermé », à trois heures du matin… C'est moi !",
+      "tts": "[surprised] “Fermé”, à trois heures du matin… C'est moi !",
+      "shot": "leo",
+      "decor": "aveu",
+      "decorDt": -0.06,
+      "site": {
+        "show": "avant",
+        "steps": [
+          999,
+          999,
+          999,
+          999,
+          0,
+          "moi"
+        ]
+      }
+    },
+    {
+      "id": "f21",
+      "speaker": "claude",
+      "text": "Tu voulais quoi, à trois heures du matin ?",
+      "shot": "two",
+      "mood": "blase",
+      "site": "off"
+    },
+    {
+      "id": "f22",
+      "speaker": "leo",
+      "pose": "penaud",
+      "text": "Des frites.",
+      "tts": "[sad] Des frites.",
+      "shot": "leo_close",
+      "pauseAfter": 1.25,
+      "reaction": "mouette",
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.15,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "f23",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "La fiche",
+        "Ouvert",
+        "Les mails"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 19",
+    "title": "Google dit que tu es fermé",
+    "next": ""
+  }
+}

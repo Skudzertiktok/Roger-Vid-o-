@@ -1,0 +1,335 @@
+{
+  "title": "Ton site est tout blanc : erreur 500, et le nom du coupable",
+  "theme": "Panne",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 21",
+    "title": "Ton site est\n*tout blanc*",
+    "sub": "Erreur 500",
+    "until": 1.8
+  },
+  "set": "atelier",
+  "ambiance": "aube",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "w01",
+      "speaker": "leo",
+      "pose": "peint",
+      "text": "Claude, mon site est tout blanc !",
+      "tts": "[stressed] Claude, mon site est tout blanc !",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "PAGE BLANCHE"
+      }
+    },
+    {
+      "id": "w02",
+      "speaker": "claude",
+      "text": "Et là, tu fais quoi ?",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "w03",
+      "speaker": "leo",
+      "pose": "peint",
+      "text": "Je le repeins !",
+      "tts": "[determined] Je le repeins !",
+      "shot": "toile"
+    },
+    {
+      "id": "w04",
+      "speaker": "claude",
+      "text": "Pose ce pinceau. C'est une erreur 500.",
+      "tts": "Pose ce pinceau. C'est une erreur cinq cents.",
+      "shot": "claude",
+      "mood": "blase",
+      "site": {
+        "show": "avant",
+        "steps": [
+          0,
+          "erreur",
+          999,
+          999,
+          999
+        ]
+      }
+    },
+    {
+      "id": "w05",
+      "speaker": "leo",
+      "pose": "indigne",
+      "text": "Cinq cents ?! J'en ai fait qu'une !",
+      "tts": "[surprised] Cinq cents ?! J'en ai fait qu'une !"
+    },
+    {
+      "id": "w06",
+      "speaker": "claude",
+      "text": "C'est un code : ton serveur a planté en préparant la page.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "w07",
+      "speaker": "claude",
+      "text": "Le coupable ? Souvent, une extension : un petit programme que tu as ajouté."
+    },
+    {
+      "id": "w08",
+      "speaker": "claude",
+      "text": "Un : WordPress t'a envoyé un mail, avec un lien de secours. Regarde dans tes spams.",
+      "tts": "Un : Ouorde Presse t'a envoyé un mail, avec un lien de secours. Regarde dans tes spams.",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "LE LIEN DE SECOURS"
+      },
+      "card": {
+        "title": "TROUVER LE COUPABLE",
+        "add": {
+          "label": "Mail",
+          "text": "WordPress, « problème technique » : le lien marche un jour"
+        }
+      }
+    },
+    {
+      "id": "w09",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "Je les vide tous les matins.",
+      "tts": "[nervous] Je les vide tous les matins."
+    },
+    {
+      "id": "w10",
+      "speaker": "claude",
+      "text": "Alors, deux : dans wp-config.php, j'active « WP_DEBUG_LOG », le journal des erreurs.",
+      "tts": "Alors, deux : dans W.P. config, j'active “W.P. débeug log”, le journal des erreurs.",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LE JOURNAL"
+      },
+      "card": {
+        "add": {
+          "label": "wp-config.php",
+          "mono": true,
+          "text": "define('WP_DEBUG', true);\ndefine('WP_DEBUG_LOG', true);"
+        }
+      }
+    },
+    {
+      "id": "w11",
+      "speaker": "claude",
+      "text": "La dernière ligne de « debug.log » donne un nom de dossier. C'est lui.",
+      "tts": "La dernière ligne de “débeug log” donne un nom de dossier. C'est lui.",
+      "card": {
+        "off": true
+      },
+      "site": {
+        "show": "avant",
+        "steps": [
+          999,
+          999,
+          0,
+          "dossier",
+          999
+        ]
+      }
+    },
+    {
+      "id": "w12",
+      "speaker": "leo",
+      "pose": "surprise",
+      "text": "Pourquoi tu caches son nom ?!",
+      "tts": "[surprised] Pourquoi tu caches son nom ?!"
+    },
+    {
+      "id": "w13",
+      "speaker": "claude",
+      "text": "Pour que tu restes. Trois : dans « plugins », je renomme ce dossier. WordPress ne le trouve plus, et ton site repart.",
+      "tts": "Pour que tu restes. Trois : dans “pleuguines”, je renomme ce dossier. Ouorde Presse ne le trouve plus, et ton site repart.",
+      "site": "off",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LE COUPER"
+      },
+      "card": {
+        "title": "LE COUPER",
+        "add": {
+          "label": "Renommer",
+          "mono": true,
+          "text": "wp-content/plugins/█████\n→ wp-content/plugins/█████-off"
+        }
+      }
+    },
+    {
+      "id": "w14",
+      "speaker": "leo",
+      "pose": "listen",
+      "text": "Et la prochaine fois ?",
+      "tts": "[curious] Et la prochaine fois ?",
+      "shot": "two",
+      "spot": "near",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "PLUS JAMAIS"
+      }
+    },
+    {
+      "id": "w15",
+      "speaker": "claude",
+      "text": "Je teste les mises à jour sur une copie. Jamais sur le vrai site.",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "BONUS",
+        "add": {
+          "label": "Copie d'essai",
+          "text": "Mettre à jour la copie, regarder, puis le vrai site"
+        }
+      }
+    },
+    {
+      "id": "w16",
+      "speaker": "leo",
+      "pose": "victoire",
+      "text": "Il est revenu ! En couleurs !",
+      "tts": "[excited] Il est revenu ! En couleurs !",
+      "shot": "tableau",
+      "emph": true,
+      "mood": "happy",
+      "decor": "couleurs",
+      "decorDt": -0.06,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "SITE EN COULEURS"
+      }
+    },
+    {
+      "id": "w17",
+      "speaker": "leo",
+      "pose": "hanches",
+      "text": "Maintenant, montre-moi son nom !",
+      "tts": "[determined] Maintenant, montre-moi son nom !",
+      "shot": "leo_close"
+    },
+    {
+      "id": "w18",
+      "speaker": "claude",
+      "text": "L'extension « Neige de Noël ».",
+      "shot": "claude",
+      "mood": "blase",
+      "site": {
+        "show": "avant",
+        "steps": [
+          999,
+          999,
+          -9,
+          999,
+          "Neige"
+        ]
+      }
+    },
+    {
+      "id": "w19",
+      "speaker": "claude",
+      "text": "Elle a bien neigé.",
+      "shot": "two_wide",
+      "mood": "blase",
+      "site": "off",
+      "decor": "neige",
+      "decorDt": -0.35,
+      "pauseAfter": 1.2,
+      "reaction": "leo_close",
+      "pose": "fige",
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "w20",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Le lien",
+        "Le journal",
+        "Le dossier"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 21",
+    "title": "Ton site est tout blanc",
+    "next": ""
+  }
+}

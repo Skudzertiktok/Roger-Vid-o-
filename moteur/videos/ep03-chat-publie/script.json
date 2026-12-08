@@ -1,0 +1,295 @@
+{
+  "title": "Mon chat a publié mon site : les permissions de Claude Code",
+  "hook": {
+    "kicker": "ÉPISODE 3",
+    "title": "Ton chat a publié\n*ton site*",
+    "sub": "À 4 h du matin",
+    "until": "Qui"
+  },
+  "set": "salon",
+  "ambiance": "matin",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "c01",
+      "speaker": "leo",
+      "pose": "indigne",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "QUI A PUBLIÉ ?"
+      },
+      "text": "Claude ! Mon site est parti en ligne à 4h du matin… Qui a fait ça ?!",
+      "tts": "[stressed] Claude ! Mon site est parti en ligne à quatre heures du matin… [surprised] Qui a fait ça ?!"
+    },
+    {
+      "id": "c02",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "pose": "fige",
+      "emph": true,
+      "pauseAfter": 0.35,
+      "text": "C'est ton chat."
+    },
+    {
+      "id": "c03",
+      "speaker": "leo",
+      "pose": "surprise",
+      "shot": "chat",
+      "pauseAfter": 0.55,
+      "sfx": {
+        "name": "miaou",
+        "at": "fin"
+      },
+      "text": "Le chat a publié mon site ?!",
+      "tts": "[surprised] Le chat a publié mon site ?!"
+    },
+    {
+      "id": "c04",
+      "speaker": "claude",
+      "shot": "two",
+      "mood": "normal",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "dormais",
+          "publie",
+          "marché"
+        ]
+      },
+      "text": "Tu dormais. J'ai demandé : “Je publie ?” Il a marché sur la touche Entrée."
+    },
+    {
+      "id": "c05",
+      "speaker": "claude",
+      "mood": "blase",
+      "site": {
+        "add": [
+          "titre"
+        ]
+      },
+      "pauseAfter": 0.25,
+      "text": "Il a aussi réécrit ton titre. Honnêtement… j'ai lu pire."
+    },
+    {
+      "id": "c06",
+      "speaker": "leo",
+      "pose": "facepalm",
+      "shot": "leo_close",
+      "site": "off",
+      "text": "Et maintenant, je fais quoi ? Je vends le chat ?",
+      "tts": "[sighs] Et maintenant, je fais quoi ? Je vends le chat ?"
+    },
+    {
+      "id": "c07",
+      "speaker": "claude",
+      "shot": "claude_low",
+      "emph": true,
+      "banner": {
+        "kicker": "LA SOLUTION",
+        "title": "3 RÈGLES"
+      },
+      "text": "Écris trois règles, dans un fichier settings.json. Même lui ne pourra plus rien valider.",
+      "tts": "Écris trois règles, dans un fichier settings point jison. Même lui ne pourra plus rien valider."
+    },
+    {
+      "id": "c08",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "1/3",
+        "title": "AUTORISER"
+      },
+      "card": {
+        "title": "MES 3 RÈGLES",
+        "add": {
+          "label": "Autorisé",
+          "mono": true,
+          "text": ".claude/settings.json\n\"allow\": [\"Bash(npm run test *)\"]"
+        }
+      },
+      "text": "Un : autorise ce qui est sans risque. Pour lancer les tests, je ne te dérange plus."
+    },
+    {
+      "id": "c09",
+      "speaker": "leo",
+      "pose": "listen",
+      "text": "Et pour publier ?",
+      "tts": "[curious] Et pour publier ?"
+    },
+    {
+      "id": "c10",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "2/3",
+        "title": "INTERDIRE"
+      },
+      "card": {
+        "add": {
+          "label": "Interdit",
+          "mono": true,
+          "text": "\"deny\": [\"Bash(git push *)\"]\n→ met le site en ligne"
+        }
+      },
+      "text": "Deux : interdit. Je ne pose même plus la question. Ni à toi, ni au chat."
+    },
+    {
+      "id": "c11",
+      "speaker": "leo",
+      "pose": "think",
+      "text": "Et si une règle dit oui, et l'autre dit non ?",
+      "tts": "[skeptical] Et si une règle dit oui, et l'autre dit non ?"
+    },
+    {
+      "id": "c12",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.2,
+      "card": {
+        "reply": "Ordre de lecture : deny, puis ask, puis allow. Un « non » n'est jamais annulé par un « oui »."
+      },
+      "text": "Le non gagne toujours. C'est Claude Code qui bloque, pas ma bonne volonté."
+    },
+    {
+      "id": "c13",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "Et la nuit, quand je dors ?",
+      "tts": "[curious] Et la nuit, quand je dors ?"
+    },
+    {
+      "id": "c14",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LA NUIT : REFUSER"
+      },
+      "card": {
+        "add": {
+          "label": "La nuit",
+          "mono": true,
+          "text": "claude --permission-mode dontAsk"
+        }
+      },
+      "text": "Trois : le mode dontAsk. Tout ce que tu n'as pas autorisé avant, je le refuse tout seul.",
+      "tts": "Trois : le mode “don't ask”. Tout ce que tu n'as pas autorisé avant, je le refuse tout seul."
+    },
+    {
+      "id": "c15",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "BONUS",
+        "title": "/PERMISSIONS"
+      },
+      "card": {
+        "add": {
+          "label": "Bonus",
+          "mono": true,
+          "text": "/permissions"
+        }
+      },
+      "text": "Et avec /permissions, tu relis toutes tes règles d'un coup.",
+      "tts": "Et avec slash permissions, tu relis toutes tes règles d'un coup."
+    },
+    {
+      "id": "c16",
+      "speaker": "leo",
+      "pose": "montre_chat",
+      "shot": "chat_clavier",
+      "spot": "loin",
+      "spotCut": true,
+      "decor": "clavier",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "PUBLICATION REFUSÉE"
+      },
+      "text": "Regarde, il recommence !",
+      "tts": "[laughs] Regarde, il recommence !"
+    },
+    {
+      "id": "c17",
+      "speaker": "claude",
+      "shot": "claude",
+      "spot": "home",
+      "spotCut": true,
+      "mood": "blase",
+      "pauseAfter": 0.9,
+      "reaction": "chat_vexe",
+      "sfx": {
+        "name": "miaou2",
+        "at": "fin"
+      },
+      "text": "Refusé. … Il demande à parler à un responsable."
+    },
+    {
+      "id": "c18",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "allow",
+        "deny",
+        "dontAsk",
+        "/permissions"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 3",
+    "title": "Ton chat a publié ton site",
+    "next": ""
+  }
+}

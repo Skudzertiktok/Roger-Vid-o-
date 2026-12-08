@@ -1,0 +1,307 @@
+{
+  "title": "Ton site fait peur : l'alerte rouge que voient tes clients",
+  "theme": "Sécurité",
+  "hook": {
+    "kicker": "ÉPISODE 18",
+    "title": "Ton site\n*fait peur*",
+    "sub": "Chrome fait fuir tes clients",
+    "until": 1.9
+  },
+  "set": "cachette",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "pose": "cache",
+      "text": "Claude… mon site fait peur !",
+      "tts": "[scared] Claude… mon site fait peur !",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "ALERTE ROUGE"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "À tes clients aussi. Chrome leur montre cette page, et ils s'en vont.",
+      "shot": "claude",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "À",
+          "s'en",
+          999
+        ]
+      }
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "pose": "entend",
+      "text": "T'as pas entendu un bruit ?",
+      "tts": "[whispers] T'as pas entendu un bruit ?",
+      "sfx": {
+        "name": "grincement",
+        "at": "debut",
+        "dt": -0.35,
+        "vol": 0.5
+      },
+      "shot": "leo_close",
+      "site": "off",
+      "pauseAfter": 0.75,
+      "reaction": "derriere"
+    },
+    {
+      "id": "p04",
+      "speaker": "leo",
+      "pose": "cache",
+      "text": "Il y a un pirate dedans ?!",
+      "tts": "[stressed] Il y a un pirate dedans ?!",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Non. Ton certificat a expiré. C'est la carte d'identité de ton site : sans elle, Chrome bloque l'entrée.",
+      "shot": "two",
+      "site": {
+        "show": "avant",
+        "steps": [
+          -9,
+          999,
+          "certificat"
+        ]
+      },
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Un : demande un certificat gratuit à ton hébergeur, l'entreprise qui garde ton site.",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "LE CERTIFICAT"
+      },
+      "card": {
+        "title": "UN SITE QUI RASSURE",
+        "add": {
+          "label": "Hébergeur",
+          "text": "Menu « SSL » → certificat gratuit (Let's Encrypt)"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "pose": "surprise",
+      "text": "Gratuit ? Le mien coûtait 80 € !",
+      "tts": "[surprised] Gratuit ? Le mien coûtait quatre-vingts euros !"
+    },
+    {
+      "id": "p08",
+      "speaker": "claude",
+      "text": "Le gratuit protège aussi bien.",
+      "mood": "blase",
+      "pauseAfter": 0.3
+    },
+    {
+      "id": "p09",
+      "speaker": "leo",
+      "pose": "entend",
+      "text": "Là ! T'as entendu ?",
+      "tts": "[whispers] Là ! T'as entendu ?",
+      "sfx": {
+        "name": "grincement",
+        "at": "debut",
+        "dt": -0.35,
+        "vol": 0.5
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Non. Deux : active le renouvellement automatique. Un certificat ne dure plus que six mois. Bientôt, six semaines.",
+      "banner": {
+        "kicker": "2/3",
+        "title": "AUTOMATIQUE"
+      },
+      "card": {
+        "add": {
+          "label": "Durée",
+          "text": "200 jours en 2026, 47 jours en 2029"
+        }
+      }
+    },
+    {
+      "id": "p11",
+      "speaker": "claude",
+      "text": "Trois : demande « https » sur toutes tes pages. Sans le S, depuis octobre, Chrome alerte tes clients.",
+      "tts": "Trois : demande “H.T.T.P.S.” sur toutes tes pages. Sans le S, depuis octobre, Chrome alerte tes clients.",
+      "banner": {
+        "kicker": "3/3",
+        "title": "HTTPS PARTOUT"
+      },
+      "card": {
+        "add": {
+          "label": "Adresse",
+          "mono": true,
+          "text": "http:// → https://"
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "speaker": "leo",
+      "pose": "listen",
+      "text": "Et je vérifie comment ?",
+      "tts": "[curious] Et je vérifie comment ?",
+      "shot": "two",
+      "spot": "near",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "À FAIRE CE SOIR",
+        "title": "LE TEST"
+      }
+    },
+    {
+      "id": "p13",
+      "speaker": "claude",
+      "text": "Dans Chrome, clique sur l'icône à gauche de l'adresse. Tu dois lire : « La connexion est sécurisée ».",
+      "tts": "Dans Chrome, clique sur l'icône à gauche de l'adresse. Tu dois lire : “la connexion est sécurisée”.",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "LE TEST, EN CINQ SECONDES",
+        "add": {
+          "label": "Chrome",
+          "text": "Icône à gauche de l'adresse → « La connexion est sécurisée »"
+        }
+      }
+    },
+    {
+      "id": "p14",
+      "speaker": "leo",
+      "pose": "souffle",
+      "text": "Plus d'alerte ! Mes clients reviennent !",
+      "tts": "[excited] Plus d'alerte ! Mes clients reviennent !",
+      "shot": "leo",
+      "emph": true,
+      "mood": "happy",
+      "decor": "ok",
+      "decorDt": -0.06,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "SITE RASSURANT"
+      }
+    },
+    {
+      "id": "p15",
+      "speaker": "leo",
+      "pose": "entend",
+      "text": "Claude, il y a deux yeux derrière moi.",
+      "tts": "[whispers] Claude, il y a deux yeux derrière moi.",
+      "shot": "derriere"
+    },
+    {
+      "id": "p16",
+      "speaker": "claude",
+      "text": "C'est l'aspirateur. Lui non plus, il n'a pas de certificat.",
+      "shot": "two_wide",
+      "mood": "blase",
+      "pauseAfter": 1,
+      "decor": "lumiere",
+      "decorDt": -0.06,
+      "pose": "surprise",
+      "reaction": "derriere",
+      "sfx": {
+        "name": "interrupteur",
+        "at": "debut",
+        "dt": -0.12,
+        "vol": 0.9
+      }
+    },
+    {
+      "id": "p17",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Certificat",
+        "Automatique",
+        "Https partout"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 18",
+    "title": "Ton site fait peur",
+    "next": ""
+  }
+}

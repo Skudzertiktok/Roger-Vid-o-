@@ -1,0 +1,323 @@
+{
+  "title": "Tes devis finissent en spam : les trois lignes qui prouvent que c'est toi",
+  "hook": {
+    "kicker": "ÉPISODE 10",
+    "title": "Tes devis finissent\n*en spam*",
+    "sub": "30 envoyés, 0 réponse",
+    "until": "Je"
+  },
+  "set": "ruelle",
+  "ambiance": "aube",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "s01",
+      "speaker": "leo",
+      "pose": "fouille",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "MAILS EN SPAM"
+      },
+      "text": "Mes trente devis par mail ont fini à la poubelle. Je les cherche !",
+      "tts": "[stressed] Mes trente devis par mail ont fini à la poubelle. Je les cherche !"
+    },
+    {
+      "id": "s02",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "site": {
+        "show": "avant",
+        "steps": [
+          "Ils",
+          "clients"
+        ]
+      },
+      "text": "Ils sont dans les spams de tes clients, Léo. Pas dans cette poubelle."
+    },
+    {
+      "id": "s03",
+      "speaker": "leo",
+      "pose": "indigne",
+      "shot": "leo_close",
+      "text": "Pourquoi ? Je suis pas un escroc !",
+      "tts": "[stressed] Pourquoi ? Je suis pas un escroc !"
+    },
+    {
+      "id": "s04",
+      "speaker": "claude",
+      "shot": "two",
+      "site": {
+        "add": [
+          "preuves"
+        ]
+      },
+      "text": "Gmail n'en est pas sûr. Il veut trois preuves que ces mails viennent de toi."
+    },
+    {
+      "id": "s05",
+      "speaker": "claude",
+      "site": {
+        "add": [
+          "colles"
+        ]
+      },
+      "text": "Je te prépare trois lignes, tu les colles chez ton hébergeur."
+    },
+    {
+      "id": "s06",
+      "speaker": "claude",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "SPF : LA LISTE"
+      },
+      "card": {
+        "title": "ZONE DNS, CHEZ TON HÉBERGEUR",
+        "add": {
+          "label": "SPF",
+          "mono": true,
+          "text": "v=spf1 include:_spf.google.com ~all"
+        }
+      },
+      "text": "Un : SPF, la liste de ceux qui ont le droit d'écrire à ton nom. Toi, tu as deux listes.",
+      "tts": "Un : S.P.F., la liste de ceux qui ont le droit d'écrire à ton nom. Toi, tu as deux listes."
+    },
+    {
+      "id": "s07",
+      "speaker": "leo",
+      "pose": "thumbs",
+      "text": "J'en ai mis une de secours !",
+      "tts": "[excited] J'en ai mis une de secours !"
+    },
+    {
+      "id": "s08",
+      "speaker": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "card": {
+        "reply": "Une seule ligne SPF par domaine, avec tous tes services dedans."
+      },
+      "text": "Avec deux listes, Gmail n'en lit aucune. Garde-en une."
+    },
+    {
+      "id": "s09",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "2/3",
+        "title": "DKIM : LA SIGNATURE"
+      },
+      "card": {
+        "add": {
+          "label": "DKIM",
+          "mono": true,
+          "text": "google._domainkey → v=DKIM1; p=MIIB…"
+        }
+      },
+      "text": "Deux : DKIM. Une signature invisible, ajoutée à chaque mail.",
+      "tts": "Deux : D.K.I.M. Une signature invisible, ajoutée à chaque mail."
+    },
+    {
+      "id": "s10",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "DMARC : LA CONSIGNE"
+      },
+      "card": {
+        "add": {
+          "label": "DMARC",
+          "mono": true,
+          "text": "_dmarc → v=DMARC1; p=none"
+        },
+        "reply": "Au début p=none. Puis p=quarantine, quand tu lis trois PASS."
+      },
+      "text": "Trois : DMARC. Si un escroc imite ton adresse, son mail part à la poubelle.",
+      "tts": "Trois : dé-marque. Si un escroc imite ton adresse, son mail part à la poubelle."
+    },
+    {
+      "id": "s11",
+      "speaker": "leo",
+      "pose": "listen",
+      "shot": "two",
+      "spot": "near",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "À FAIRE CE SOIR",
+        "title": "LE TEST"
+      },
+      "text": "Et comment je vérifie ?",
+      "tts": "[curious] Et comment je vérifie ?"
+    },
+    {
+      "id": "s12",
+      "speaker": "claude",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "LE TEST, SUR ORDINATEUR",
+        "add": {
+          "label": "Gmail",
+          "text": "Ouvrir le mail → ⋮ → « Afficher l'original »"
+        }
+      },
+      "text": "Envoie-toi un mail sur Gmail. Ouvre-le, clique sur les trois points, puis « Afficher l'original ».",
+      "tts": "Envoie-toi un mail sur Gmail. Ouvre-le, clique sur les trois points, puis “afficher l'original”."
+    },
+    {
+      "id": "s13",
+      "speaker": "claude",
+      "card": {
+        "add": {
+          "label": "Résultat",
+          "mono": true,
+          "text": "SPF : PASS\nDKIM : PASS\nDMARC : PASS"
+        }
+      },
+      "text": "Tu dois lire PASS, trois fois. FAIL, c'est une ligne à corriger.",
+      "tts": "Tu dois lire “pass”, trois fois. “Fail”, c'est une ligne à corriger."
+    },
+    {
+      "id": "s14",
+      "speaker": "leo",
+      "pose": "victoire",
+      "shot": "leo",
+      "spot": "home",
+      "decor": "jours",
+      "decorDt": -0.06,
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "2 JOURS APRÈS",
+        "title": "RÉSOLU"
+      },
+      "text": "Trois PASS ! J'ai renvoyé mes devis : quatre clients ont dit oui !",
+      "tts": "[excited] Trois “pass” ! J'ai renvoyé mes devis : quatre clients ont dit oui !"
+    },
+    {
+      "id": "s15",
+      "speaker": "claude",
+      "shot": "two_wide",
+      "mood": "blase",
+      "pose": "installe",
+      "text": "Bravo. Sors vite de la poubelle : on est mardi."
+    },
+    {
+      "id": "s16",
+      "speaker": "leo",
+      "pose": "installe",
+      "shot": "derriere",
+      "decor": "camion",
+      "decorDt": -0.06,
+      "pauseAfter": 0.15,
+      "sfx": {
+        "name": "camion",
+        "at": "fin",
+        "dt": -1.6,
+        "vol": 0.7
+      },
+      "text": "Mardi ? Et alors ?",
+      "tts": "[curious] Mardi ? Et alors ?"
+    },
+    {
+      "id": "s17",
+      "speaker": "claude",
+      "shot": "camion",
+      "mood": "blase",
+      "pose": "panique",
+      "pauseAfter": 1.9,
+      "sfx": {
+        "name": "leve",
+        "at": "fin",
+        "dt": 0.05,
+        "vol": 1
+      },
+      "text": "C'est le jour du camion."
+    },
+    {
+      "id": "s18",
+      "speaker": "claude",
+      "shot": "fin",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "pose": "panique",
+      "decor": "parti",
+      "decorDt": -0.06,
+      "spot": "home",
+      "spotCut": true,
+      "sfx": {
+        "name": "recul",
+        "at": "debut",
+        "dt": 0.2,
+        "vol": 0.35
+      },
+      "chips": [
+        "SPF",
+        "DKIM",
+        "DMARC"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 10",
+    "title": "Tes devis finissent en spam",
+    "next": ""
+  }
+}

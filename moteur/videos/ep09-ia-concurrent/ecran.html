@@ -1,0 +1,21 @@
+<!-- Écran de l'épisode 9 : 0 = la réponse de l'IA ; 1 = le panneau sur le site du père ; 2 = le fichier robots.txt. -->
+<style>
+  #site .rob { background: #1f1b2e; font-family: "Segoe UI", sans-serif; color: #fff; }
+  #site .rob .q { position: absolute; right: 34px; top: 26px; background: #7b4fe0; border-radius: 28px; padding: 16px 32px 22px; font: 800 38px "Segoe UI", sans-serif; }
+  #site .rob .a { position: absolute; left: 34px; right: 110px; top: 128px; background: #fff; color: #1b1320; border-radius: 28px; padding: 20px 34px 28px; font: 800 38px/1.25 "Segoe UI", sans-serif; }
+  #site .rob .a b { display: block; font: 900 54px/1.15 "Segoe UI Black", sans-serif; }
+  #site .rob .a i { font-style: normal; color: #f2a51f; }
+  #site .rob .s { position: absolute; left: 50px; right: 50px; bottom: 34px; rotate: -2deg; text-align: center; background: #e2473b; border: 8px solid #fff; border-radius: 26px; padding: 10px 10px 22px; white-space: nowrap; font: 900 53px/1.1 "Segoe UI Black", sans-serif; box-shadow: 0 12px 0 rgba(0,0,0,.4); }
+  #site .rob .s small { display: block; font: 800 33px "Segoe UI", sans-serif; }
+  #site .rob .f { position: absolute; inset: 0; background: #10182a; padding: 36px 46px; font: 700 52px/1.5 Consolas, monospace; color: #8fb3ff; }
+  #site .rob .f u { display: block; text-decoration: none; font: 900 60px "Segoe UI Black", sans-serif; color: #fff; margin-bottom: 20px; }
+  #site .rob .f b { color: #ff7a6b; }
+  #site .rob .f span { display: block; margin-top: 34px; font: 800 52px/1.2 "Segoe UI", sans-serif; color: #ffd9b8; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">conversation avec une IA</span></div>
+<div class="page rob">
+  <div class="q" data-step="0">Un bon plombier près de chez moi ?</div>
+  <div class="a" data-step="0" data-stagger=".45">Sans hésiter :<b>Plomberie Durand</b><i>★★★★★</i> (juste en face)</div>
+  <div class="s" data-step="1"><small>Le site de ton père</small>INTERDIT AUX ROBOTS</div>
+  <div class="f" data-step="2" data-anim="fade"><u>robots.txt</u>User-agent: OAI-SearchBot<br><b>Disallow: /</b><span>« ChatGPT, n'entre pas. »</span></div>
+</div>

@@ -1,0 +1,21 @@
+<!-- Écran de l'épisode 7 : le site du plombier. 0 = le titre ; 1 = la note de Léo ; 2 = « & Fils » ; 3 = la carte de visite dorée. -->
+<style>
+  #site .plomb { background: #f4f9ff; font-family: "Segoe UI", sans-serif; color: #12233f; }
+  #site .plomb .nav { height: 62px; background: #1f5fbf; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; font: 900 27px "Segoe UI Black", sans-serif; }
+  #site .plomb .nav span { font: 700 24px "Segoe UI", sans-serif; }
+  #site .plomb h2 { position: absolute; left: 30px; top: 78px; margin: 0; font: 900 68px/1.02 "Segoe UI Black", sans-serif; }
+  #site .plomb h2 em { font-style: normal; color: #e2473b; }
+  #site .plomb .fils { position: absolute; left: 32px; top: 238px; font-size: 30px; font-weight: 700; color: #3c5377; }
+  #site .plomb .note { position: absolute; right: 26px; top: 88px; width: 226px; height: 190px; background: #ffe27a; rotate: 5deg; padding: 18px 20px; box-sizing: border-box; box-shadow: 0 12px 20px rgba(0,0,0,.22); font: 700 31px/1.2 "Segoe Print", "Segoe UI", sans-serif; color: #3a2f10; }
+  #site .plomb .carte { position: absolute; left: 130px; top: 296px; width: 560px; height: 218px; rotate: -3deg; background: #14121e; border-radius: 18px; border: 4px solid #e8b94a; box-shadow: 0 18px 30px rgba(0,0,0,.4); color: #f3cf6b; text-align: center; padding-top: 34px; box-sizing: border-box; }
+  #site .plomb .carte b { display: block; font: 900 66px/1 "Segoe UI Black", sans-serif; letter-spacing: 3px; }
+  #site .plomb .carte span { display: block; margin-top: 14px; font: 700 31px "Segoe UI", sans-serif; letter-spacing: 1px; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">site du client — en ligne depuis 3 jours</span></div>
+<div class="page plomb">
+  <div class="nav">PLOMBERIE<span>Devis gratuit</span></div>
+  <h2 data-step="0">Bienvenue chez<br><em>Client Relou</em></h2>
+  <div class="note" data-step="1">Notes :<br>appeler client relou !!</div>
+  <div class="fils" data-step="2">Relou &amp; Fils, plombiers depuis 1998</div>
+  <div class="carte" data-step="3"><b>M. RELOU</b><span>Client depuis toujours</span></div>
+</div>

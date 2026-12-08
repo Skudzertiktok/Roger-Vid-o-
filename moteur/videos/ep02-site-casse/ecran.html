@@ -1,0 +1,43 @@
+<!-- Écran de l'épisode 2, dans la fenêtre #site (scene/index.html) : le portfolio de Léo, cassé par la refonte.
+     data-step="k" : la casse apparaît sur le k-ième mot de "steps" (script.json) : 0 = le menu, 1 = les images, 2 = la console. -->
+<style>
+  #site .folio { background: #faf7f2; font-family: "Segoe UI", sans-serif; color: #1d1b26; }
+  #site .folio .nav { height: 58px; display: flex; align-items: center; padding: 0 26px; border-bottom: 2px solid #ece6dc; }
+  #site .folio .logo { font: 900 24px "Segoe UI Black", sans-serif; letter-spacing: 1px; }
+  #site .folio .links { position: absolute; left: 330px; top: 8px; width: 300px; height: 120px; }
+  #site .folio .links span { position: absolute; font-size: 19px; font-weight: 700; color: #6a5acd; background: #faf7f2; padding: 2px 6px; }
+  #site .folio .hero { display: flex; gap: 22px; padding: 26px 26px 0; }
+  #site .folio .hero h2 { margin: 0; font: 900 46px/1.02 "Segoe UI Black", sans-serif; width: 330px; }
+  #site .folio .hero p { margin: 12px 0 0; font-size: 19px; color: #5b5866; width: 330px; }
+  #site .folio .shot { position: absolute; left: 400px; top: 92px; width: 400px; height: 250px; border-radius: 14px; background: #d9d2ea; }
+  #site .folio .shot.big { left: 360px; top: 70px; width: 560px; height: 380px; background: #b9a8e8; rotate: 4deg; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #site .folio .shot.big b { position: absolute; inset: 22px; border: 3px dashed rgba(255,255,255,.75); border-radius: 10px; }
+  #site .folio .grid { position: absolute; left: 26px; top: 250px; display: grid; grid-template-columns: 150px 150px; gap: 14px; }
+  #site .folio .grid i { display: block; height: 96px; border-radius: 10px; background: #e7e1f3; }
+  #site .folio .console { position: absolute; left: 0; right: 0; bottom: 0; height: 168px; background: #1d1220; border-top: 4px solid #ff5f56;
+    font: 600 17px/1.5 Consolas, "Cascadia Mono", monospace; color: #ffb4ad; padding: 12px 18px; box-sizing: border-box; }
+  #site .folio .console b { color: #ff5f56; }
+  #site .folio .due { position: absolute; right: 24px; top: 300px; padding: 10px 20px 13px; background: #ffd166; color: #1b1320; border: 5px solid #1b1320;
+    font: 900 26px "Segoe UI Black", sans-serif; letter-spacing: 1.5px; box-shadow: 0 8px 0 rgba(0,0,0,.25); rotate: 5deg; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">localhost:3000 — portfolio</span></div>
+<div class="page folio">
+  <div class="nav"><span class="logo">LÉO.DEV</span></div>
+  <div class="hero"><div><h2>Développeur web à Lyon</h2><p>Sites rapides, propres et sur mesure.</p></div></div>
+  <div class="shot"></div>
+  <div class="grid"><i></i><i></i><i></i><i></i></div>
+  <!-- 0 : le menu s'effondre sur le titre -->
+  <div class="links" data-step="0" data-anim="fade">
+    <span style="left:0;top:6px;rotate:-8deg">Projets</span><span style="left:70px;top:30px;rotate:12deg">À propos</span>
+    <span style="left:24px;top:58px;rotate:-4deg">Contact</span><span style="left:110px;top:78px;rotate:7deg">Blog</span>
+  </div>
+  <!-- 1 : l'image déborde de la page -->
+  <div class="shot big" data-step="1"><b></b></div>
+  <!-- 2 : la console se remplit d'erreurs, la mise en ligne approche -->
+  <div class="console" data-step="2">
+    <div><b>✖ Uncaught TypeError:</b> Cannot read properties of undefined (reading 'map')</div>
+    <div><b>✖ GET</b> /images/hero.webp 404 (Not Found)</div>
+    <div><b>✖ Hydration failed</b> because the server rendered HTML didn't match</div>
+  </div>
+  <div class="due" data-step="2">EN LIGNE DEMAIN</div>
+</div>

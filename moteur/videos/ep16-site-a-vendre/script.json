@@ -1,0 +1,314 @@
+{
+  "title": "Ton site est à vendre : trois gestes pour garder l'adresse de ton site",
+  "theme": "Panne",
+  "hook": {
+    "kicker": "ÉPISODE 16",
+    "title": "Ton site est\n*à vendre*",
+    "sub": "10 €, à n'importe qui",
+    "until": 1.9
+  },
+  "set": "trottoir",
+  "ambiance": "matin",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "d01",
+      "speaker": "leo",
+      "pose": "perdu",
+      "text": "Claude, mon site a disparu !",
+      "tts": "[stressed] Claude, mon site a disparu !",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "SITE DISPARU"
+      }
+    },
+    {
+      "id": "d02",
+      "speaker": "claude",
+      "text": "Et toi, pourquoi tu es sur le trottoir ?",
+      "shot": "two",
+      "mood": "blase"
+    },
+    {
+      "id": "d03",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "Plus tard ! Mon site !",
+      "tts": "[stressed] Plus tard ! Mon site !",
+      "shot": "leo_close"
+    },
+    {
+      "id": "d04",
+      "speaker": "claude",
+      "text": "Il va bien. C'est son adresse qui a expiré.",
+      "shot": "claude",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "Il",
+          "adresse"
+        ]
+      }
+    },
+    {
+      "id": "d05",
+      "speaker": "leo",
+      "pose": "surprise",
+      "text": "Pourtant, je l'ai achetée !",
+      "tts": "[surprised] Pourtant, je l'ai achetée !"
+    },
+    {
+      "id": "d06",
+      "speaker": "claude",
+      "text": "Non, tu la loues, à l'année. Et ta carte bancaire a expiré : paiement refusé.",
+      "shot": "two",
+      "mood": "blase",
+      "site": {
+        "add": [
+          "carte"
+        ]
+      },
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "d07",
+      "speaker": "claude",
+      "text": "Tu as trente jours pour la récupérer. Après, elle est à vendre, au premier arrivé.",
+      "site": {
+        "add": [
+          "trente",
+          "vendre"
+        ]
+      }
+    },
+    {
+      "id": "d08",
+      "speaker": "claude",
+      "text": "Un : ta facture dit qui te la loue. Paye, et enregistre ta nouvelle carte.",
+      "site": "off",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "RÉCUPÉRER"
+      },
+      "card": {
+        "title": "L'ADRESSE DE TON SITE",
+        "add": {
+          "label": "Payer",
+          "text": "Nouvelle carte + renouvellement automatique"
+        }
+      }
+    },
+    {
+      "id": "d09",
+      "speaker": "claude",
+      "text": "Deux : fais envoyer les rappels sur ton mail personnel. Celui du site s'arrête avec lui.",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LES RAPPELS"
+      },
+      "card": {
+        "add": {
+          "label": "Rappels",
+          "text": "Sur ton mail personnel, pas celui du site"
+        }
+      }
+    },
+    {
+      "id": "d10",
+      "speaker": "leo",
+      "pose": "think",
+      "text": "Les rappels ? Je croyais que c'était de la pub !",
+      "tts": "[surprised] Les rappels ? Je croyais que c'était de la pub !"
+    },
+    {
+      "id": "d11",
+      "speaker": "claude",
+      "text": "Trois : vérifie à qui elle est. Sur afnic.fr, cherche ton adresse dans « Whois ».",
+      "tts": "Trois : vérifie à qui elle est. Sur Afnic point F.R., cherche ton adresse dans “ou iz”.",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LE TEST"
+      },
+      "card": {
+        "add": {
+          "label": "afnic.fr",
+          "text": "Whois → « Date d'expiration » et « Titulaire »"
+        }
+      }
+    },
+    {
+      "id": "d12",
+      "speaker": "leo",
+      "pose": "shrug",
+      "text": "À qui elle est ? Ben, à moi !",
+      "tts": "[surprised] À qui elle est ? Ben, à moi !"
+    },
+    {
+      "id": "d13",
+      "speaker": "claude",
+      "text": "Pas sûr. Parfois, elle est au nom de l'agence qui a fait le site.",
+      "mood": "blase"
+    },
+    {
+      "id": "d14",
+      "speaker": "leo",
+      "pose": "listen",
+      "text": "Et là, je fais quoi ?",
+      "tts": "[stressed] Et là, je fais quoi ?",
+      "shot": "two",
+      "spot": "near",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "PAS À TON NOM ?"
+      }
+    },
+    {
+      "id": "d15",
+      "speaker": "claude",
+      "text": "Demande-lui de la mettre à ton nom. Si elle refuse, l'Afnic propose une médiation gratuite.",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "title": "BONUS",
+        "add": {
+          "label": "Elle refuse ?",
+          "text": "afnic.fr → médiation gratuite"
+        }
+      }
+    },
+    {
+      "id": "d16",
+      "speaker": "leo",
+      "pose": "happy",
+      "text": "Je l'ai récupérée ! Mon site est revenu !",
+      "tts": "[excited] Je l'ai récupérée ! Mon site est revenu !",
+      "shot": "leo",
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "ADRESSE RÉCUPÉRÉE"
+      }
+    },
+    {
+      "id": "d17",
+      "speaker": "claude",
+      "text": "Bravo. Alors, pourquoi tu es sur le trottoir ?",
+      "shot": "porte",
+      "spot": "gauche",
+      "spotCut": true,
+      "decor": "loue",
+      "decorDt": -0.06,
+      "pose": "installe"
+    },
+    {
+      "id": "d18",
+      "speaker": "leo",
+      "pose": "installe",
+      "text": "Mon loyer n'est pas passé. Bizarre, non ?",
+      "tts": "[curious] Mon loyer n'est pas passé. Bizarre, non ?",
+      "shot": "leo"
+    },
+    {
+      "id": "d19",
+      "speaker": "claude",
+      "text": "Et tu payais avec quelle carte bancaire ?",
+      "shot": "claude",
+      "mood": "blase",
+      "pose": "carte",
+      "decor": "carte",
+      "pauseAfter": 1.5,
+      "reaction": "carte",
+      "sfx": {
+        "name": "roucoule",
+        "at": "fin",
+        "dt": 0.35,
+        "vol": 0.7
+      }
+    },
+    {
+      "id": "d20",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Payer",
+        "Les rappels",
+        "À ton nom"
+      ],
+      "decor": "",
+      "decorDt": -0.06
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 16",
+    "title": "Ton site est à vendre",
+    "next": ""
+  }
+}

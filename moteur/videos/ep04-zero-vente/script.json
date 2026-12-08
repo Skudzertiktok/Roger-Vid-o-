@@ -1,0 +1,270 @@
+{
+  "title": "0 vente depuis hier : Claude teste ta boutique comme un vrai client",
+  "hook": {
+    "kicker": "ÉPISODE 4",
+    "title": "0 vente\n*sur ta boutique*",
+    "sub": "100 colis dans ton garage",
+    "until": "Zéro"
+  },
+  "set": "garage",
+  "ambiance": "orage",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "v01",
+      "speaker": "leo",
+      "pose": "etabli",
+      "shot": "leo_hook",
+      "emph": true,
+      "fx": "eclair",
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "0 VENTE"
+      },
+      "text": "Claude, la boutique de ma sœur est ouverte depuis hier. Zéro vente ! Et j'ai cent colis dans le garage !",
+      "tts": "[sighs] Claude, la boutique de ma sœur est ouverte depuis hier. [stressed] Zéro vente ! Et j'ai cent colis dans le garage !"
+    },
+    {
+      "id": "v02",
+      "speaker": "claude",
+      "shot": "claude",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "bougie",
+          "bandeau",
+          "Payer"
+        ]
+      },
+      "text": "J'ai essayé d'acheter une bougie. Le bandeau cookies recouvre le bouton Payer."
+    },
+    {
+      "id": "v03",
+      "speaker": "leo",
+      "pose": "indigne",
+      "shot": "leo_close",
+      "text": "… Mais chez moi, ça marche !",
+      "tts": "[surprised] … Mais chez moi, ça marche !"
+    },
+    {
+      "id": "v04",
+      "speaker": "claude",
+      "shot": "two",
+      "mood": "blase",
+      "fx": "eclair",
+      "fxDt": 1.9,
+      "text": "Toi, tu as accepté les cookies il y a un mois. Pas tes clients."
+    },
+    {
+      "id": "v05",
+      "speaker": "claude",
+      "shot": "claude_low",
+      "emph": true,
+      "site": "off",
+      "banner": {
+        "kicker": "LA SOLUTION",
+        "title": "UN FAUX CLIENT"
+      },
+      "text": "Il te faut un faux client, qui teste tout avant les vrais. Je peux jouer ce rôle."
+    },
+    {
+      "id": "v06",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "1/3",
+        "title": "OUVRIR CHROME"
+      },
+      "card": {
+        "title": "LE FAUX CLIENT",
+        "add": {
+          "label": "Terminal",
+          "mono": true,
+          "text": "claude --chrome\n(extension Claude in Chrome)"
+        }
+      },
+      "text": "Un : lance claude --chrome. Je pilote ton navigateur, et je visite la boutique.",
+      "tts": "Un : lance claude, tiret tiret chrome. Je pilote ton navigateur, et je visite la boutique."
+    },
+    {
+      "id": "v07",
+      "speaker": "leo",
+      "pose": "type",
+      "banner": {
+        "kicker": "2/3",
+        "title": "JOUER LE CLIENT"
+      },
+      "card": {
+        "add": {
+          "label": "Consigne",
+          "text": "Efface les cookies du site, achète une bougie, note ce qui bloque. Arrête-toi avant de payer."
+        }
+      },
+      "text": "Deux, je t'écris : “Efface les cookies, achète une bougie, et note ce qui bloque.”",
+      "tts": "[determined] Deux, je t'écris : “Efface les cookies, achète une bougie, et note ce qui bloque.”"
+    },
+    {
+      "id": "v08",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "CORRIGER, REJOUER"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "Erreurs de la console → correction → parcours rejoué, en GIF"
+        }
+      },
+      "text": "Trois : je lis les erreurs, je corrige le code, et je rejoue le parcours. Avec un GIF, pour la preuve.",
+      "tts": "Trois : je lis les erreurs, je corrige le code, et je rejoue le parcours. Avec un gif, pour la preuve."
+    },
+    {
+      "id": "v09",
+      "speaker": "leo",
+      "pose": "recul",
+      "fx": "eclair",
+      "fxDt": 1.2,
+      "text": "Attends… tu vas payer avec ma carte ?!",
+      "tts": "[surprised] Attends… tu vas payer avec ma carte ?!"
+    },
+    {
+      "id": "v10",
+      "speaker": "claude",
+      "mood": "think",
+      "pauseAfter": 0.3,
+      "card": {
+        "reply": "Paiement en mode test (Stripe : carte 4242 4242 4242 4242). Aucune vraie somme ne part."
+      },
+      "text": "Jamais. Je m'arrête au bouton Payer. Toi, tu finis en mode test, avec une carte de test."
+    },
+    {
+      "id": "v11",
+      "speaker": "leo",
+      "pose": "bras",
+      "shot": "two",
+      "spot": "near",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "/TEST-ACHAT"
+      },
+      "text": "Et à la prochaine mise à jour, on recommence tout ?",
+      "tts": "[curious] Et à la prochaine mise à jour, on recommence tout ?"
+    },
+    {
+      "id": "v12",
+      "speaker": "claude",
+      "card": {
+        "title": "BONUS : UN SKILL",
+        "add": {
+          "label": "Fichier",
+          "mono": true,
+          "text": ".claude/skills/test-achat/SKILL.md"
+        }
+      },
+      "text": "Non, on en fait un skill : une commande à toi. Tu tapes /test-achat, et je refais tout le parcours.",
+      "tts": "Non, on en fait un skill : une commande à toi. Tu tapes slash test achat, et je refais tout le parcours.",
+      "spot": "home",
+      "spotCut": true
+    },
+    {
+      "id": "v13",
+      "speaker": "leo",
+      "pose": "victoire",
+      "shot": "leo",
+      "spot": "home",
+      "emph": true,
+      "mood": "happy",
+      "sfx": {
+        "name": "caisse",
+        "at": "debut",
+        "dt": -0.15,
+        "vol": 0.6
+      },
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "3 COMMANDES"
+      },
+      "text": "Trois commandes en dix minutes !",
+      "tts": "[excited] Trois commandes en dix minutes !"
+    },
+    {
+      "id": "v14",
+      "speaker": "claude",
+      "shot": "two_wide",
+      "mood": "blase",
+      "pose": "happy",
+      "pauseAfter": 0.3,
+      "text": "C'est ta mère qui a tout acheté. Mais le bouton marche."
+    },
+    {
+      "id": "v15",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "--chrome",
+        "Faux client",
+        "/test-achat"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 4",
+    "title": "0 vente depuis hier",
+    "next": ""
+  },
+  "theme": "Vendre"
+}

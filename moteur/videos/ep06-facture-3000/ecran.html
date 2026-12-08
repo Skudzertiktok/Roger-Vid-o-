@@ -1,0 +1,24 @@
+<!-- Écran de l'épisode 6 : le code du site ouvert dans l'inspecteur. 0 = la clé en clair ; 1 = elle est dans la page ; 2 = la facture qui grimpe, heure par heure. -->
+<style>
+  #site .fac { background: #17122a; color: #efe9ff; font-family: Consolas, "Cascadia Mono", monospace; }
+  #site .fac .on { height: 50px; display: flex; gap: 26px; align-items: center; padding: 0 28px; background: #221b3a; font: 700 24px "Segoe UI", sans-serif; color: #a99fc6; }
+  #site .fac .on b { color: #fff; border-bottom: 4px solid #ffa064; padding: 6px 0; }
+  #site .fac .c { position: absolute; left: 28px; font-size: 29px; font-weight: 700; color: #8d84a8; white-space: nowrap; }
+  #site .fac .cle { left: 14px; right: 14px; top: 116px; padding: 12px 14px 14px; border-radius: 14px; background: #4a1822; color: #ffd9d4; border: 4px solid #ff6b5e; }
+  #site .fac .cle b { color: #ffd166; }
+  #site .fac .vu { position: absolute; right: 22px; top: 176px; rotate: -4deg; background: #ffd166; color: #1b1320; border: 6px solid #1b1320; border-radius: 14px; padding: 6px 20px 11px; font: 900 33px "Segoe UI Black", sans-serif; box-shadow: 0 9px 0 rgba(0,0,0,.4); }
+  #site .fac .h { position: absolute; bottom: 60px; width: 168px; border-radius: 12px 12px 0 0; background: #ffa064; color: #1b1320; font: 900 31px "Segoe UI Black", sans-serif; text-align: center; padding-top: 8px; box-sizing: border-box; }
+  #site .fac .h u { position: absolute; left: 0; right: 0; bottom: -46px; text-decoration: none; color: #cfc4ea; font: 700 26px "Segoe UI", sans-serif; }
+  #site .fac .h.max { background: #ff5f56; color: #fff; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">Inspecter la page — n'importe quel visiteur</span></div>
+<div class="page fac">
+  <div class="on"><span>Éléments</span><b>app.js</b><span>Réseau</span></div>
+  <div class="c" style="top:72px">// assistant du site</div>
+  <div class="c cle" data-step="0">const CLE_API = "<b>sk-ant-•••••••7Kd2</b>"</div>
+  <div class="vu" data-step="1">VISIBLE PAR TOUS</div>
+  <div class="h" style="left:34px;height:52px" data-step="2" data-stagger=".16">12 €<u>1 h</u></div>
+  <div class="h" style="left:224px;height:96px" data-step="2" data-stagger=".16">410 €<u>2 h</u></div>
+  <div class="h" style="left:414px;height:164px" data-step="2" data-stagger=".16">1 480 €<u>3 h</u></div>
+  <div class="h max" style="left:604px;height:238px;width:190px" data-step="2" data-stagger=".16">3 000 €<u>4 h</u></div>
+</div>

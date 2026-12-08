@@ -1,0 +1,18 @@
+<!-- Écran de l'épisode 13 : 0 = la page qui charge ; 1 = le chrono ; 2 = le croissant à moitié chargé ; 3 = les visiteurs partent. -->
+<style>
+  #site .lent { background: #fff8ef; font-family: "Segoe UI", sans-serif; color: #1b1320; text-align: center; }
+  #site .lent h3 { margin: 36px 0 0; font: 900 46px "Segoe UI Black", sans-serif; }
+  #site .lent .jauge { margin: 26px auto 0; width: 600px; height: 42px; border-radius: 22px; background: #ecdcc4; overflow: hidden; }
+  #site .lent .jauge i { display: block; width: 14%; height: 100%; background: #f2843f; }
+  #site .lent .ch { margin-top: 6px; font: 900 136px/1.05 "Segoe UI Black", sans-serif; color: #e2473b; }
+  #site .lent .ph { font: 700 32px "Segoe UI", sans-serif; color: #7b6f60; }
+  #site .lent .non { position: absolute; left: 60px; right: 60px; bottom: 30px; background: #1b1320; color: #fff; border-radius: 20px; padding: 13px 20px 20px; font: 900 43px "Segoe UI Black", sans-serif; }
+  #site .lent .non b { color: #ffa064; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">la boulangerie du quartier</span></div>
+<div class="page lent">
+  <div data-step="0" data-anim="fade"><h3>Chargement du croissant…</h3><div class="jauge"><i></i></div></div>
+  <div class="ch" data-step="1">9 s</div>
+  <div class="ph" data-step="2">Merci de votre patience.</div>
+  <div class="non" data-step="3"><b>1 visiteur sur 2</b> est déjà parti</div>
+</div>

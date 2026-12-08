@@ -1,0 +1,21 @@
+<!-- Écran de l'épisode 18 : 0 = l'alerte que voient les clients ; 1 = ils repartent ; 2 = le certificat expiré. -->
+<style>
+  #site .peur { background: #2b0f14; font-family: "Segoe UI", sans-serif; color: #fff; text-align: center; }
+  #site .peur .w svg { display: block; width: 190px; height: 168px; margin: 26px auto 0; }
+  #site .peur .w b { display: block; margin-top: 12px; font: 900 64px/1.12 "Segoe UI Black", sans-serif; }
+  #site .peur .w i { display: block; margin-top: 14px; color: #ff9a8f; font: 700 32px Consolas, monospace; font-style: normal; }
+  #site .peur .w s { display: inline-block; text-decoration: none; margin-top: 24px; background: #fff; color: #2b0f14; border-radius: 20px; padding: 4px 34px 12px; font: 900 42px "Segoe UI Black", sans-serif; }
+  #site .peur .r { position: absolute; right: 22px; top: 176px; rotate: 7deg; background: #ffd23f; color: #1b1320; border: 8px solid #1b1320; border-radius: 26px; padding: 4px 30px 16px; font: 900 54px/1.1 "Segoe UI Black", sans-serif; box-shadow: 0 10px 0 rgba(0,0,0,.5); }
+  #site .peur .k { position: absolute; inset: 0; background: #efe6ff; color: #1b1320; }
+  #site .peur .k div { position: absolute; left: 50px; right: 50px; top: 40px; bottom: 40px; background: #fff; border: 8px solid #1b1320; border-radius: 34px; text-align: left; padding: 26px 40px; }
+  #site .peur .k u { display: block; text-decoration: none; color: #7b4fe0; font: 900 52px/1.1 "Segoe UI Black", sans-serif; }
+  #site .peur .k p { margin: 22px 0 0; font: 800 34px/1.15 "Segoe UI", sans-serif; color: #6b6280; }
+  #site .peur .k p b { display: block; color: #1b1320; font: 900 48px/1.15 "Segoe UI Black", sans-serif; }
+  #site .peur .k em { position: absolute; right: 24px; bottom: 22px; rotate: -8deg; border: 12px solid #e2473b; border-radius: 24px; padding: 0 28px 14px; color: #e2473b; background: rgba(255,255,255,.9); font: 900 78px/1.1 "Segoe UI Black", sans-serif; font-style: normal; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">https://le-site-de-leo.fr</span></div>
+<div class="page peur">
+  <div class="w" data-step="0" data-anim="fade"><svg viewBox="0 0 190 168"><path d="M95 12 182 158H8z" fill="#ff4a3a" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="M95 62v44" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="95" cy="132" r="10" fill="#fff"/></svg><b>Votre connexion<br>n'est pas privée</b><i>NET::ERR_CERT_DATE_INVALID</i><s>Revenir en lieu sûr</s></div>
+  <div class="r" data-step="1">ILS S'EN VONT</div>
+  <div class="k" data-step="2" data-anim="fade"><div><u>CERTIFICAT DU SITE</u><p>Nom<b>le-site-de-leo.fr</b></p><p>Valable jusqu'au<b>30 novembre 2026</b></p><em>EXPIRÉ</em></div></div>
+</div>

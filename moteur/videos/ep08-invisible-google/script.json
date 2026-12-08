@@ -1,0 +1,260 @@
+{
+  "title": "Invisible sur Google : la ligne noindex oubliée",
+  "hook": {
+    "kicker": "ÉPISODE 8",
+    "title": "Google ignore\n*ton site*",
+    "sub": "6 mois en ligne, 0 visite",
+    "until": "Sur"
+  },
+  "set": "balcon",
+  "ambiance": "soir",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "g01",
+      "speaker": "leo",
+      "pose": "accoude",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "INTROUVABLE"
+      },
+      "text": "Claude, le site de ma mère est en ligne depuis six mois. Sur Google, il n'existe pas !",
+      "tts": "[sighs] Claude, le site de ma mère est en ligne depuis six mois. [stressed] Sur Google, il n'existe pas !"
+    },
+    {
+      "id": "g02",
+      "speaker": "claude",
+      "shot": "claude",
+      "site": {
+        "show": "avant",
+        "steps": [
+          "ligne",
+          "Google",
+          "affiche"
+        ]
+      },
+      "text": "Normal. Une ligne de son code dit à Google : “Ne m'affiche pas.” Et Google est poli."
+    },
+    {
+      "id": "g03",
+      "speaker": "leo",
+      "pose": "indigne",
+      "shot": "leo_close",
+      "text": "Mais qui a écrit ça ?!",
+      "tts": "[surprised] Mais qui a écrit ça ?!"
+    },
+    {
+      "id": "g04",
+      "speaker": "claude",
+      "shot": "two",
+      "mood": "blase",
+      "text": "C'est toi. Pendant les travaux, on cache le site. Et le jour de l'ouverture… on oublie."
+    },
+    {
+      "id": "g05",
+      "speaker": "claude",
+      "shot": "claude_low",
+      "emph": true,
+      "site": "off",
+      "banner": {
+        "kicker": "LA SOLUTION",
+        "title": "3 ÉTAPES"
+      },
+      "text": "Trois étapes : ouvrir la porte, donner le plan, et poster un gardien."
+    },
+    {
+      "id": "g06",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "1/3",
+        "title": "OUVRIR LA PORTE"
+      },
+      "card": {
+        "title": "ÊTRE VU PAR GOOGLE",
+        "add": {
+          "label": "Porte",
+          "mono": true,
+          "text": "supprimer : noindex\nWordPress : Réglages → Lecture"
+        }
+      },
+      "text": "Un : j'enlève la balise noindex. Sur WordPress, c'est une case à décocher, dans Réglages, Lecture.",
+      "tts": "Un : j'enlève la balise no index. Sur WordPress, c'est une case à décocher, dans Réglages, Lecture."
+    },
+    {
+      "id": "g07",
+      "speaker": "leo",
+      "pose": "type",
+      "banner": {
+        "kicker": "2/3",
+        "title": "DONNER LE PLAN"
+      },
+      "card": {
+        "add": {
+          "label": "Plan",
+          "text": "Search Console → envoyer sitemap.xml → « Demander une indexation »"
+        }
+      },
+      "text": "Deux : j'envoie le plan du site à Google, avec la Search Console.",
+      "tts": "[determined] Deux : j'envoie le plan du site à Google, avec la Search Console."
+    },
+    {
+      "id": "g08",
+      "speaker": "claude",
+      "banner": {
+        "kicker": "3/3",
+        "title": "POSTER UN GARDIEN"
+      },
+      "card": {
+        "add": {
+          "label": "Gardien",
+          "mono": true,
+          "text": ".claude/agents/seo.md"
+        }
+      },
+      "text": "Trois : un sous-agent SEO, un Claude qui ne fait que ça. Avant chaque mise en ligne, il vérifie que la porte est restée ouverte.",
+      "tts": "Trois : un sous-agent S.E.O., un Claude qui ne fait que ça. Avant chaque mise en ligne, il vérifie que la porte est restée ouverte."
+    },
+    {
+      "id": "g09",
+      "speaker": "leo",
+      "pose": "hanches",
+      "text": "Et demain, maman est première ?",
+      "tts": "[curious] Et demain, maman est première ?"
+    },
+    {
+      "id": "g10",
+      "speaker": "claude",
+      "mood": "think",
+      "pauseAfter": 0.25,
+      "card": {
+        "reply": "Google repasse en quelques jours, parfois quelques semaines. Et une demande ne garantit pas la première place."
+      },
+      "text": "Non. Google repasse en quelques jours, parfois quelques semaines."
+    },
+    {
+      "id": "g11",
+      "speaker": "leo",
+      "pose": "listen",
+      "shot": "two",
+      "spot": "near",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "BONUS",
+        "title": "SITE:"
+      },
+      "text": "Comment je sais qu'il est passé ?",
+      "tts": "[curious] Comment je sais qu'il est passé ?"
+    },
+    {
+      "id": "g12",
+      "speaker": "claude",
+      "card": {
+        "title": "BONUS : DANS GOOGLE",
+        "add": {
+          "label": "Tape",
+          "mono": true,
+          "text": "site:tonsite.fr"
+        }
+      },
+      "text": "Dans Google, tape site: puis ton adresse. Tu vois les pages qu'il connaît.",
+      "tts": "Dans Google, tape site, deux points, puis ton adresse. Tu vois les pages qu'il connaît."
+    },
+    {
+      "id": "g13",
+      "speaker": "leo",
+      "pose": "victoire",
+      "shot": "leo",
+      "spot": "home",
+      "decor": "nuit",
+      "emph": true,
+      "mood": "happy",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "3 SEMAINES APRÈS",
+        "title": "RÉSOLU"
+      },
+      "text": "Elle est sur Google ! Et on lui commande quarante vases !",
+      "tts": "[excited] Elle est sur Google ! Et on lui commande quarante vases !"
+    },
+    {
+      "id": "g14",
+      "speaker": "claude",
+      "shot": "two_wide",
+      "mood": "blase",
+      "pose": "happy",
+      "pauseAfter": 0.3,
+      "text": "Préviens-la vite. Elle en fait un par semaine."
+    },
+    {
+      "id": "g15",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente “prompt” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "noindex",
+        "sitemap.xml",
+        "seo.md",
+        "site:"
+      ]
+    }
+  ],
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 8",
+    "title": "Invisible sur Google",
+    "next": ""
+  },
+  "theme": "Être trouvé"
+}

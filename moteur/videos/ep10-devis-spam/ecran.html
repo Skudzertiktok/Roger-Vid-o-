@@ -1,0 +1,32 @@
+<!-- Écran de l'épisode 10 : 0 = le dossier spam d'un client ; 1 = « tes devis sont là » ; 2 = les trois preuves manquantes ; 3 = où coller les lignes. -->
+<style>
+  #site .spam { background: #f3eefc; font-family: "Segoe UI", sans-serif; color: #1b1320; }
+  #site .spam .h { display: flex; align-items: center; justify-content: space-between; height: 92px; padding: 0 34px; background: #e2473b; color: #fff; font: 900 48px "Segoe UI Black", sans-serif; }
+  #site .spam .h small { font: 800 30px "Segoe UI", sans-serif; }
+  #site .spam .m { display: flex; align-items: center; gap: 22px; box-sizing: border-box; height: 124px; margin: 18px 26px 0; padding: 0 26px; background: #fff; border: 5px solid #ded3f2; border-radius: 22px; }
+  #site .spam .m i { flex: 0 0 auto; display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: #b9aed0; color: #fff; font: 900 40px "Segoe UI Black", sans-serif; font-style: normal; }
+  #site .spam .m div { font: 700 32px/1.2 "Segoe UI", sans-serif; color: #5a5070; white-space: nowrap; }
+  #site .spam .m b { display: block; font: 900 38px/1.2 "Segoe UI Black", sans-serif; color: #1b1320; }
+  #site .spam .moi { background: #fff0e2; border-color: #f2843f; }
+  #site .spam .moi i { background: #7b4fe0; }
+  #site .spam .la { position: absolute; right: 34px; top: 256px; rotate: -4deg; background: #f2843f; color: #1b1320; border: 6px solid #1b1320; border-radius: 22px; padding: 8px 22px 14px; font: 900 42px "Segoe UI Black", sans-serif; box-shadow: 0 8px 0 rgba(27,19,32,.4); }
+  #site .spam .p { position: absolute; inset: 0; background: #1f1b2e; color: #fff; padding: 30px 46px; }
+  #site .spam .p u { display: block; text-decoration: none; text-align: center; font: 900 50px/1.2 "Segoe UI Black", sans-serif; margin-bottom: 26px; }
+  #site .spam .p p { display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; height: 106px; padding: 0 40px 6px; background: #342b4c; border-radius: 24px; font: 900 60px "Segoe UI Black", sans-serif; }
+  #site .spam .p p b { color: #1b1320; background: #ff7a6b; border-radius: 18px; padding: 0 26px 8px; font-size: 56px; }
+  #site .spam .z { position: absolute; inset: 0; background: #fff7ea; padding: 30px 46px; text-align: center; }
+  #site .spam .z u { display: block; text-decoration: none; font: 900 52px/1.2 "Segoe UI Black", sans-serif; }
+  #site .spam .z s { display: block; text-decoration: none; margin: 20px auto 0; width: 560px; padding: 14px 0 20px; background: #e9e2f7; border-radius: 24px; font: 900 52px "Segoe UI Black", sans-serif; color: #7b4fe0; }
+  #site .spam .z em { display: block; margin: 8px 0 0; font: 900 46px/1 "Segoe UI Black", sans-serif; font-style: normal; color: #b9aed0; }
+  #site .spam .z b { display: block; margin: 16px auto 0; width: 680px; padding: 20px 0 28px; background: #f2843f; border: 6px solid #1b1320; border-radius: 28px; font: 900 56px "Segoe UI Black", sans-serif; box-shadow: 0 10px 0 #1b1320; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">la boîte mail de ton client</span></div>
+<div class="page spam">
+  <div class="h" data-step="0" data-anim="fade">SPAM<small>33 messages</small></div>
+  <div class="m" data-step="0" data-stagger=".28"><i>P</i><div><b>Un prince très riche</b>10 000 000 € pour vous</div></div>
+  <div class="m moi" data-step="0" data-stagger=".28"><i>?</i><div><b>Léo</b>Votre devis</div></div>
+  <div class="m" data-step="0" data-stagger=".28"><i>C</i><div><b>Crème miracle</b>Vos cheveux repoussent cette nuit</div></div>
+  <div class="la" data-step="1">TON DEVIS EST LÀ</div>
+  <div class="p" data-step="2" data-anim="fade"><u>Qui a écrit ce mail ?</u><p>SPF<b>FAIL</b></p><p>DKIM<b>FAIL</b></p><p>DMARC<b>FAIL</b></p></div>
+  <div class="z" data-step="3" data-anim="fade"><u>Chez ton hébergeur</u><em>↓</em><s>Zone DNS</s><em>↓</em><b>+ Ajouter une ligne</b></div>
+</div>
