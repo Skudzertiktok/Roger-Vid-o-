@@ -142,10 +142,9 @@ def S3(tv):
                 if tv >= tt: ov.paste(img, ov.pill(lab, 44, BLUE), W / 2, 1430 + 95 * k, scale=ov.pop(tv - tt))
         else:
             ov.paste(img, ov.pill("ENCRASSÉE = ASPIRE MOINS", 50, HOT), W / 2, 300, scale=ov.pop(tv - t_enc + 0.2))
-            if tv >= K("moisissure") - 0.1: ov.paste(img, ov.pill("MOISISSURE", 52, (60, 110, 70)), W / 2, 1460, scale=ov.pop(tv - K("moisissure") + 0.1))
-            for k, lab in enumerate(("BUÉE", "ODEURS", "MURS NOIRS")):
-                tt = K("Résultat") + 0.5 + 0.7 * k
-                if tv >= tt: ov.paste(img, ov.pill(lab, 46, (30, 30, 40)), W / 2, 1570 + 95 * k, scale=ov.pop(tv - tt))
+            if tv >= K("moisissure") - 0.1: ov.paste(img, ov.pill("MOISISSURE", 52, (60, 110, 70)), W / 2, 1450, scale=ov.pop(tv - K("moisissure") + 0.1))
+            labs = ("BUÉE", "ODEURS", "MURS NOIRS"); n = sum(tv >= K("Résultat") + 0.5 + 0.7 * k for k in range(3))
+            if n: ov.paste(img, ov.pill(" · ".join(labs[:n]), 46, (30, 30, 40)), W / 2, 1560, scale=ov.pop(tv - K("Résultat") - 0.5 - 0.7 * (n - 1), 0.1))
     return items, cam, env_b(0.15), post
 
 def S4(tv):
