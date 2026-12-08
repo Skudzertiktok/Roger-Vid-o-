@@ -12,6 +12,7 @@
 | 2026-12-07 | 22:00 | B | Kiosque abandonné → patinoire de Noël (sortie en même temps que la vidéo température, supprimée sur TikTok par le propriétaire, republiée le 8 à 18 h) | 6b1717b202be411e0777e436 | 62,5 s |
 | 2026-12-08 | 12:00 | B | Moulin abandonné → maison d'hiver | 6b173dbeed2dd96a90685810 | 62,5 s |
 | 2026-12-08 | 18:00 | B | Kiosque abandonné → patinoire de Noël (republication) | 6b173d2a6c365516ba84d020 | 62,5 s |
+| 2026-12-08 | 22:00 | A | Canapé collé au radiateur : 3 gestes pour récupérer ta chaleur — sujet : rien devant ni sur le radiateur (meubles, linge, rideaux longs), dépoussiérage, panneau réflecteur sur mur extérieur (ADEME) ; accroche : problème visible + « il te vole ta chaleur » ; voix D 58,3 s ; URL https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/Roger_20261208_radiateur-encombre.mp4 | 6b1792592b7208a7614bdf05 | 61,4 s |
 | 2026-12-09 | 18:00 | A | Robinet de jardin avant le gel | 6b14609a1835e1e9e9d8ca01 | 62,9 s |
 
 ## Vidéos produites, en attente (videos/secours/)
@@ -23,7 +24,6 @@
 ## claudeetleo en attente (brouillons à reprogrammer, heure d'origine en UTC)
 | id | heure d'origine |
 |---|---|
-| 6b12977bab1784d881601460 | 2026-12-09T17:30Z |
 | 6b12977ed2344030d8cd3c2e | 2026-12-09T21:00Z |
 | 6b14af981835e1e9e9ffde5b | 2026-12-10T11:30Z |
 | 6b14af9d8f3fff7d72a4940f | 2026-12-10T17:30Z |
@@ -32,3 +32,4 @@
 ## claudeetleo reprogrammés
 | date | id | nouvelle heure |
 |---|---|---|
+| 2026-12-08 | 6b12977bab1784d881601460 | 2026-12-09T18:30+01:00 (heure d'origine ; edit_post a demandé saveToDraft: false en plus de mode/dueAt) |
