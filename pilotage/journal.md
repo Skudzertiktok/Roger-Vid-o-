@@ -13,6 +13,7 @@
 | 2026-12-08 | 12:00 | B | Moulin abandonné → maison d'hiver | 6b173dbeed2dd96a90685810 | 62,5 s |
 | 2026-12-08 | 18:00 | B | Kiosque abandonné → patinoire de Noël (republication) | 6b173d2a6c365516ba84d020 | 62,5 s |
 | 2026-12-08 | 22:00 | A | Canapé collé au radiateur : 3 gestes pour récupérer ta chaleur — sujet : rien devant ni sur le radiateur (meubles, linge, rideaux longs), dépoussiérage, panneau réflecteur sur mur extérieur (ADEME) ; accroche : problème visible + « il te vole ta chaleur » ; voix D 58,3 s ; URL https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/Roger_20261208_radiateur-encombre.mp4 | 6b1792592b7208a7614bdf05 | 61,4 s |
+| 2026-12-09 | 12:00 | A | Chaudière coupée : remettre la pression en 3 gestes — sujet : manomètre lu à froid (1 à 1,5 bar en général, notice), robinet de remplissage ouvert doucement puis refermé, purge si ça gargouille ; pression qui rebaisse souvent = fuite → chauffagiste ; entretien annuel obligatoire par un pro (service-public.fr, ADEME) ; accroche : problème visible + « regarde ce cadran » ; voix D 59,3 s (1 phrase régénérée) ; URL https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/Roger_20261209_pression-chaudiere.mp4 | 6b18e63794ff62185643f387 | 62,2 s |
 | 2026-12-09 | 18:00 | A | Robinet de jardin avant le gel | 6b14609a1835e1e9e9d8ca01 | 62,9 s |
 
 ## Vidéos produites, en attente (videos/secours/)
