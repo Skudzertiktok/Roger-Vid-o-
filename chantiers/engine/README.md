@@ -37,6 +37,39 @@ python3 vo_mix.py 3 ep03
 ./encode.sh ep03 Chantier_03_phare_refuge_hiver.mp4
 ```
 
+Épisode 4 (serre abandonnée → jardin d'hiver), même chaîne :
+
+```bash
+SCENE=scene4.js OUT=ep04 node render.mjs frames 30 4
+python3 sfx4.py ep04
+python3 vo_mix.py 4 ep04
+./encode.sh ep04 Chantier_04_serre_jardin_hiver.mp4
+```
+
+`ep4/m0_blockout.js` est une maquette grise pour régler les cadrages : elle n'est chargée que si on la demande (`MODS=m0,m1`).
+
+Épisode 5 (kiosque abandonné → patinoire de Noël), même chaîne :
+
+```bash
+SCENE=scene5.js OUT=ep05 node render.mjs frames 30 4
+python3 sfx5.py ep05
+python3 vo_mix.py 5 ep05
+./encode.sh ep05 Chantier_05_kiosque_patinoire.mp4
+```
+
+Même découpage que l'épisode 4 : `ep5/layout.js` fixe les positions et le minutage communs, `ep5/m1_ruine.js` à `ep5/m5_nuit.js` construisent chacun un acte, et `ep5/m0_blockout.js` est la maquette grise (`MODS=m0,m1`).
+
+Épisode 6 (moulin abandonné → maison d'hiver), même chaîne :
+
+```bash
+SCENE=scene6.js OUT=ep06 node render.mjs frames 30 4
+python3 sfx6.py ep06
+python3 vo_mix.py 6 ep06
+./encode.sh ep06 Chantier_06_moulin_maison_hiver.mp4
+```
+
+`ep6/layout.js` fixe le moulin, les ailes (`sailAngle`), les positions et le minutage. `ep6/m1_ruine.js` (aile cassée, bardeaux, lierre, benne, haute pression), `m2_tour.js` (enduit, chapeau, porte, fenêtres), `m3_ailes.js` (arbre, moyeu, ailes, toiles), `m4_jardin.js` (allée, clôture, meule-table, banc, couronne, lanterne) et `m5_nuit.js` (neige, lumières) construisent chacun une partie. `ep6/m0_blockout.js` est la maquette grise (`MODS=m0,m4`) et `tools/camtool.mjs` projette des points de la scène pour régler un cadrage.
+
 Épisode 1 avec voix off (images et bruitages de `scene.js` / `sfx.py`, rendus dans le dossier courant) :
 
 ```bash
