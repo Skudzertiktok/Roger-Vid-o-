@@ -26,12 +26,12 @@
 ## claudeetleo en attente (brouillons à reprogrammer, heure d'origine en UTC)
 | id | heure d'origine |
 |---|---|
-| 6b12977ed2344030d8cd3c2e | 2026-12-09T21:00Z |
-| 6b14af981835e1e9e9ffde5b | 2026-12-10T11:30Z |
-| 6b14af9d8f3fff7d72a4940f | 2026-12-10T17:30Z |
 | 6b14afa1917a597feb73553a | 2026-12-10T21:00Z |
 
 ## claudeetleo reprogrammés
 | date | id | nouvelle heure |
 |---|---|---|
 | 2026-12-08 | 6b12977bab1784d881601460 | 2026-12-09T18:30+01:00 (heure d'origine ; edit_post a demandé saveToDraft: false en plus de mode/dueAt) |
+| 2026-12-09 | 6b12977ed2344030d8cd3c2e | 2026-12-09T22:00+01:00 (heure d'origine) |
+| 2026-12-09 | 6b14af981835e1e9e9ffde5b | 2026-12-10T12:30+01:00 (heure d'origine) |
+| 2026-12-09 | 6b14af9d8f3fff7d72a4940f | 2026-12-10T18:30+01:00 (heure d'origine) |
