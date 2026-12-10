@@ -10,8 +10,8 @@ K = make_K(WORDS); talk = make_talk(WORDS)
 
 MERGE = [(("trois", "gestes,"), "3 GESTES"), (("quelques", "euros."), "QUELQUES €"), (("dix", "secondes."), "10 SECONDES")]
 HL = {"FROID", "PORTE", "AUTOROUTE", "COURANT", "D'AIR", "ROGER", "3 GESTES", "QUELQUES €", "UN", "TEST", "LUMIÈRE", "BOUGIE", "VACILLE",
-      "DEUX", "BOUDIN", "10 SECONDES", "LOCATAIRE", "TROIS", "BROSSE", "JOINT", "MESURE", "COUPE", "FIXE-LE", "FROTTE", "AUTOMATIQUE",
-      "ATTENTION", "CHAUDIÈRE", "POÊLE", "JAMAIS", "GRILLES", "D'AÉRATION", "OUVERTES", "PORTE ?"}
+      "DEUX", "BOUDIN", "10 SECONDES", "LOCATAIRES", "TROIS", "BROSSE", "JOINT", "MESURE", "COUPE", "FIXE-LE", "FROTTE", "AUTOMATIQUE",
+      "ATTENTION", "CHAUDIÈRE", "POÊLE", "JAMAIS", "COUVRE", "SÉCURITÉ", "GRILLES", "D'AÉRATION", "OUVERTES", "PORTE ?"}
 SUBS = build_subs(WORDS, MERGE)
 
 T_ROGER = K("Roger"); T_UN = K("Un"); T_DEUX = K("Deux"); T_TROIS = K("Trois"); T_SI2 = K("Si", 2); T_ATT = K("Attention")

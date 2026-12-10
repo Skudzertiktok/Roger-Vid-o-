@@ -8,7 +8,7 @@ def make_K(WORDS):
         """Début du n-ième mot `word` (sans ponctuation, casse respectée)."""
         c = 0
         for w, s, e in WORDS:
-            if w.strip(',.…:;?!') == word:
+            if w.strip(',.…:;?! ') == word:
                 c += 1
                 if c == n: return s
         raise KeyError(f'{word} #{n}')

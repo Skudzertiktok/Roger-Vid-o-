@@ -13,7 +13,7 @@ MERGE = [(("monoxyde", "de", "carbone."), "MONOXYDE DE CARBONE"), (("trois", "ge
          (("dix", "minutes"), "10 MINUTES"), (("cent-douze.",), "112"), (("quinze,",), "15"), (("dix-huit",), "18")]
 HL = {"MAL", "TÊTE", "NAUSÉES", "FATIGUÉE", "MONOXYDE DE CARBONE", "ODEUR", "COULEUR", "CENTAINE", "ROGER", "3 GESTES", "PROTÈGENT", "UN",
       "ENTRETENIR", "PROFESSIONNEL", "1 FOIS PAR AN", "RAMONAGE", "JAUNE", "NOIRES", "PRO", "DEUX", "AÈRE", "VENTILE", "10 MINUTES", "JAMAIS",
-      "GRILLES", "BARBECUE", "BRASERO", "DEHORS", "CONTINU", "TROIS", "DÉTECTEUR", "NORMES", "COMPLÈTE", "OUVRE", "ARRÊTE", "SORS", "15", "18",
+      "GRILLES", "COUVRE", "BARBECUE", "BRASERO", "DEHORS", "CONTINU", "TROIS", "DÉTECTEUR", "NORMES", "COMPLÈTE", "OUVRE", "ARRÊTE", "SORS", "15", "18",
       "112", "ANNÉE ?"}
 SUBS = build_subs(WORDS, MERGE)
 
@@ -125,7 +125,7 @@ def S5(tv):
         ov.paste(img, ov.pill("JAMAIS À L'INTÉRIEUR", 58, HOT), W / 2, 300, scale=ov.pop(tv - T_JAM))
         rows = [("BARBECUE, BRASERO", "DEHORS", BLUE)]
         if tv >= t_gr - 0.1: rows.append(("GROUPE ÉLECTROGÈNE", "DEHORS", BLUE))
-        if tv >= t_app - 0.1: rows.append(("APPOINT AU PÉTROLE", "PAS EN CONTINU", HOT))
+        if tv >= t_app - 0.1: rows.append(("APPOINT PÉTROLE", "PAS EN CONTINU", HOT))
         card(img, rows, 1.0, 540, 1440, 1000, None, hl=len(rows) - 1, fs=40)
     return items, cam, env_r(heat=0.3), post
 
