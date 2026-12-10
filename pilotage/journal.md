@@ -24,11 +24,6 @@
 | 2026-12-07 | utilisée le 7 déc. à 22:00 | A | 22 °C chez toi ? La bonne température pièce par pièce | 19 °C séjour, 16-17 °C chambre, hors-gel (ADEME) | chiffre choc | 62,2 s | 6b16aa868c7ac14f0dc872e7 | https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/secours/Roger_20261207_temperature-par-piece.mp4 |
 | 2026-12-08 | non programmée (secours) | A | La grille de ta salle de bain est toute grise ? Bouches de VMC | démonter et laver la bouche (à sec si capteur hygroréglable), entrées d'air à dépoussiérer et jamais boucher, tous les 3 à 6 mois | problème visible + « ta VMC étouffe » | 64,4 s (voix D 61,6 s) | — | https://raw.githubusercontent.com/Skudzertiktok/Roger-Vid-o-/claude/videos/videos/secours/Roger_20261208_bouche-vmc.mp4 |
 
-## claudeetleo en attente (brouillons à reprogrammer, heure d'origine en UTC)
-| id | heure d'origine |
-|---|---|
-| 6b14afa1917a597feb73553a | 2026-12-10T21:00Z |
-
 ## claudeetleo reprogrammés
 | date | id | nouvelle heure |
 |---|---|---|
