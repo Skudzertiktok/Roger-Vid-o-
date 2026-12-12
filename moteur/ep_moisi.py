@@ -11,8 +11,8 @@ OFF, TAIL = 0.3, 3.0
 K = make_K(WORDS); talk = make_talk(WORDS)
 
 MERGE = [(("Trois", "gestes"), "3 GESTES"), (("une", "heure,"), "1 HEURE"), (("cinq", "à", "dix", "centimètres"), "5 À 10 CM"),
-         (("quarante", "et", "soixante", "pour", "cent."), "40 À 60 %"), (("dix", "minutes"), "10 MINUTES"), (("pont", "thermique"), "PONT THERMIQUE")]
-HL = {"TACHES", "NOIRES", "ARMOIRE ?", "MOISISSURE", "REVIENT", "ROGER", "3 GESTES", "UN", "PROTÉGÉ", "GANTS", "MASQUE", "OUVERTE", "VINAIGRE",
+         (("quarante", "et", "soixante", "pour", "cent."), "40 À 60 %"), (("dix", "minutes"), "10 MINUTES"), (("pont", "thermique:"), "PONT THERMIQUE")]
+HL = {"ROGER !", "TACHES", "NOIRES", "ARMOIRE ?", "MOISISSURE", "REVIENT", "ROGER", "3 GESTES", "UN", "PROTÉGÉ", "GANTS", "MASQUE", "OUVERTE", "VINAIGRE",
       "1 HEURE", "HUMIDE", "ÉTENDU", "MOUILLÉ", "PROFESSIONNEL", "DEUX", "DÉCOLLE", "FROID", "5 À 10 CM", "TROIS", "SURVEILLE", "HYGROMÈTRE",
       "40 À 60 %", "AÈRE", "10 MINUTES", "LINGE", "PONT THERMIQUE", "ISOLATION", "MEUBLE ?"}
 SUBS = build_subs(WORDS, MERGE)
