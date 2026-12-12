@@ -10,8 +10,8 @@ from kit import make_K, make_talk, face, card
 OFF, TAIL = 0.3, 3.0
 K = make_K(WORDS); talk = make_talk(WORDS)
 
-MERGE = [(("trois", "mille", "cinq", "cents", "watts"), "3 500 W"), (("Trois", "règles"), "3 RÈGLES"), (("marquage", "CE"), "MARQUAGE CE")]
-HL = {"MULTIPRISE", "CHAUFFE ?", "FEU", "ROGER", "3 RÈGLES", "UN", "SEULE", "JAMAIS", "CASCADE", "3 500 W", "DÉPASSE", "CHAUD", "DÉBRANCHES",
+MERGE = [(("trois", "mille", "cinq", "cents", "watts:"), "3 500 W"), (("Trois", "règles"), "3 RÈGLES"), (("marquage", "CE"), "MARQUAGE CE")]
+HL = {"ROGER !", "MULTIPRISE", "CHAUFFE ?", "FEU", "ROGER", "3 RÈGLES", "UN", "SEULE", "JAMAIS", "CASCADE", "3 500 W", "DÉPASSE", "CHAUD", "DÉBRANCHES",
       "DEUX", "ÉTAT", "MARQUAGE CE", "POUBELLE", "SCOTCH", "L'EXTÉRIEUR", "TROIS", "NUIT", "SORT", "PROGRAMMATEUR", "RADIATEUR", "ARROSE",
       "SEC", "SECONDES", "NUIT ?"}
 SUBS = build_subs(WORDS, MERGE)
@@ -182,7 +182,7 @@ def S6(tv):
         cp = TREE + (0.45, 0.55, 0.25)
         items.append((P['can'], ch(T(*cp), Rz(0.5))))
         items += drops(tv, t_ar, t_ar + 3.0, [cp + (0.3, -0.05, 0)], 0.07, 4, floor=0.3, mesh=P['drop'], vel=(-0.3, 0, 0))
-    cam = cam_lerp(((0.0, 1.5, 2.6), (-0.1, 0.85, -1.8), 62), ((-0.05, 1.45, 2.2), (-0.15, 0.85, -1.8), 60), at(tv, T_SAP, T_CTA))
+    cam = cam_lerp(((-0.5, 1.6, 2.8), (-0.75, 0.95, -1.8), 60), ((-0.2, 1.55, 2.6), (-0.4, 0.95, -1.8), 60), at(tv, T_SAP, T_CTA))
     def post(img, cam):
         ov.paste(img, ov.pill("SAPIN NATUREL ?", 58, GRN), W / 2, 300, scale=ov.pop(tv - T_SAP))
         if tv >= K("éloigne-le") - 0.1:
