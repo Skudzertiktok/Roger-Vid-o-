@@ -25,3 +25,9 @@ python3 ../../moteur/loudfix.py ep09/brut2.mp4 Chantier_20261212_ecole-bibliothe
 - `ep9/m1_ruine.js` : panneau ÉCOLE (texture canvas) au lieu du panneau rond ; pupitres + tableau noir au lieu des pompes.
 - `ep9/m6_auvent.js` : enseigne LIVRES, étagère à livres, clocheton + cloche qui se balance.
 - `sfx9.py`, `vo_mix9.py` : copies de l'épisode 8 (CUES identiques, pas de 2e génération au départ).
+
+## Résultat
+Chantier_20261212_ecole-bibliotheque.mp4 : 62,6 s, 1080×1920, h264 + aac, 22,8 Mo, -14,2 LUFS. 1875 images en 1221 s (2 onglets, en parallèle des voix).
+Voix D (vo9, 12 répliques) : 36,4 s, 589 s de calcul, 3 phrases régénérées ; reste « préau → préo » (homophone, gardé).
+encode.sh donne 39,2 Mo : ré-encodage crf 21 plafonné à 2,9 Mb/s comme à l'épisode 8.
+Buffer : post 6b1cdf2de4127730e142d3d1, 12 déc. 18 h.
