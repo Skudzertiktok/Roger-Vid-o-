@@ -13,10 +13,10 @@ OFF, TAIL = 0.3, 3.0
 K = make_K(WORDS); talk = make_talk(WORDS)
 
 MERGE = [(("trois", "étapes."), "3 ÉTAPES"), (("une", "demi-heure."), "30 MINUTES"), (("six", "cents", "litres"), "600 LITRES"),
-         (("vinaigre", "blanc."), "VINAIGRE BLANC"), (("quelques", "euros,"), "QUELQUES EUROS")]
+         (("vinaigre", "blanc."), "VINAIGRE BLANC"), (("quelques", "euros,"), "QUELQUES EUROS"), (("deux", "centimètres"), "2 CM")]
 HL = {"CHASSE", "D'EAU", "NUIT ?", "CENTAINES", "D'EUROS", "ROGER !", "ROGER", "3 ÉTAPES", "UN", "COLORANT", "GOUTTES", "30 MINUTES", "COULEUR",
       "CUVETTE", "FUITE", "600 LITRES", "DEUX", "COUPE", "ROBINET", "COUVERCLE", "TROP-PLEIN", "FLOTTEUR", "HAUT", "VIS", "TROIS", "JOINT",
-      "CLAPET", "ENTARTRÉ", "VINAIGRE BLANC", "FENDU", "MOU", "QUELQUES EUROS", "MAGASIN", "TEST", "SOIR ?", "COULEUR"}
+      "CLAPET", "ENTARTRÉ", "VINAIGRE BLANC", "FENDU", "MOU", "QUELQUES EUROS", "MAGASIN", "TEST", "2 CM", "SOIR ?", "COULEUR"}
 SUBS = build_subs(WORDS, MERGE)
 
 ETS = [w[1] for w in WORDS if w[0] == 'Et']; SIS = [w[1] for w in WORDS if w[0] == 'Si']; SILS = [w[1] for w in WORDS if w[0] == "S'il"]
@@ -25,7 +25,7 @@ HOOK = ("TA CHASSE D'EAU COULE", "TOUTE LA NUIT ?", T_SALUT)
 CTA = ("ET TOI, TU FAIS", "LE TEST CE SOIR ?", T_CTA)
 
 def sub_y(tv):
-    return 1270 if T_DEUX <= tv < K("tire", 2) - 0.1 else 1080
+    return 1270 if (T_DEUX <= tv < K("tire", 2) - 0.1) or (T_TROIS <= tv < T_RE) else 1080
 
 BLUE = (40, 120, 230); HOT = (232, 64, 52); DARK = (30, 30, 40); GRN = (40, 160, 80)
 ROG = (0.65, 0, -0.1); CAMP = (0.3, 1.5, 3.0)
@@ -153,6 +153,8 @@ def S6(tv):
                 x, y = proj(cam, (TX - 0.16, TY0 + 0.03 + (TH - 0.12) * level, TZ + 0.02)); ov.ring(img, x, y, 90, 70, at(tv, K("flotteur"), K("flotteur") + 0.6), HOT, 10)
         else:
             ov.paste(img, ov.pill("DESCENDS-LE AVEC SA VIS", 52, GRN), W / 2, 300, scale=ov.pop(tv - t_d + 0.2))
+            if tv >= K("centimètres") - 0.4:
+                ov.paste(img, ov.pill("NIVEAU : ≈ 2 CM SOUS LE TUBE", 50, BLUE), W / 2, 1480, scale=ov.pop(tv - K("centimètres") + 0.4))
             x, y = proj(cam, (TX - 0.16, TY0 + TH - 0.04, TZ + 0.02)); ov.ring(img, x, y, 80, 60, at(tv, t_d, t_d + 0.6), GRN, 10)
             ov.arrow(img, [proj(cam, (TX - 0.24, TY0 + TH - 0.12, TZ + 0.03)), proj(cam, (TX - 0.24, TY0 + TH - 0.2, TZ + 0.03)), proj(cam, (TX - 0.24, TY0 + TH - 0.28, TZ + 0.03))],
                      (tv * 1.3) % 1.0, (80, 220, 120), 14)
@@ -171,7 +173,7 @@ def S7(tv):
         bp = CLAPET + np.array((0.12, 0.2 + 0.03 * math.sin(tv * 4), 0.12))
         ex.append((bottle(), ch(T(*bp), Rx(-1.2), Ry(-0.6), S(0.6))))
     items = base(level=0.05, lid_off=1.0, joint=joint, lift=lift, extra=ex)
-    cam = cam_lerp(((0.2, 0.9, -0.15), CLAPET - np.array((0, 0.1, 0)), 32), ((0.17, 0.86, -0.25), CLAPET - np.array((0, 0.1, 0)), 30), at(tv, T_TROIS, T_RE))
+    cam = cam_lerp(((0.2, 0.9, -0.15), CLAPET - np.array((0, 0.03, 0)), 32), ((0.17, 0.86, -0.25), CLAPET - np.array((0, 0.03, 0)), 30), at(tv, T_TROIS, T_RE))
     def post(img, cam):
         ov.paste(img, ov.pill("3 · LE JOINT DU CLAPET", 56, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_TROIS))
         x, y = proj(cam, CLAPET + np.array((0, 0.0 + 0.07 * lift, 0)))
