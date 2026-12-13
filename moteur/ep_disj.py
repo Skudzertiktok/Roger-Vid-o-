@@ -109,7 +109,7 @@ def S4(tv):
         elif tv >= K("Débranche") - 0.2:
             ov.paste(img, ov.pill("DÉBRANCHE TOUT LE CIRCUIT", 52, DARK), W / 2, 1480, scale=ov.pop(tv - K("Débranche") + 0.2))
         if tv >= t_c:
-            ov.paste(img, ov.pill("LE COUPABLE !", 60, HOT), W / 2, 760, scale=ov.pop(tv - t_c))
+            ov.paste(img, ov.pill("LE COUPABLE !", 60, HOT), W / 2, 520, scale=ov.pop(tv - t_c))
     return items, cam, env_kitchen(dark=dark * 0.6), post
 
 def S5(tv):
@@ -134,7 +134,7 @@ def S6(tv):
     """3 · étale tes consommations."""
     t_f = K("four", 2); t_l = K("lave-linge"); t_rd = K("radiateurs"); t_t = K("trop")
     items = base(oven_glow(at(tv, t_f - 0.2, t_f + 0.2)))
-    cam = cam_lerp(((1.3, 1.7, 2.9), (1.75, 0.7, -0.7), 58), ((1.4, 1.65, 2.6), (1.75, 0.7, -0.7), 56), at(tv, T_TROIS, T_PRO))
+    cam = cam_lerp(((1.2, 1.7, 2.9), (1.6, 0.7, -0.7), 58), ((1.3, 1.65, 2.6), (1.62, 0.7, -0.7), 56), at(tv, T_TROIS, T_PRO))
     def post(img, cam):
         ov.paste(img, ov.pill("3 · ÉTALE TES CONSOMMATIONS", 50, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_TROIS))
         for t0, p3, lab in ((t_f, (OVEN_X, 0.45, -0.38), "FOUR"), (t_l, (WM_X, 0.45, -0.38), "LAVE-LINGE")):
