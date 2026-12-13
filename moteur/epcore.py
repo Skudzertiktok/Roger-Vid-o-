@@ -101,7 +101,8 @@ def frame(ep, i):
     for w, s, e in ep.SUBS:
         if s <= tv < e:
             col = ov.YEL if w in ep.HL else ov.WHITE
-            ov.paste(img, ov.text_img(w, 118 if len(w) < 11 else 96, col), W / 2, 1080, scale=ov.pop(tv - s, 0.1))
+            sy = ep.sub_y(tv) if hasattr(ep, 'sub_y') else 1080
+            ov.paste(img, ov.text_img(w, 118 if len(w) < 11 else 96, col), W / 2, sy, scale=ov.pop(tv - s, 0.1))
             break
     ov.vignette(img, 0.3)
     return img.convert('RGB')
