@@ -1,0 +1,107 @@
+{
+ "modele": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+ "precision": "bf16",
+ "reference": "roger_ref.wav",
+ "f0_reference_hz": 133.0,
+ "duree_voix_s": 64.54,
+ "dernier_mot_s": 64.24,
+ "nb_phrases": 20,
+ "nb_blocs": 8,
+ "blocs_regeneres": 1,
+ "prises_totales": 9,
+ "temps_total_s": 319.5,
+ "chargement_s": 5.1,
+ "generation_s": 278.6,
+ "calcul_par_s_de_voix": 4.9,
+ "ecarts_restants": [],
+ "blocs": [
+  {
+   "texte": "Ton radiateur est brûlant en bas… mais froid en haut ? Ce n'est pas une panne. C'est une bulle d'air. L'air est plus léger que l'eau :",
+   "essais": 1,
+   "score": 0,
+   "duree": 6.98,
+   "silences_raccourcis": 3,
+   "f0_hz": 117.5,
+   "hauteur_dt": -2.1,
+   "entendu": "Ton radiateur est brûlant en bas, mais froid en haut ? Ce n'est pas une panne, c'est une bulle d'air, l'air est plus léger que l'eau.",
+   "texte_tts": "Ton radiateur est brûlant en bas… mais froid en haut ? Ce n'est pas une panne. C'est une bulle d'air. L'air est plus léger que l'eau :"
+  },
+  {
+   "texte": "il monte et se coince en haut du radiateur, pile à la place de l'eau chaude. Résultat : la moitié du radiateur ne chauffe plus, et tu montes le thermostat pour rien.",
+   "essais": 2,
+   "score": 0,
+   "duree": 8.57,
+   "silences_raccourcis": 1,
+   "f0_hz": 112.5,
+   "hauteur_dt": -2.9,
+   "entendu": "Il monte et se coince en haut du radiateur, pile à la place de l'eau chaude. Résultat, la moitié du radiateur ne chauffe plus et tu montes le thermostat pour rien.",
+   "texte_tts": "il monte et se coince en haut du radiateur, pile à la place de l'eau chaude. Résultat : la moitié du radiateur ne chauffe plus, et tu montes le thermostat pour rien."
+  },
+  {
+   "texte": "La solution, ça s'appelle purger, et ça prend cinq minutes. Un : coupe le chauffage et attends que le radiateur refroidisse.",
+   "essais": 1,
+   "score": 0,
+   "duree": 7.24,
+   "silences_raccourcis": 0,
+   "f0_hz": 120.6,
+   "hauteur_dt": -1.7,
+   "entendu": "La solution, ça s'appelle purger, et ça prend 5 minutes. 1. Coupe le chauffage et attend que le radiateur refroidisse.",
+   "texte_tts": "La solution, ça s'appelle purger, et ça prend cinq minutes. Un : coupe le chauffage et attends que le radiateur refroidisse."
+  },
+  {
+   "texte": "Deux : en haut, du côté opposé aux tuyaux, il y a une petite vis, le purgeur. Mets un chiffon et un petit récipient juste en dessous.",
+   "essais": 1,
+   "score": 0,
+   "duree": 7.29,
+   "silences_raccourcis": 0,
+   "f0_hz": 115.1,
+   "hauteur_dt": -2.5,
+   "entendu": "Deux, en haut, du côté opposé au tuyau, il y a une petite vis, le purgeur, mais un chiffon et un petit récipient juste en dessous.",
+   "texte_tts": "Deux : en haut, du côté opposé aux tuyaux, il y a une petite vis, le purgeur. Mets un chiffon et un petit récipient juste en dessous."
+  },
+  {
+   "texte": "Trois : ouvre-le doucement, avec une clé de purge ou un tournevis. Ça siffle : c'est l'air qui sort. Dès que l'eau coule, tu refermes.",
+   "essais": 1,
+   "score": 0,
+   "duree": 8.46,
+   "silences_raccourcis": 1,
+   "f0_hz": 108.1,
+   "hauteur_dt": -3.6,
+   "entendu": "Trois, ouvre-le doucement avec une clé de purge ou un tournevis. Sa cifle, c'est l'air qui sort, dès que l'eau coule, tu refermes.",
+   "texte_tts": "Trois : ouvre-le doucement, avec une clé de purge ou un tournevis. Ça siffle : c'est l'air qui sort. Dès que l'eau coule, tu refermes."
+  },
+  {
+   "texte": "Dernier réflexe : après une purge, la pression de la chaudière baisse. Regarde le manomètre : selon ton logement, il faut en général entre un et deux bars. Sinon, tu la remontes avec le robinet de remplissage.",
+   "essais": 1,
+   "score": 0,
+   "duree": 11.28,
+   "silences_raccourcis": 1,
+   "f0_hz": 112.5,
+   "hauteur_dt": -2.9,
+   "entendu": "Dernier réflexe, après une purge, la pression de la chaudière baisse. Regarde le manomètre. Selon ton logement, il faut en général entre un et deux bars. Sinon, tu la remontes avec le robinet de remplissage.",
+   "texte_tts": "Dernier réflexe : après une purge, la pression de la chaudière baisse. Regarde le manomètre : selon ton logement, il faut en général entre un et deux bars. Sinon, tu la remontes avec le robinet de remplissage."
+  },
+  {
+   "texte": "Attention : si c'est le bas qui est froid, c'est l'inverse. Ce sont des boues, et là, il faut un pro. Roger, lui, a retrouvé un radiateur tout chaud.",
+   "essais": 1,
+   "score": 0,
+   "duree": 9.66,
+   "silences_raccourcis": 1,
+   "f0_hz": 102.0,
+   "hauteur_dt": -4.6,
+   "entendu": "Attention, si c'est le bas qui est froid, c'est l'inverse. Ce sont des bouts, et là, il faut un pro. Roger, lui, a retrouvé un radiateur tout chaud.",
+   "texte_tts": "Attention : si c'est le bas qui est froid, c'est l'inverse. Ce sont des boues, et là, il faut un pro. Roger, lui, a retrouvé un radiateur tout chaud."
+  },
+  {
+   "texte": "Et toi, ton dernier coup de purge, il date de quand ?",
+   "essais": 1,
+   "score": 0,
+   "duree": 2.51,
+   "silences_raccourcis": 0,
+   "f0_hz": 129.3,
+   "hauteur_dt": -0.5,
+   "entendu": "Et toi, ton dernier coup de purge ? Il date de quand ?",
+   "texte_tts": "Et toi, ton dernier coup de purge, il date de quand ?"
+  }
+ ]
+}

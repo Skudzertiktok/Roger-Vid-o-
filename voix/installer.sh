@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installe tout ce qu'il faut pour roger_tts.py (CPU, sans GPU). Durée : ~3 à 6 min au premier lancement.
+# Installe tout ce qu'il faut pour roger_tts.py (CPU, sans GPU). Durée : ~2 à 6 min au premier lancement (poids : ~5 Go).
 # Usage : bash voix/installer.sh        (crée voix/.venv ; les poids vont dans le cache Hugging Face ~/.cache/huggingface)
 set -uo pipefail
 DEBUT=$(date +%s)
@@ -14,7 +14,7 @@ set -e
 VIRTUAL_ENV=$PWD/.venv uv pip install -q -U qwen-tts faster-whisper soundfile 'av<17'
 .venv/bin/python - <<'PY'
 from huggingface_hub import snapshot_download
-for repo in ["Qwen/Qwen3-TTS-12Hz-0.6B-Base", "Qwen/Qwen3-TTS-Tokenizer-12Hz", "Systran/faster-whisper-small"]:
+for repo in ["Qwen/Qwen3-TTS-12Hz-1.7B-Base", "Qwen/Qwen3-TTS-Tokenizer-12Hz", "Systran/faster-whisper-small"]:
     print("poids :", repo, "->", snapshot_download(repo))
 PY
 echo "Installation terminée en $(( $(date +%s) - DEBUT )) s. Lancer : voix/.venv/bin/python voix/roger_tts.py script.txt sortie.wav sortie_words.json"
