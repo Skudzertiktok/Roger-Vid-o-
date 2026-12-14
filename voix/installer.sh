@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installe tout ce qu'il faut pour cel_tts.py (voix « Claude et Léo », CPU seul, sans GPU, sans ElevenLabs).
 # Adapté de voix/installer.sh (voix Roger, branche claude/voix).
-# Usage : bash installer.sh              -> venv .venv + poids pour la routine (0.6B Base, tokenizer, faster-whisper small)
+# Usage : bash installer.sh              -> venv .venv + poids pour la routine (1.7B Base, tokenizer, faster-whisper small ; ~5 Go)
 #         bash installer.sh --conception -> ajoute le modèle VoiceDesign 1.7B (seulement pour refaire les références)
 # Les poids vont dans le cache Hugging Face (~/.cache/huggingface).
 set -uo pipefail
@@ -17,7 +17,7 @@ set -e
 # librosa : F0 (pyin) pour les mesures
 VIRTUAL_ENV=$PWD/.venv uv pip install -q -U qwen-tts faster-whisper soundfile 'av<17' librosa
 echo "paquets installés en $(( $(date +%s) - DEBUT )) s"
-REPOS="Qwen/Qwen3-TTS-12Hz-0.6B-Base Qwen/Qwen3-TTS-Tokenizer-12Hz Systran/faster-whisper-small"
+REPOS="Qwen/Qwen3-TTS-12Hz-1.7B-Base Qwen/Qwen3-TTS-Tokenizer-12Hz Systran/faster-whisper-small"
 [ "${1:-}" = "--conception" ] && REPOS="$REPOS Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
 .venv/bin/python - $REPOS <<'PY'
 import sys

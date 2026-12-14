@@ -1,9 +1,10 @@
-"""Voix « Claude et Léo » : Qwen3-TTS 0.6B Base cloné depuis une référence par personnage, contrôlé par faster-whisper.
+"""Voix « Claude et Léo » : Qwen3-TTS 1.7B Base cloné depuis une référence par personnage, contrôlé par faster-whisper.
 Dérivé de voix/roger_tts.py (branche claude/voix du dépôt Roger) : même contrôle, une voix par personnage.
 
 Usage :
   .venv/bin/python cel_tts.py repliques.json sortie/ [--voix leo=references/leo_A.wav,claude=references/claude_A.wav]
-        [--seul k01,k04] [--essais 4] [--graine 0] [--precision fp32|bf16] [--assemblage dialogue.mp3] [--fils 4]
+        [--seul k01,k04] [--essais 4] [--graine 0] [--precision auto|bf16|fp32] [--lot 4] [--modele …]
+        [--assemblage dialogue.mp3] [--fils 4]
 
 Entrée (JSON), l'une des deux formes :
   {"voix": {"leo": "references/leo_A.wav", "claude": {"wav": "references/claude_A.wav", "txt": "references/claude_A.txt"}},
@@ -15,11 +16,14 @@ Entrée (JSON), l'une des deux formes :
     d'émotion entre crochets ([surprised], [curious]…) sont retirées : Qwen ne les comprend pas.
   - La référence d'un personnage = un wav de 12 à 15 s + le texte exact dans le .txt de même nom (ou « txt »).
 
-Chaque réplique est générée d'un seul tenant, puis transcrite par faster-whisper small (fr) et comparée au texte
-(homophones et élisions tolérés, ainsi que le « il » de « il y a » et le « ne » que Whisper ajoute au français familier ;
-jamais pour les prénoms Claude et Léo). Prise refusée aussi si elle est tronquée ou s'emballe (durée attendue d'après le
-débit de la référence) ou si elle contient un silence de plus de 0,9 s. Jusqu'à --essais prises ; la meilleure est gardée.
-Durée de calcul mesurée (4 cœurs, machine partagée) : 7 à 14 s par seconde de voix selon la longueur des répliques.
+Chaque réplique est générée d'un seul tenant, le texte entier donné d'avance au modèle (intonation qui suit le sens),
+par lots de --lot répliques de longueurs voisines (plus rapide sur le processeur). Les silences de plus de 0,55 s à
+l'intérieur d'une réplique sont ramenés entre 0,32 et 0,45 s. Chaque prise est transcrite par faster-whisper small (fr)
+et comparée au texte (homophones et élisions tolérés, ainsi que le « il » de « il y a » et le « ne » que Whisper ajoute
+au français familier ; jamais pour les prénoms Claude et Léo). Prise refusée aussi si elle est tronquée ou s'emballe
+(durée attendue d'après le débit de la référence) ou si elle contient un silence de plus de 1,2 s. Jusqu'à --essais
+prises ; la meilleure est gardée.
+Durée de calcul mesurée (4 cœurs, bf16) : environ 11 s par seconde de voix, contrôle compris ; ≈ 5 Gio de mémoire.
 
 Sorties (dans sortie/) :
   <id>.wav     mono 48 kHz 16 bits (40 ms de silence avant la parole, 60 ms après)
@@ -30,10 +34,10 @@ Sorties (dans sortie/) :
                sonie -16 LUFS ±0,2 (gain mesuré par ebur128 sur le fichier final, limiteur de crête à -1,5 dB),
                mp3 mono 44,1 kHz 128 kb/s.
 """
-import argparse, difflib, json, os, re, sys, tempfile, time, unicodedata, subprocess, zlib
+import argparse, difflib, json, os, random, re, sys, tempfile, time, unicodedata, subprocess, zlib
 from pathlib import Path
 
-MODELE_TTS = "Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+MODELE_TTS = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 MODELE_STT = "small"
 SR_SORTIE = 48000
 MARGE_AVANT, MARGE_APRES = 0.04, 0.06   # silence gardé autour de la parole lors du rognage de chaque prise
@@ -41,6 +45,10 @@ SEUIL_DB = -42                          # seuil de rognage (dB sous la crête de
 NB_ESSAIS = 4
 NOMS_STRICTS = ("claude", "léo")        # toujours vérifiés à l'identique (pas de tolérance d'homophone)
 GAP_DEFAUT = 0.3                        # blanc entre deux répliques dans l'assemblage
+LOT = 4                                 # répliques générées ensemble (lot) : plus rapide sur le processeur
+SEUIL_PAUSE_DB = -40                    # seuil des silences internes
+PAUSE_INTERNE_MAX = 0.55                # un silence plus long à l'intérieur d'une réplique…
+PAUSE_INTERNE = (0.32, 0.45)            # … est ramené dans cet intervalle (le timing comique reste, sans trou)
 
 # ----------------------------------------------------------------------------- texte (repris de roger_tts.py)
 
@@ -226,6 +234,54 @@ def lettres(t):
     return len(re.sub(r"[^a-zàâäçéèêëîïôöùûüÿœæ]", "", t.lower()))
 
 
+def bf16_materiel():
+    """Vrai si le processeur calcule en bf16 (AVX512-BF16 ou AMX) : sinon fp32 est plus sûr et plus rapide."""
+    try:
+        drapeaux = Path("/proc/cpuinfo").read_text()
+    except OSError:
+        return False
+    return "avx512_bf16" in drapeaux or "amx_bf16" in drapeaux
+
+
+def faconner_pauses(w, sr, rng):
+    """Raccourcit les silences internes de plus de PAUSE_INTERNE_MAX s : on garde le début et la fin du silence
+    (durée totale tirée dans PAUSE_INTERNE), avec un fondu de 10 ms au raccord. Renvoie (audio, nb de silences raccourcis)."""
+    import numpy as np
+    fr = max(1, int(0.01 * sr)); n = len(w) // fr
+    if n < 3:
+        return w, 0
+    e = np.sqrt((w[: n * fr].reshape(n, fr) ** 2).mean(1) + 1e-12)
+    sil = 20 * np.log10(e / e.max()) < SEUIL_PAUSE_DB
+    runs, i = [], 0
+    while i < n:
+        if sil[i]:
+            j = i
+            while j < n and sil[j]:
+                j += 1
+            if i > 0 and j < n and (j - i) / 100 > PAUSE_INTERNE_MAX:
+                runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if not runs:
+        return w, 0
+    xf = int(0.01 * sr)
+    bornes, dernier = [], 0
+    for a, b in runs:
+        garde = rng.uniform(*PAUSE_INTERNE)
+        bornes.append((dernier, a * fr + int(garde / 2 * sr))); dernier = b * fr - int(garde / 2 * sr)
+    bornes.append((dernier, len(w)))
+    out = w[bornes[0][0]: bornes[0][1]].copy()
+    for s, t in bornes[1:]:
+        seg = w[s:t]
+        k = min(xf, len(out), len(seg))
+        if k:
+            r = np.linspace(0.0, 1.0, k, dtype=np.float32)
+            out[-k:] = out[-k:] * (1 - r) + seg[:k] * r
+        out = np.concatenate([out, seg[k:]])
+    return out, len(runs)
+
+
 # ----------------------------------------------------------------------------- horodatages (repris de roger_tts.py)
 
 def aligner(jetons, mots_whisper, t0, t1):
@@ -349,10 +405,13 @@ def main():
     ap.add_argument("--seul", default="", help="ids des répliques à générer (séparés par des virgules)")
     ap.add_argument("--essais", type=int, default=NB_ESSAIS, help="nombre maximal de prises par réplique")
     ap.add_argument("--graine", type=int, default=0, help="change toutes les prises")
-    ap.add_argument("--precision", choices=["fp32", "bf16"], default="fp32",
-                    help="fp32 (défaut, comme roger_tts.py) ; bf16 mesuré sans gain de vitesse pour le 0.6B sur ce processeur")
+    ap.add_argument("--precision", choices=["auto", "bf16", "fp32"], default="auto",
+                    help="auto (défaut) : bf16 si le processeur le gère (≈ 5 Gio de mémoire), sinon fp32 par lots de 2")
     ap.add_argument("--assemblage", default="", help="fichier .mp3 ou .wav : toutes les répliques à la suite, -16 LUFS")
     ap.add_argument("--fils", type=int, default=0, help="nombre de fils de calcul (défaut : tous les cœurs ; moins si la machine est partagée)")
+    ap.add_argument("--modele", default=MODELE_TTS, help="modèle Qwen3-TTS Base (défaut : 1.7B ; 0.6B plus rapide, moins naturel)")
+    ap.add_argument("--lot", type=int, default=LOT, help="répliques générées ensemble")
+    ap.add_argument("--flux", action="store_true", help="texte donné au fil de la parole (ancien réglage : intonation moins bonne)")
     args = ap.parse_args()
 
     refs, repl, gap = lire_entree(args.entree, args.voix)
@@ -373,8 +432,12 @@ def main():
     t_debut = time.time(); charge_debut = [round(x, 1) for x in os.getloadavg()]
     nthreads = args.fils or os.cpu_count() or 4
     torch.set_num_threads(nthreads)
+    if args.precision == "auto":
+        args.precision = "bf16" if bf16_materiel() else "fp32"
+        if args.precision == "fp32" and args.lot == LOT:
+            args.lot = 2                                   # fp32 : deux fois plus de mémoire, lots plus petits
     dtype = torch.bfloat16 if args.precision == "bf16" else torch.float32
-    tts = Qwen3TTSModel.from_pretrained(MODELE_TTS, device_map="cpu", dtype=dtype)
+    tts = Qwen3TTSModel.from_pretrained(args.modele, device_map="cpu", dtype=dtype)
     stt = WhisperModel(MODELE_STT, device="cpu", compute_type="int8", cpu_threads=nthreads)
     prompts, debit = {}, {}
     for perso in sorted({r["personnage"] for r in repl}):
@@ -384,57 +447,72 @@ def main():
         y = y.mean(1) if y.ndim > 1 else y
         debit[perso] = lettres(texte_pour_tts(txt)) / max(1.0, len(rogner(y, s)[0]) / s)   # lettres/s du personnage
     t_charge = time.time() - t_debut
-    print(f"modèles chargés en {t_charge:.0f} s ; {len(repl)} répliques ; débit des références (lettres/s) : "
+    print(f"modèles chargés en {t_charge:.0f} s ({args.precision}) ; {len(repl)} répliques ; débit des références (lettres/s) : "
           + ", ".join(f"{p} {v:.1f}" for p, v in debit.items()), flush=True)
 
     tmp = Path(tempfile.mkdtemp(prefix="cel_tts_"))
-    retenues = []; regenerees = 0; restants = []; prises = 0; t_gen = 0.0
-    for i, r in enumerate(repl):
-        meilleure = None; vus = []
-        attendue = lettres(r["texte_lu"]) / debit[r["personnage"]]
-        max_tok = int(12.5 * (2.2 * attendue + 4))       # coupe les emballements (la prise sera refusée)
-        for essai in range(args.essais):
-            texte = r["texte_lu"]
-            if essai >= 2 and vus and vus[-1]["nom"]:
-                # prénom avalé : on force une petite coupure après lui
-                texte = re.sub(r"\b(Claude|Léo)\b(?![,.?!:;])", r"\1,", texte)
-            torch.manual_seed(args.graine * 100003 + (zlib.crc32(r["id"].encode()) % 99991) * 101 + essai)  # stable par réplique
+    rng = random.Random(args.graine * 7919 + 17)
+    n = len(repl)
+    attendues = [lettres(r["texte_lu"]) / debit[r["personnage"]] for r in repl]
+    vus = [[] for _ in repl]; meilleures = [None] * n; finis = [False] * n
+    prises = 0; t_gen = 0.0
+    for essai in range(args.essais):
+        # répliques de longueurs voisines dans le même lot (un lot dure autant que sa plus longue réplique)
+        todo = sorted((i for i in range(n) if not finis[i]), key=lambda i: attendues[i])
+        if not todo:
+            break
+        for k0 in range(0, len(todo), max(1, args.lot)):
+            lot = todo[k0: k0 + max(1, args.lot)]
+            textes = []
+            for i in lot:
+                texte = repl[i]["texte_lu"]
+                if essai >= 2 and vus[i] and vus[i][-1]["nom"]:
+                    # prénom avalé : on force une petite coupure après lui
+                    texte = re.sub(r"\b(Claude|Léo)\b(?![,.?!:;])", r"\1,", texte)
+                textes.append(texte)
+            max_tok = max(int(12.5 * (2.2 * attendues[i] + 4)) for i in lot)   # coupe les emballements
+            torch.manual_seed(args.graine * 100003 + essai * 1009 + (zlib.crc32(repl[lot[0]]["id"].encode()) % 99991))
             t0 = time.time()
-            wavs, sr = tts.generate_voice_clone(text=texte, language="French", voice_clone_prompt=prompts[r["personnage"]],
-                                                max_new_tokens=max_tok)
-            w, _ = rogner(np.asarray(wavs[0], dtype=np.float32).reshape(-1), sr)
-            f = tmp / f"{r['id']}_{essai}.wav"; sf.write(str(f), w, sr)
-            segs, _ = stt.transcribe(str(f), language="fr", word_timestamps=True, beam_size=5,
-                                     condition_on_previous_text=False, vad_filter=False)
-            mots = [(x.word, x.start, x.end) for s in segs for x in (s.words or [])]
+            wavs, sr = tts.generate_voice_clone(text=textes, language="French",
+                                                voice_clone_prompt=[prompts[repl[i]["personnage"]][0] for i in lot],
+                                                max_new_tokens=max_tok, non_streaming_mode=not args.flux)
+            dt = time.time() - t0
+            for i, texte, wv in zip(lot, textes, wavs):
+                r = repl[i]
+                t1 = time.time()
+                w, _ = rogner(np.asarray(wv, dtype=np.float32).reshape(-1), sr)
+                trou = plus_long_silence(w, sr)
+                w, raccourcis = faconner_pauses(w, sr, rng)
+                f = tmp / f"{r['id']}_{essai}.wav"; sf.write(str(f), w, sr)
+                segs, _ = stt.transcribe(str(f), language="fr", word_timestamps=True, beam_size=5,
+                                         condition_on_previous_text=False, vad_filter=False)
+                mots = [(x.word, x.start, x.end) for s in segs for x in (s.words or [])]
+                entendu = "".join(m[0] for m in mots).strip()
+                ec = min((ecarts(r["texte"], entendu), ecarts(r["texte_lu"], entendu)), key=lambda e: e["nb"])
+                duree = len(w) / sr
+                nom = nom_rate(r["texte"], entendu)
+                score = ec["nb"] + (3 if nom else 0)
+                score += 3 if (duree > 2.2 * attendues[i] + 1.0 or duree < 0.4 * attendues[i]) else 0  # emballement ou tronqué
+                score += 2 if trou > 1.2 else 0   # trou anormal au milieu de la réplique
+                prise = {"essai": essai + 1, "score": score, "ecarts": ec, "nom": nom, "entendu": entendu,
+                         "duree": round(duree, 2), "gen_s": round(dt / len(lot) + time.time() - t1, 1), "fichier": f,
+                         "sr": sr, "mots": mots, "texte_tts": texte, "silences_raccourcis": raccourcis}
+                vus[i].append(prise); prises += 1
+                print(f"  {r['id']} ({r['personnage']}) essai {essai + 1} : {duree:4.1f} s, score {score}"
+                      + (f", écarts {ec['faux'] + ec['oublies'] + ec['ajoutes']}" if ec["nb"] else "")
+                      + (" (prénom)" if nom else ""), flush=True)
+                if meilleures[i] is None or score < meilleures[i]["score"]:
+                    meilleures[i] = prise
+                if score == 0:
+                    finis[i] = True
+                elif not nom and any(normaliser(v["entendu"]) == normaliser(entendu) for v in vus[i][:-1]):
+                    finis[i] = True   # même transcription déjà vue : c'est Whisper qui entend mal, inutile d'insister
             t_gen += time.time() - t0
-            entendu = "".join(m[0] for m in mots).strip()
-            ec = min((ecarts(r["texte"], entendu), ecarts(r["texte_lu"], entendu)), key=lambda e: e["nb"])
-            duree = len(w) / sr
-            nom = nom_rate(r["texte"], entendu)
-            score = ec["nb"] + (3 if nom else 0)
-            score += 3 if (duree > 2.2 * attendue + 1.0 or duree < 0.4 * attendue) else 0  # emballement ou tronqué
-            score += 2 if plus_long_silence(w, sr) > 0.9 else 0   # trou au milieu de la réplique
-            prise = {"essai": essai + 1, "score": score, "ecarts": ec, "nom": nom, "entendu": entendu,
-                     "duree": round(duree, 2), "gen_s": round(time.time() - t0, 1), "fichier": f, "sr": sr,
-                     "mots": mots, "texte_tts": texte}
-            vus.append(prise); prises += 1
-            print(f"  [{i + 1}/{len(repl)}] {r['id']} ({r['personnage']}) essai {essai + 1} : {duree:4.1f} s en "
-                  f"{prise['gen_s']:.0f} s, score {score}"
-                  + (f", écarts {ec['faux'] + ec['oublies'] + ec['ajoutes']}" if ec["nb"] else "")
-                  + (" (prénom)" if nom else ""), flush=True)
-            if meilleure is None or score < meilleure["score"]:
-                meilleure = prise
-            if score == 0:
-                break
-            # même transcription déjà vue (hors prénom) : c'est Whisper qui entend mal, inutile d'insister
-            if not nom and any(normaliser(v["entendu"]) == normaliser(entendu) for v in vus[:-1]):
-                break
-        if len(vus) > 1:
-            regenerees += 1
-        if meilleure["score"]:
-            restants.append({"id": r["id"], "texte": r["texte"], "entendu": meilleure["entendu"], "ecarts": meilleure["ecarts"]})
-        retenues.append(meilleure)
+            print(f"    lot de {len(lot)} réplique(s) : {dt:.0f} s de génération", flush=True)
+    regenerees = sum(1 for v in vus if len(v) > 1)
+    restants = [{"id": r["id"], "texte": r["texte"], "entendu": p["entendu"], "ecarts": p["ecarts"]}
+                for r, p in zip(repl, meilleures) if p["score"]]
+    retenues = meilleures
 
     # écriture : un wav 48 kHz par réplique + mots horodatés
     lignes = []; duree_voix = 0.0
@@ -454,7 +532,7 @@ def main():
                        "wav": dest.name, "duree": round(d, 3), "pause_apres": r["pause_apres"], "mots": mots,
                        "prises": p["essai"], "score": p["score"], "entendu": p["entendu"],
                        "ecarts": p["ecarts"]["faux"] + p["ecarts"]["oublies"] + p["ecarts"]["ajoutes"]})
-    (out / "voix.json").write_text(json.dumps({"modele": MODELE_TTS, "precision": args.precision,
+    (out / "voix.json").write_text(json.dumps({"modele": args.modele, "precision": args.precision,
                                                "references": {k: str(v[0]) for k, v in refs.items()},
                                                "repliques": lignes}, ensure_ascii=False, indent=1), encoding="utf-8")
     for f in tmp.iterdir():
