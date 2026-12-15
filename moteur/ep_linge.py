@@ -190,7 +190,7 @@ def S7(tv):
     """3 · Le bouton éco : cycle plus long, mais l'eau chauffe moins."""
     items = base(laundry(0.9, tv, 0.5)) + rog(pos=(1.5, 0, -0.15), yaw=face((1.5, 0, -0.15), (WM_X, 0.7, -0.4), 0.0), armR=(1.4, 0.3), elbowR=0.2,
                                               armL=(0.2, 0.1), brow=0.3, mouth=talk(tv), t=tv)[0]
-    cam = cam_lerp(((1.75, 1.35, 2.0), (1.95, 0.85, -0.4), 56), ((1.75, 1.3, 1.8), (1.95, 0.85, -0.4), 54), at(tv, T_TROIS, T_DRAP))
+    cam = cam_lerp(((1.6, 1.4, 2.3), (1.85, 0.95, -0.4), 56), ((1.6, 1.35, 2.1), (1.85, 0.95, -0.4), 54), at(tv, T_TROIS, T_DRAP))
     def post(img, cam):
         hublot(img, cam, 0.7, tv)
         ov.paste(img, ov.pill("3 · LE BOUTON ÉCO", 60, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_TROIS))
