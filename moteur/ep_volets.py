@@ -155,13 +155,13 @@ def S5(tv):
         ov.paste(img, ov.pill("ET TOI, TU LES FERMES QUAND ?", 50, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_Q))
         card(img, [("1 · À LA NUIT", "🌙" if False else "18 H", GRN), ("2 · AU LIT", "23 H", HOT)], at(tv, T_Q + 0.6, T_Q + 1.6), 540, 1440, 760, None, hl=None, fs=56)
         if tv >= K("Écris-le") - 0.2: ov.paste(img, ov.pill("ÉCRIS 1 OU 2 EN COMMENTAIRE", 46, DARK), W / 2, 1680, scale=ov.pop(tv - K("Écris-le") + 0.2))
-    return items, cam, env_bed(night=1.0), post
+    return items, cam, env_bed(night=0.55, warm=0.3), post
 
 def S6(tv):
     """2 · Rideaux épais au plus près de la vitre ; jamais devant le radiateur (rideau long qui couvre le radiateur = croix)."""
     t_m = K("Mais"); bad = tv >= t_m - 0.1
     items = scene(close_sh=1.0, close_cu=1.0 if bad else at(tv, T_DEUX + 0.3, T_DEUX + 1.5), long=bad, tv=tv)
-    cam = cam_lerp(((WX - 0.2, 1.3, 0.9), (WX, 1.1, ZW), 54), ((WX - 0.1, 1.25, 0.6), (WX, 1.05, ZW), 50), at(tv, T_DEUX, T_TROIS))
+    cam = cam_lerp(((WX - 0.5, 1.45, 1.9), (WX, 1.05, ZW), 58), ((WX - 0.4, 1.4, 1.6), (WX, 1.0, ZW), 56), at(tv, T_DEUX, T_TROIS))
     def post(img, cam):
         ov.paste(img, ov.pill("2 · RIDEAUX ÉPAIS", 60, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_DEUX))
         if not bad:
