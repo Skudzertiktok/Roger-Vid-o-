@@ -40,6 +40,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-13 | 18:00 | (hors dépôt) | Refonte : anciennes adresses mortes, redirections 301 | 6b1c5a3c493a6639d492deda | 81 s |
 | 2026-12-13 | 22:00 | (hors dépôt) | Prix barré : le prix le plus bas des 30 jours | 6b1c5a408f298016c65e7964 | 78 s |
 | 2026-12-15 | 12:30 | ep14-noel-2019 | Site jamais mis à jour (Noël 2019) : ménage, un seul endroit, tâche planifiée | 6b2112e68e263cfb2de98481 | 62 s |
+| 2026-12-15 | 18:30 | ep22-colis-vide | Colis trop grands : poids volumétrique, la plus petite boîte, transporteur au poids | 6b216b140d561e904c0e7135 | 62 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
@@ -53,7 +54,7 @@ Aucun : les cinq brouillons du 9 et du 10 décembre ont été publiés (lignes d
 
 À publier en premier, dans cet ordre. Retire la ligne quand l'épisode est programmé.
 
-- ep22-colis-vide : colis trop grands, poids volumétrique
+Aucun épisode en stock : la routine en écrit un nouveau (voir le playbook).
 
 (ep00-le-rapport est un brouillon de démonstration sans décor ni écran : ne pas le publier.)
 
