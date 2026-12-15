@@ -6,3 +6,4 @@ tmp_*
 __pycache__/
 parts_*.txt
 chantiers/engine/ep0*/
+chantiers/engine/ep1*o/
