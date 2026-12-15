@@ -41,6 +41,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-13 | 22:00 | (hors dépôt) | Prix barré : le prix le plus bas des 30 jours | 6b1c5a408f298016c65e7964 | 78 s |
 | 2026-12-15 | 12:30 | ep14-noel-2019 | Site jamais mis à jour (Noël 2019) : ménage, un seul endroit, tâche planifiée | 6b2112e68e263cfb2de98481 | 62 s |
 | 2026-12-15 | 18:30 | ep22-colis-vide | Colis trop grands : poids volumétrique, la plus petite boîte, transporteur au poids | 6b216b140d561e904c0e7135 | 62 s |
+| 2026-12-15 | 22:00 | ep25-cle-unique | Un seul mot de passe partout : fuites, gestionnaire, double authentification | 6b216f1c1629a3ea57d4ce7d | 73 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
