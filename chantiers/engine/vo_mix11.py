@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Épisode 10 (scierie → sauna nordique) : voix off de Roger (voix D, une seule génération) découpée en répliques et posée sur la vidéo.
+"""Épisode 11 (bergerie → spa d’hiver ; copie de vo_mix10.py) : voix off de Roger (voix D, une seule génération) découpée en répliques et posée sur la vidéo.
 
 Usage : python3 vo_mix8.py <dossier> <voix.wav> <voix_words.json> <script.txt> [<voix2.wav> <words2.json> <script2.txt>]
   - script.txt : une réplique par ligne (le texte de la génération) ;
@@ -66,7 +66,7 @@ def main():
             j = next(j for j, x in enumerate(w) if x[0].strip().lower() in [c.lower() for c in cue[0]])
             start = cue[1] - w[j][1]
         else: start = cue
-        lines.append({"id": f"e10_{i + 1:02d}", "start": round(start, 3), "w": w, "src": (a0, ws[-1]["end"]), "txt": txt, "audio": audio})
+        lines.append({"id": f"e11_{i + 1:02d}", "start": round(start, 3), "w": w, "src": (a0, ws[-1]["end"]), "txt": txt, "audio": audio})
     # pas de chevauchement ; la dernière réplique finit avant 62.3 s
     for i in range(len(lines) - 1):
         end = lines[i]["start"] + lines[i]["w"][-1][2] + .15
