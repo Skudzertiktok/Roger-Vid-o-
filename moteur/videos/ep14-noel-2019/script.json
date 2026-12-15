@@ -1,5 +1,7 @@
 {
   "title": "Ton site fête encore Noël 2019",
+  "theme": "Astuce Claude",
+  "format": "Humour",
   "hook": {
     "kicker": "ÉPISODE 14",
     "title": "Ton site fête\n*Noël 2019*",
@@ -73,20 +75,24 @@
       "site": {
         "show": "avant",
         "steps": [
-          "Lis",
+          "Regarde",
           "2020",
           "rencontres"
         ]
       },
       "pauseAfter": 0.55,
-      "text": "Lis la suite. “2020, l'année des grandes rencontres.”",
-      "tts": "Lis la suite. “Deux mille vingt, l'année des grandes rencontres.”"
+      "text": "Regarde la suite. “2020, l'année des grandes rencontres.”",
+      "tts": "Regarde la suite. “Deux mille vingt, l'année des grandes rencontres.”"
     },
     {
       "id": "n03",
       "speaker": "leo",
       "pose": "facepalm",
       "shot": "leo_close",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
       "text": "Oh non…",
       "tts": "[sighs] Oh non…"
     },
@@ -136,7 +142,7 @@
           "text": "Toutes les pages : dates, prix, horaires périmés"
         }
       },
-      "text": "Un : je lis toutes les pages, et je liste ce qui est périmé. Dates, prix, horaires."
+      "text": "Un : je lis toutes les pages, et je liste ce qui est périmé. Les dates, les prix, les horaires."
     },
     {
       "id": "n07",

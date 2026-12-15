@@ -58,8 +58,8 @@
       "id": "v01",
       "speaker": "leo",
       "pose": "joues",
-      "text": "Dix-neuf kilos, mon colis ?!",
-      "tts": "[surprised] Dix-neuf kilos, mon colis ?!",
+      "text": "Mon colis pèse dix-neuf kilos ?!",
+      "tts": "[surprised] Mon colis pèse dix-neuf kilos ?!",
       "shot": "leo_hook",
       "emph": true,
       "banner": {
@@ -179,8 +179,8 @@
       "id": "v12",
       "speaker": "leo",
       "pose": "derriere",
-      "text": "Pourquoi le chat me regarde ?",
-      "tts": "[nervous] Pourquoi le chat me regarde ?",
+      "text": "Pourquoi le minou me regarde ?",
+      "tts": "[nervous] Pourquoi le minou me regarde ?",
       "shot": "chat",
       "card": {
         "off": true
@@ -230,15 +230,15 @@
     {
       "id": "v16",
       "speaker": "claude",
-      "text": "En 2030, une boîte plus qu'à moitié vide sera interdite en Europe.",
-      "tts": "En deux mille trente, une boîte plus qu'à moitié vide sera interdite en Europe.",
+      "text": "Au plus tôt en 2030, une boîte plus qu'à moitié vide sera interdite en Europe.",
+      "tts": "Au plus tôt en deux mille trente, une boîte plus qu'à moitié vide sera interdite en Europe.",
       "spot": "home",
       "spotCut": true,
       "card": {
         "title": "BONUS",
         "add": {
-          "label": "Loi 2030",
-          "text": "50 % de vide au maximum dans un colis"
+          "label": "Loi européenne",
+          "text": "50 % de vide au maximum, au plus tôt en 2030"
         }
       }
     },

@@ -25,6 +25,20 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-08 | 12:00 | ep16-site-a-vendre | Nom de domaine qui expire | 6b120a1e87adb08dd0ab79be | 69 s |
 | 2026-12-08 | 18:00 | ep17-site-brule | Sauvegardes : le site a brûlé avec sa copie | 6b120a22714919c4a8511e85 | 69 s |
 | 2026-12-08 | 22:00 | ep18-site-fait-peur | Certificat expiré : l'alerte rouge de Chrome | 6b120a2687adb08dd0ab80d7 | 65 s |
+| 2026-12-09 | 18:00 | ep20-douze-visiteurs | 12 humains, 49 988 robots : robots.txt et pare-feu | 6b12977bab1784d881601460 | 65 s |
+| 2026-12-09 | 22:00 | ep21-site-tout-blanc | Erreur 500, page blanche WordPress | 6b12977ed2344030d8cd3c2e | 63 s |
+| 2026-12-10 | 12:00 | (hors dépôt) | Formulaire de contact qui n'envoie plus rien (SMTP) | 6b14af981835e1e9e9ffde5b | 85 s |
+| 2026-12-10 | 18:00 | (hors dépôt) | 300 visites, 0 devis : le haut de la page | 6b14af9d8f3fff7d72a4940f | 87 s |
+| 2026-12-10 | 22:00 | (hors dépôt) | Page « non indexée » dans la Search Console | 6b14afa1917a597feb73553a | 80 s |
+| 2026-12-11 | 12:00 | (hors dépôt) | Changement d'hébergeur, mails perdus : MX, SPF, DKIM | 6b195bc39bb0b979dd0d36b2 | 88 s |
+| 2026-12-11 | 18:00 | (hors dépôt) | Quel réseau amène les clients : liens UTM | 6b195bc8a5cbfa0d8e6295d5 | 84 s |
+| 2026-12-11 | 22:00 | ep15-site-japonais | Site piraté qui parle japonais | 6b1c5182b64bd9c0f1e21a59 | 68 s |
+| 2026-12-12 | 12:00 | ep24-erreur-404 | Erreurs 404 : permaliens WordPress | 6b1c51862db604a5089b6986 | 62 s |
+| 2026-12-12 | 18:00 | ep13-site-lent | Site qui met 9 secondes à s'ouvrir | 6b1c5189a005c256b60c4b5b | 64 s |
+| 2026-12-12 | 22:00 | ep10-devis-spam | Devis en spam : SPF, DKIM, DMARC | 6b1c518d493a6639d4907457 | 69 s |
+| 2026-12-13 | 12:00 | (hors dépôt) | Site en panne sans alerte : UptimeRobot | 6b1c5a37b64bd9c0f1e4b866 | 78 s |
+| 2026-12-13 | 18:00 | (hors dépôt) | Refonte : anciennes adresses mortes, redirections 301 | 6b1c5a3c493a6639d492deda | 81 s |
+| 2026-12-13 | 22:00 | (hors dépôt) | Prix barré : le prix le plus bas des 30 jours | 6b1c5a408f298016c65e7964 | 78 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
@@ -32,23 +46,13 @@ Leur créneau d'origine leur reste réservé : la routine Claude et Léo n'y pro
 Roger les reprogramme, elle le note dans son propre journal (branche `claude/pilotage`, section « claudeetleo en
 attente ») : déplace alors la ligne dans le tableau du haut.
 
-| Créneau d'origine | Épisode | Sujet | Id Buffer | Durée |
-|---|---|---|---|---|
-| 2026-12-09 18:30 | ep20-douze-visiteurs | 12 humains, 49 988 robots : robots.txt et pare-feu | 6b12977bab1784d881601460 | 65 s |
-| 2026-12-09 22:00 | ep21-site-tout-blanc | Erreur 500, page blanche WordPress | 6b12977ed2344030d8cd3c2e | 63 s |
-| 2026-12-10 12:30 | (hors dépôt) | Formulaire de contact qui n'envoie plus rien (SMTP) | 6b14af981835e1e9e9ffde5b | 85 s |
-| 2026-12-10 18:30 | (hors dépôt) | 300 visites, 0 devis : le haut de la page | 6b14af9d8f3fff7d72a4940f | 87 s |
-| 2026-12-10 22:00 | (hors dépôt) | Page « non indexée » dans la Search Console | 6b14afa1917a597feb73553a | 80 s |
+Aucun : les cinq brouillons du 9 et du 10 décembre ont été publiés (lignes du tableau du haut).
 
 ## Stock : épisodes écrits, jamais publiés
 
 À publier en premier, dans cet ordre. Retire la ligne quand l'épisode est programmé.
 
-- ep24-erreur-404 : erreurs 404, permaliens WordPress, extension Redirection
-- ep10-devis-spam : devis qui partent en spam (SPF, DKIM, DMARC)
-- ep13-site-lent : site qui met 9 secondes à s'ouvrir
 - ep14-noel-2019 : site jamais mis à jour (Noël 2019)
-- ep15-site-japonais : site piraté qui parle japonais
 - ep22-colis-vide : colis trop grands, poids volumétrique
 
 (ep00-le-rapport est un brouillon de démonstration sans décor ni écran : ne pas le publier.)
