@@ -1,0 +1,301 @@
+{
+  "title": "Un avis une étoile furieux : comment répondre",
+  "theme": "Vendre",
+  "format": "Humour",
+  "hook": {
+    "kicker": "ÉPISODE 27",
+    "title": "Un avis *une étoile*\nqui fait mal",
+    "sub": "Et tu as envie de répondre en majuscules",
+    "until": "étoile"
+  },
+  "set": "friterie",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 27",
+    "title": "Répondre sans se brûler",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Une étoile ! « Frites volées, patron nul » !",
+      "pose": "stress",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "UN AVIS FURIEUX"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Volées par qui ?",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Par elle ! Cette mouette, là !",
+      "pose": "indigne",
+      "shot": "mouette",
+      "decor": "suspect",
+      "pauseAfter": 0.5,
+      "reaction": "mouette"
+    },
+    {
+      "id": "p04",
+      "speaker": "leo",
+      "text": "Je vais lui répondre. En majuscules.",
+      "pose": "hanches",
+      "shot": "leo_close",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Ta réponse, tout le monde va la lire. Surtout les clients qui hésitent.",
+      "shot": "two",
+      "mood": "blase",
+      "decor": ""
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Répondre fâché, c'est perdre deux fois : ce client, et tous les suivants.",
+      "shot": "claude"
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Alors je supprime l'avis ?",
+      "pose": "shrug",
+      "shot": "leo"
+    },
+    {
+      "id": "p08",
+      "speaker": "claude",
+      "text": "Tu ne peux pas. Google retire les avis qui enfreignent ses règles. Pas ceux qui te vexent.",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Un : attends d'être calme, puis relis l'avis. Il cache souvent un vrai reproche.",
+      "shot": "two",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "RESPIRER"
+      },
+      "card": {
+        "title": "RÉPONDRE À UN AVIS",
+        "add": {
+          "label": "D'abord",
+          "text": "attendre d'être calme, relire"
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "leo",
+      "text": "Le vrai reproche… c'est cet oiseau.",
+      "pose": "penaud",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p11",
+      "speaker": "claude",
+      "text": "Deux : une réponse courte et polie. Merci, désolé, puis ce que tu vas changer.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LA RÉPONSE"
+      },
+      "card": {
+        "add": {
+          "label": "Réponse",
+          "text": "merci · désolé · ce qui change"
+        }
+      },
+      "site": {
+        "show": "avant",
+        "steps": [
+          "courte",
+          -9,
+          "changer"
+        ]
+      }
+    },
+    {
+      "id": "p12",
+      "speaker": "leo",
+      "text": "« Merci. Désormais, les cornets ont un couvercle anti-mouette. »",
+      "pose": "happy",
+      "site": {
+        "add": [
+          "couvercle"
+        ]
+      }
+    },
+    {
+      "id": "p13",
+      "speaker": "claude",
+      "text": "Parfait. Pas d'insulte, pas de promo, rien de personnel sur le client.",
+      "mood": "blase",
+      "site": "off",
+      "card": {
+        "add": {
+          "label": "Jamais",
+          "text": "insulte, promo, infos sur le client"
+        }
+      }
+    },
+    {
+      "id": "p14",
+      "speaker": "claude",
+      "text": "Trois : demande un avis à tes clients contents. Ta fiche Google donne un lien à partager.",
+      "shot": "two",
+      "banner": {
+        "kicker": "3/3",
+        "title": "LES AUTRES AVIS"
+      },
+      "card": {
+        "add": {
+          "label": "Fiche Google",
+          "text": "Demander des avis → lien à partager"
+        }
+      }
+    },
+    {
+      "id": "p15",
+      "speaker": "leo",
+      "text": "Un QR code sur le comptoir !",
+      "pose": "thumbs",
+      "shot": "leo"
+    },
+    {
+      "id": "p16",
+      "speaker": "claude",
+      "text": "Et un avis faux ou insultant, tu le signales. Pas celui qui t'agace.",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p17",
+      "speaker": "leo",
+      "text": "Trois nouveaux avis ! Cinq étoiles ! Et des commandes !",
+      "pose": "victoire",
+      "shot": "two_wide",
+      "decor": "commandes",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "AVIS REPRIS EN MAIN"
+      }
+    },
+    {
+      "id": "p18",
+      "speaker": "claude",
+      "text": "Et l'oiseau, il a laissé un avis ?",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p19",
+      "speaker": "leo",
+      "text": "Cinq étoiles. « Frites délicieuses. Patron un peu lent. »",
+      "pose": "penaud",
+      "shot": "mouette",
+      "decor": ""
+    },
+    {
+      "id": "p20",
+      "speaker": "claude",
+      "text": "Elle, au moins, elle est honnête.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 1.0,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p21",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente : “prompt”, pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Respirer",
+        "Répondre court",
+        "Demander des avis"
+      ]
+    }
+  ]
+}

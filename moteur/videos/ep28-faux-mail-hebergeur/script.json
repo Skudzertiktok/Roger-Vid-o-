@@ -1,0 +1,289 @@
+{
+  "title": "Faux mail de l'hébergeur : l'hameçonnage",
+  "theme": "Sécurité",
+  "format": "Humour",
+  "hook": {
+    "kicker": "ÉPISODE 28",
+    "title": "« Votre site sera *supprimé*\nsous 24 h »",
+    "sub": "Le mail a l'air vrai",
+    "until": "paie"
+  },
+  "set": "ponton",
+  "ambiance": "soir",
+  "musique": "comique",
+  "minDuration": 61.5,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 28",
+    "title": "Le faux mail qui mord",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Mon hébergeur va supprimer mon site ! Sauf si je paie 1,99 € !",
+      "tts": "Mon hébergeur va supprimer mon site ! Sauf si je paie un euro quatre-vingt-dix-neuf !",
+      "pose": "stress",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "MAIL « URGENT »"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Et tu as cliqué ?",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Presque. Le bouton était tout rouge.",
+      "pose": "shrug",
+      "shot": "leo"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Regarde bien ce qui pend devant toi.",
+      "shot": "ponton",
+      "mood": "blase",
+      "pauseAfter": 0.5,
+      "reaction": "ponton"
+    },
+    {
+      "id": "p05",
+      "speaker": "leo",
+      "text": "Un hameçon ?! Avec mon mail accroché dessus ?",
+      "pose": "surprise",
+      "shot": "leo_close",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "C'est de l'hameçonnage. Un faux mail qui imite ton hébergeur, pour voler ta carte ou tes accès.",
+      "shot": "two",
+      "mood": "blase"
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Mais il y a le vrai logo !",
+      "pose": "point",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p08",
+      "speaker": "claude",
+      "text": "Un logo, ça se copie en deux secondes. L'adresse de l'expéditeur, beaucoup moins.",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Un : ne clique pas. Lis l'adresse de l'expéditeur, et survole le lien sans cliquer.",
+      "shot": "two",
+      "emph": true,
+      "banner": {
+        "kicker": "1/3",
+        "title": "NE PAS MORDRE"
+      },
+      "card": {
+        "title": "FAUX MAIL : NE PAS MORDRE",
+        "add": {
+          "label": "Expéditeur",
+          "text": "lire l'adresse, survoler le lien"
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "leo",
+      "text": "« Hébergeur, paiement, urgent, point X Y Z » ?! Ah oui.",
+      "pose": "facepalm",
+      "site": {
+        "show": "avant",
+        "steps": [
+          -9,
+          "urgent",
+          "Ah"
+        ]
+      }
+    },
+    {
+      "id": "p11",
+      "speaker": "claude",
+      "text": "Deux : tape toi-même l'adresse de ton hébergeur, et connecte-toi. S'il y a un vrai problème, il sera écrit là.",
+      "site": "off",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/3",
+        "title": "LE VRAI SITE"
+      },
+      "card": {
+        "add": {
+          "label": "Espace client",
+          "text": "adresse tapée à la main"
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "speaker": "leo",
+      "text": "Rien du tout. Tout est payé jusqu'en juin.",
+      "pose": "relax",
+      "shot": "leo"
+    },
+    {
+      "id": "p13",
+      "speaker": "claude",
+      "text": "Trois : signale le mail sur Signal Spam. Et si tu as donné ta carte : opposition tout de suite, auprès de ta banque.",
+      "shot": "two",
+      "banner": {
+        "kicker": "3/3",
+        "title": "SIGNALER"
+      },
+      "card": {
+        "add": {
+          "label": "Signaler",
+          "text": "signal-spam.fr · carte donnée : opposition",
+          "mono": false
+        }
+      }
+    },
+    {
+      "id": "p14",
+      "speaker": "leo",
+      "text": "Et le faux site, on le laisse ?",
+      "pose": "think",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p15",
+      "speaker": "claude",
+      "text": "Tu le signales sur Phishing Initiative. Ils le font bloquer.",
+      "shot": "claude",
+      "card": {
+        "add": {
+          "label": "Faux site",
+          "text": "phishing-initiative.fr"
+        }
+      }
+    },
+    {
+      "id": "p16",
+      "speaker": "leo",
+      "text": "Il remballe son hameçon ! Pas de poisson aujourd'hui !",
+      "pose": "victoire",
+      "shot": "ponton",
+      "decor": "parti",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "PAS MORDU"
+      }
+    },
+    {
+      "id": "p17",
+      "speaker": "claude",
+      "text": "Et le mail de ta banque, ce matin ?",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p18",
+      "speaker": "leo",
+      "text": "« Votre colis est bloqué. » Mais je n'ai rien commandé.",
+      "pose": "shrug",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p19",
+      "speaker": "claude",
+      "text": "Tu progresses. Tu n'as même pas mordu.",
+      "shot": "claude",
+      "mood": "happy",
+      "pauseAfter": 1.0,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p20",
+      "speaker": "claude",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "text": "Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "tts": "Abonne-toi pour d'autres astuces, et commente : “prompt”, pour recevoir les consignes à copier-coller dans ton chat avec Claude.",
+      "chips": [
+        "Expéditeur",
+        "Vrai site",
+        "Signaler"
+      ]
+    }
+  ]
+}
