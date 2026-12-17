@@ -1,9 +1,10 @@
 # Playbook — version du 13 déc. 2026 (semaine du 14 au 20 déc.)
-Mis à jour par l'analyse hebdo du 13 déc. (voir pilotage/rapports/2026-12-13.md).
+Mis à jour par l'analyse hebdo du 13 déc. (voir pilotage/rapports/2026-12-13.md). Modifié le 17 déc. à la demande du propriétaire : variété des thèmes, voix E.
 ## Règles fixes (seul le propriétaire peut les changer)
 - 3 vidéos par jour, 7 j/7, à 12 h, 18 h et 22 h (Paris) ; plus de 60 s ; isAiGenerated.
 - 75 % « Roger explique », 25 % « Chantier avant → après ».
-- Voix « Roger » (voix D, choisie par le propriétaire le 7 déc. 2026) : Qwen3-TTS 0.6B Base cloné depuis voix/roger_ref.wav de la branche claude/voix, outil voix/roger_tts.py. ElevenLabs n'est plus utilisé. Régénérer une phrase est gratuit.
+- Voix « Roger » : voix E, choisie par le propriétaire le 14 déc. 2026 (remplace la voix D) : Qwen3-TTS 1.7B Base cloné depuis voix/roger_ref.wav de la branche claude/voix, outil voix/roger_tts.py ; voix/README.md fait foi pour la commande et les réglages. ElevenLabs n'est plus utilisé. Régénérer une phrase est gratuit.
+- Variété des thèmes (décision du propriétaire du 17 déc. 2026) : le compte n'est pas un compte « hiver ». Chaque jour, au plus 1 vidéo sur 3 parle de froid, de chauffage, de gel, de neige, de glace ou de Noël ; les autres traitent de sujets de maison grand public, valables toute l'année (voir « Sujets »). Jamais deux vidéos de suite sur la même pièce ou le même grand thème. Chantiers : au plus 1 résultat « hiver » (spa, sauna, refuge, chalet de neige, Noël) sur les 5 de la semaine ; varier les lieux comme les résultats.
 ## Calendrier des Chantiers (semaine du 14 déc.)
 lundi 14 à 18 h, mardi 15 à 12 h, jeudi 17 à 18 h, vendredi 18 à 12 h, dimanche 20 à 18 h.
 Pas de Chantier à 22 h cette semaine (créneau qui retient le moins : 15 % de visionnage contre 18-20 %). Les 16 autres créneaux sont des « Roger explique ».
@@ -30,15 +31,23 @@ Pas de Chantier à 22 h cette semaine (créneau qui retient le moins : 15 % de v
 ### Durée cible
 - Vidéo 61 à 64 s (règle > 60 s) ; voix 58 à 63 s. Pas de remplissage : si le sujet est court, ajouter une astuce bonus, pas des pauses.
 ### Chantiers (format B)
-- Choisir des transformations désirables « j'aimerais y vivre / m'y baigner » : bain nordique, spa, cabane-sauna, chalet avec cheminée, refuge de Noël. Moins de bâtiments « utilitaires » (grange, kiosque, phare, serre ont plafonné à 11-13 %).
+- Choisir des transformations désirables « j'aimerais y vivre / y passer l'après-midi », et variées : cabane dans les arbres, maison de plage, roulotte ou péniche habitée, loft dans un atelier, studio de jardin, tiny house, guinguette au bord de l'eau, café de quartier, boutique de fleurs, piscine d'été, cinéma en plein air, potager sur le toit, salle de jeux. Au plus 1 résultat « hiver » par semaine (règle fixe). Moins de bâtiments « utilitaires » (grange, kiosque, phare, serre ont plafonné à 11-13 %).
 - Flash de 0,5 s sur le résultat final avant l'« avant » qui s'écrase, puis le chantier ; durée du chantier et coût affichés tôt.
 - Question à choix au milieu (« Tu dors dedans : oui ou non ? »).
 ### Sujets
-- **À creuser** (saison décembre à février, angle « erreur » ou « économie ») : thermostat et programmation (baisser la nuit), radiateur électrique et mode éco, rideaux épais / volets fermés la nuit, film isolant pour fenêtre, réflecteur et chaleur perdue, température de l'eau chaude, robinets qui gouttent (coût annuel), joints de douche, lave-linge à 30 °C, sèche-linge et humidité, ramonage de cheminée, poêle à granulés (entretien simple), courant d'air de prise électrique, ampoules / guirlandes et consommation, déneiger / saler son allée, porte de garage et froid.
+- **À creuser toute l'année (au moins 2 vidéos sur 3 chaque jour)**, angle « erreur » ou « astuce qui fait gagner du temps ou de l'argent » :
+  - Cuisine : four encrassé sans produit chimique ; filtre de hotte plein de graisse ; lave-vaisselle qui lave mal (filtre) ; programme éco du lave-vaisselle ; micro-ondes nettoyé en 5 min ; évier qui sent mauvais (siphon).
+  - Salle de bain : pommeau de douche entartré ; joints de silicone noircis à refaire ; lavabo qui se vide lentement (cheveux) ; calcaire des WC.
+  - Bricolage : la bonne cheville (placo, brique, béton) ; percer sans poussière ; reboucher un trou ; vis foirée ; porte qui grince ; porte ou tiroir qui frotte ; serrure qui accroche ; rouleau de peinture entre deux couches ; ruban de masquage ; étagère bien de niveau.
+  - Entretien : lave-linge qui sent mauvais (joint, bac à lessive, filtre de pompe) ; aspirateur qui n'aspire plus ; matelas.
+  - Économies : appareils en veille ; mousseur de robinet ; chasse d'eau ; ampoules LED (lumens, culot, teinte).
+  - Dehors : gouttière bouchée ; terrasse en bois grisée ; outils rouillés ; plantes d'intérieur trop arrosées.
+  - Locataires : trous dans les murs et état des lieux ; petites réparations à la charge du locataire.
+- **Saison (1 vidéo par jour au plus)** : programmation du thermostat, radiateur électrique et mode éco, film isolant pour fenêtre, panneau réflecteur, température du chauffe-eau, sèche-linge et humidité, ramonage, poêle à granulés, porte de garage et froid.
 - **À éviter ou à retourner** : sujets présentés par la peur (intoxication, incendie, santé) ; sujets trop techniques sans gain visible (pression de chaudière : 13 %).
 - **Déjà traités (ne pas refaire)** :
-  - Roger explique : bois humide / feu qui fume ; purge de radiateur ; buée sur les fenêtres ; robinet de jardin avant le gel ; fenêtre fermée mais froid (test de la feuille) ; température pièce par pièce (22 °C) ; radiateur encombré (canapé collé) ; pression de chaudière ; robinet thermostatique ; bas de porte / courant d'air sous la porte ; monoxyde de carbone ; groupe de sécurité du chauffe-eau ; compteur d'eau et gel ; multiprise et guirlandes de Noël ; moisissure derrière l'armoire ; évier bouché ; disjoncteur qui saute ; chasse d'eau qui fuit (test du colorant). En réserve (secours, déjà produite) : bouches de VMC.
-  - Chantiers : piscine → bain nordique ; phare → refuge d'hiver ; wagon → chalet en forêt ; serre → jardin d'hiver ; kiosque → patinoire de Noël ; moulin → maison d'hiver ; grange → gîte d'hiver ; station-service → café d'hiver ; école → bibliothèque d'hiver.
+  - Roger explique : bois humide / feu qui fume ; purge de radiateur ; buée sur les fenêtres ; robinet de jardin avant le gel ; fenêtre fermée mais froid (test de la feuille) ; température pièce par pièce (22 °C) ; radiateur encombré (canapé collé) ; pression de chaudière ; robinet thermostatique ; bas de porte / courant d'air sous la porte ; monoxyde de carbone ; groupe de sécurité du chauffe-eau ; compteur d'eau et gel ; multiprise et guirlandes de Noël ; moisissure derrière l'armoire ; évier bouché ; disjoncteur qui saute ; chasse d'eau qui fuit (test du colorant) ; chauffage coupé la nuit ; robinet qui goutte (coût annuel) ; lave-linge à 30 °C ; volets et rideaux fermés à la tombée de la nuit ; prise électrique qui souffle de l'air froid ; réglage du frigo ; allée gelée. En réserve (secours, déjà produite) : bouches de VMC.
+  - Chantiers : piscine → bain nordique ; phare → refuge d'hiver ; wagon → chalet en forêt ; serre → jardin d'hiver ; kiosque → patinoire de Noël ; moulin → maison d'hiver ; grange → gîte d'hiver ; station-service → café d'hiver ; école → bibliothèque d'hiver ; scierie → sauna nordique ; bergerie → spa d'hiver.
 ## Voix
 Voix D (règle fixe). Les réglages eleven_v4 ne s'appliquent pas : ElevenLabs n'est plus utilisé sauf accord du propriétaire (test A/B proposé dans le rapport du 13 déc.).
 Réglages de `voix/roger_tts.py` (branche claude/voix ; installation `bash voix/installer.sh`) :
