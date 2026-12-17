@@ -14,8 +14,10 @@ PX, PY, PZ = -2.25, 1.55, ZB + 0.06     # tableau électrique (face avant ≈ PZ
 WM_X = 2.3
 _C = {}
 
-def kitchen():
-    if 'set' in _C: return _C['set']
+def kitchen(dw=False):
+    """dw=True : le caisson de gauche (x = -0.8) est remplacé par un lave-vaisselle (set_lv.py)."""
+    key = 'set_dw' if dw else 'set'
+    if key in _C: return _C[key]
     fl = quad_grid(-3, 3.2, -1.0, 3.2, 14, 9, hexc('BFB6A6'), layer=0, cast=False, amt=0.04, seed=41)
     c = fl.V[fl.F].mean(1); cx = ((c[:, 0] + 3) / 0.45).astype(int) + ((c[:, 2] + 1) / 0.45).astype(int)
     fl.C = fl.C * np.where(cx % 2 == 0, 1.0, 0.86)[:, None]
@@ -28,9 +30,12 @@ def kitchen():
     fai.layer = 1
     door = hexc('3F7F6E'); body = hexc('2F5F52'); wt = hexc('D9C39A')
     # caissons bas (sauf meuble sous évier, traité à part)
-    cab = [box(0.85, 0.86, 0.6, body).xf(T(-0.8, 0, -0.71)), box(0.4, 0.62, 0.02, door).xf(T(-1.0, 0.12, -0.4)), box(0.4, 0.62, 0.02, door).xf(T(-0.58, 0.12, -0.4)),
-           box(0.85, 0.86, 0.6, body).xf(T(OVEN_X, 0, -0.71)), box(0.86, 0.1, 0.62, body).xf(T(0.0, 0, -0.71))]
-    for x in (-1.0, -0.58): cab.append(box(0.02, 0.12, 0.03, hexc('D0D0D0')).xf(T(x + 0.15, 0.55, -0.385)))
+    cab = [box(0.85, 0.86, 0.6, body).xf(T(OVEN_X, 0, -0.71)), box(0.86, 0.1, 0.62, body).xf(T(0.0, 0, -0.71))]
+    if dw:
+        cab += [box(0.12, 0.86, 0.6, body).xf(T(-1.165, 0, -0.71)), box(0.12, 0.86, 0.6, body).xf(T(-0.435, 0, -0.71))]
+    else:
+        cab += [box(0.85, 0.86, 0.6, body).xf(T(-0.8, 0, -0.71)), box(0.4, 0.62, 0.02, door).xf(T(-1.0, 0.12, -0.4)), box(0.4, 0.62, 0.02, door).xf(T(-0.58, 0.12, -0.4))]
+        for x in (-1.0, -0.58): cab.append(box(0.02, 0.12, 0.03, hexc('D0D0D0')).xf(T(x + 0.15, 0.55, -0.385)))
     # plan de travail troué pour le bac
     hw, hd = 0.33, 0.2
     wtop = [box(SX - hw + 1.25, 0.04, 0.64, wt).xf(T((SX - hw - 1.25) / 2, TOP - 0.04, -0.71)),
@@ -72,7 +77,7 @@ def kitchen():
     st = [(fl, np.eye(4)), (wl, np.eye(4)), (fai, np.eye(4)), (merge(cab), np.eye(4)), (merge(wtop), np.eye(4)), (merge(basin), np.eye(4)),
           (merge(tap), np.eye(4)), (merge(inner), np.eye(4)), (merge(oven), np.eye(4)), (merge(hob), np.eye(4)), (merge(wm), np.eye(4)),
           (merge(up), np.eye(4)), (merge(rad), np.eye(4)), (merge(pan), np.eye(4)), (merge(win), np.eye(4))]
-    _C['set'] = st; return st
+    _C[key] = st; return st
 
 def sink_doors(open_=0.0):
     """Portes du meuble sous évier, 0 fermées, 1 ouvertes (charnières sur les côtés)."""
