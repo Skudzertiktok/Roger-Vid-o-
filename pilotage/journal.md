@@ -43,6 +43,8 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-15 | 18:30 | ep22-colis-vide | Colis trop grands : poids volumétrique, la plus petite boîte, transporteur au poids | 6b216b140d561e904c0e7135 | 62 s |
 | 2026-12-15 | 22:00 | ep25-cle-unique | Un seul mot de passe partout : fuites, gestionnaire, double authentification | 6b216f1c1629a3ea57d4ce7d | 73 s |
 | 2026-12-17 | 12:30 | ep26-titre-accueil | Dans Google, la boutique s'appelle « Accueil » : la balise titre (épisode écrit par la routine du 16, qui n'a rien pu publier) | 6b2341aec39baa1a1183e1f5 | 70 s |
+| 2026-12-17 | 18:30 | ep27-avis-mouette | Avis une étoile furieux : attendre, répondre court et poli, demander des avis (programmé par la routine du 17 avec la vidéo déjà poussée) | 6b236fb8f2e4ce8c6e606480 | 69 s |
+| 2026-12-18 | 12:30 | ep28-faux-mail-hebergeur | Faux mail de l'hébergeur (hameçonnage) : expéditeur, vrai site tapé à la main, Signal Spam | 6b251307afd5eff120d6d98d | 68 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
