@@ -70,3 +70,25 @@ Comparaison à l'écoute (texte « évier » de 83 mots, mêmes réglages sauf l
 - Whisper ne juge ni l'intonation ni l'accent : écouter de temps en temps.
 - 9 Gio de mémoire au pic : une voix à la fois, jamais pendant un rendu 3D.
 - Une vidéo = une seule voix : ne pas mélanger D et E dans un même montage.
+
+## 6. Réglage « plus fluide » (18 déc. 2026)
+
+Demande du propriétaire (17 déc.) : la voix de Roger doit être « un peu plus humaine ». Trois extraits du même texte
+oral (« porte qui grince », 84 mots) lui ont été envoyés ; il a choisi le **n° 2**.
+
+| Extrait | Réglage | Hauteur par bloc | Intonation |
+|---|---|---|---|
+| 1, actuelle | voix E, blocs de 36 mots (3 blocs) | 122, 139, 121 Hz | 4,47 dt |
+| **2, plus fluide (retenu)** | voix E, paragraphes de 70 mots (2 blocs), bloc refait sous -3 dt | 118, 121 Hz | 3,90 dt |
+| 3, nouveau timbre | nouvelle référence VoiceDesign à 132 Hz sans retouche de hauteur, paragraphes | 112, 109 Hz | 3,84 dt |
+
+Ce qui change dans `roger_tts.py` :
+- `BLOC_MOTS` passe de 36 à 70 : le texte est dit par paragraphes d'environ 20 s, avec moins de coupures.
+- `HAUTEUR_MIN_DT` passe de -5,5 à -3 dt : les longs paragraphes retombaient dans le grave (jusqu'à -5,3 dt), ils
+  sont refaits.
+- Comparaison avec Whisper plus tolérante pour les mots qui se prononcent pareil (« ta porte » / « t'apporte »,
+  « trouver » / « trouvez »), qui faisaient refaire des paragraphes justes pour rien.
+- Les règles d'écriture vont avec (playbook, 17 déc.) : textes écrits pour l'oreille, voix non accélérée (tempo 1,00).
+
+Essai en conditions réelles (script « porte qui grince » du 18 déc., 188 mots, ancienne tolérance) : voix de 59,3 s,
+3 paragraphes à 119, 119 et 130 Hz (-1,9, -2,0 et -0,4 dt), 6 prises, 807 s de calcul (dont 93 s de chargement).

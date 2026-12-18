@@ -3,8 +3,9 @@
 Usage :
   voix/.venv/bin/python voix/roger_tts.py script.txt sortie.wav sortie_words.json [--essais 4] [--graine 0]
 
-- Le script est découpé en phrases, regroupées en blocs de 2 ou 3 phrases (BLOC_MOTS mots au plus) : chaque bloc est
+- Le script est découpé en phrases, regroupées en paragraphes (BLOC_MOTS mots au plus, ≈ 20 s) : chaque bloc est
   dit d'un seul souffle, ce qui garde l'intonation naturelle d'une phrase à l'autre (plus de « liste » mécanique).
+  Réglage « plus fluide » choisi par le propriétaire le 18 déc. 2026 (avant : 36 mots, blocs de 2 ou 3 phrases).
   Les blocs sont générés par lots (plus rapide sur le processeur), puis transcrits par faster-whisper small (fr) et
   comparés au texte attendu. En cas d'écart, le bloc est régénéré (jusqu'à --essais prises) ; la meilleure prise est gardée.
 - Les silences trop longs à l'intérieur d'un bloc sont raccourcis (0,26 à 0,36 s) ; entre deux blocs, la pause dépend
@@ -23,7 +24,7 @@ MODELE_TTS = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
 MODELE_STT = "small"
 SR_SORTIE = 48000
 
-BLOC_MOTS = 36                          # mots au plus par bloc (2 ou 3 phrases, ≈ 10 à 12 s)
+BLOC_MOTS = 70                          # mots au plus par bloc (un paragraphe, ≈ 20 s ; 36 avant le 18 déc.)
 LOT = 4                                 # blocs générés ensemble (lot) : plus rapide sur le processeur
 # Pause entre deux blocs selon la ponctuation finale (secondes, tirée au hasard dans l'intervalle)
 PAUSES = {".": (0.30, 0.40), "?": (0.40, 0.52), "!": (0.34, 0.44), ":": (0.30, 0.38), ";": (0.28, 0.36), "…": (0.38, 0.48)}
@@ -38,7 +39,8 @@ NB_ESSAIS = 4
 # Hauteur d'un bloc (F0 médiane) par rapport à la référence, en demi-tons : en dehors, le bloc est refait.
 # La voix clonée parle d'ordinaire 2 à 3 dt sous la référence ; un bloc à -5,5 dt retombe dans la voix trop grave
 # que le propriétaire a refusée (voix D), un bloc à +5 dt sonne comme un autre personnage.
-HAUTEUR_MIN_DT, HAUTEUR_MAX_DT = -5.5, 5.0
+# Les blocs longs ont tendance à retomber dans le grave : depuis le 18 déc., tout bloc à plus de 3 dt sous la référence est refait.
+HAUTEUR_MIN_DT, HAUTEUR_MAX_DT = -3.0, 5.0
 
 # ----------------------------------------------------------------------------- texte
 
@@ -138,8 +140,11 @@ def cle_phon(m):
     m = unicodedata.normalize("NFD", m)
     m = "".join(c for c in m if unicodedata.category(c) != "Mn")
     for a, b in (("eaux", "o"), ("eau", "o"), ("aux", "o"), ("au", "o"), ("ai", "e"), ("ei", "e"), ("qu", "k"),
-                 ("c", "k"), ("ph", "f"), ("y", "i"), ("ll", "l"), ("ss", "s"), ("ff", "f"), ("tt", "t"), ("nn", "n"), ("mm", "m")):
+                 ("c", "k"), ("ph", "f"), ("y", "i"), ("ll", "l"), ("ss", "s"), ("ff", "f"), ("tt", "t"), ("nn", "n"), ("mm", "m"),
+                 ("pp", "p"), ("rr", "r"), ("kk", "k"), ("bb", "b"), ("dd", "d"), ("gg", "g")):
         m = m.replace(a, b)
+    if len(m) > 3:
+        m = re.sub(r"(er|ez)$", "e", m)          # trouver / trouvez / trouvé : même son
     m = re.sub(r"(ent|es|s|t|x|d|e|z|p)+$", "", m) if len(m) > 2 else m
     return m or "_"
 

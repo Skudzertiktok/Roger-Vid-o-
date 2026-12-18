@@ -23,17 +23,18 @@ python3 moteur/words_tool.py voix_words.json voix.wav w_<nom>.py voix_out.wav   
   pour relancer.
 - Sorties : `voix.wav` (mono 48 kHz), `voix_words.json` (format Scribe : mots du script, temps de faster-whisper),
   `voix_rapport.json` (détail par bloc : prises, transcription, écarts, hauteur).
-- Ce qui rend la voix naturelle : les phrases sont dites **par blocs de 2 ou 3** (36 mots au plus), le modèle voyant
-  tout le bloc d'avance, donc l'intonation suit le sens au lieu de réciter phrase par phrase. Entre deux blocs, la pause
+- Ce qui rend la voix naturelle : les phrases sont dites **par paragraphes** (70 mots au plus, environ 20 s ; réglage
+  « plus fluide » choisi par le propriétaire le 18 déc. 2026, à la place des blocs de 2 ou 3 phrases), le modèle voyant
+  tout le paragraphe d'avance, donc l'intonation suit le sens au lieu de réciter phrase par phrase. Entre deux blocs, la pause
   dépend de la ponctuation (0,30 à 0,52 s, un peu variée) ; un silence de plus de 0,45 s dans un bloc est raccourci.
 - Chaque bloc est réécouté par Whisper. Il est refait (jusqu'à 4 prises, la meilleure est gardée) si un mot manque
   (homophones et élisions tolérés, sauf « Roger »), s'il s'emballe, s'il contient un trou, ou si sa hauteur sort de
-  -5,5 à +5 demi-tons autour de la référence (un bloc retombé dans le grave de l'ancienne voix est refait).
+  -3 à +5 demi-tons autour de la référence : un paragraphe long a tendance à retomber dans le grave, il est alors refait.
 - `--graine N` change toutes les prises (utile pour refaire une voix entière différente).
 
 ## 3. Durées attendues (CPU 4 cœurs, bf16)
-- Environ **5 s de calcul par seconde de voix**, contrôle compris : **5 à 7 min pour 60 s** (jusqu'à ~10 min si
-  plusieurs blocs sont refaits). Le premier lancement du conteneur ajoute 2 à 3 min de chargement à froid.
+- Avec les paragraphes (depuis le 18 déc.) : **10 à 14 min pour 60 s**, contrôle compris (un paragraphe retombé dans le
+  grave est refait, chaque prise coûte 2 à 3 min). Le premier lancement du conteneur ajoute 1 à 3 min de chargement.
 - Mémoire : pic de **9 Gio** : lancer les voix l'une après l'autre, jamais en parallèle ni pendant un rendu 3D.
 - Sans bf16 sur le processeur, `roger_tts.py` passe tout seul en fp32 par lots de 2 (plus lent, même voix).
 
