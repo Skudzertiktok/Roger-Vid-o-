@@ -46,6 +46,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-17 | 18:30 | ep27-avis-mouette | Avis une étoile furieux : attendre, répondre court et poli, demander des avis (programmé par la routine du 17 avec la vidéo déjà poussée) | 6b236fb8f2e4ce8c6e606480 | 69 s |
 | 2026-12-18 | 12:30 | ep28-faux-mail-hebergeur | Faux mail de l'hébergeur (hameçonnage) : expéditeur, vrai site tapé à la main, Signal Spam | 6b251307afd5eff120d6d98d | 68 s |
 | 2026-12-18 | 18:30 | ep29-anciens-prix | Site qui affiche les anciens prix : le cache (navigation privée, vider le cache de l'extension, puis de Cloudflare ou de l'hébergeur) | 6b251ce3860507697de2a7e8 | 62 s |
+| 2026-12-18 | 22:00 | ep30-promo-sans-accord | Promo par mail sans accord : trier la liste, case à cocher vide, nom et lien de désinscription (règles CNIL) | 6b252191897aab219c583053 | 62 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
