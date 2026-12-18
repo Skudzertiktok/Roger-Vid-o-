@@ -1,0 +1,29 @@
+<!-- Écran de l'épisode 30 : la promo « chaussettes -20 % ». Deux vues dans la même fenêtre : 999 dans « steps » cache l'autre.
+     La liste triée (p10) : 0 = 2 000 adresses ; 1 = clients et « oui » gardés ; 2 = tous les autres retirés, il en reste 300.
+     Les réponses (p05) : 3 = le STOP du dentiste ; 4 = une inconnue ; 5 = l'ex qui prévient la CNIL. -->
+<style>
+  #site .pg { background: linear-gradient(#fff6e6, #fff6e6); font-family: "Segoe UI", sans-serif; color: #1b1320; }
+  #site .pg h3 { position: absolute; left: 44px; right: 44px; top: 14px; margin: 0; font: 900 46px/66px "Segoe UI Black", sans-serif; text-align: center; }
+  #site .pg p { position: absolute; left: 44px; right: 44px; margin: 0; height: 96px; background: #fff; border: 7px solid #1b1320; border-radius: 26px; padding: 0 26px; font: 900 48px/82px "Segoe UI Black", sans-serif; box-sizing: border-box; }
+  #site .pg p i { position: absolute; right: 14px; top: 11px; height: 60px; padding: 0 18px; border-radius: 16px; font: 900 34px/60px "Segoe UI Black", sans-serif; font-style: normal; color: #fff; }
+  #site .pg .ok i { background: #12b76a; }
+  #site .pg .ko { color: #8f8599; }
+  #site .pg .ko span { text-decoration: line-through; text-decoration-thickness: 6px; text-decoration-color: #e2473b; }
+  #site .pg .ko i { background: #e2473b; }
+  #site .pg .reste { position: absolute; left: 44px; right: 44px; top: 426px; height: 84px; border-radius: 20px; background: #12b76a; color: #fff; font: 900 48px/84px "Segoe UI Black", sans-serif; text-align: center; }
+  #site .pg .rep { position: absolute; left: 44px; right: 44px; height: 156px; background: #fff; border: 7px solid #1b1320; border-radius: 26px; padding: 8px 28px; box-sizing: border-box; }
+  #site .pg .rep i { display: block; font: 800 32px/44px "Segoe UI", sans-serif; font-style: normal; color: #6b6378; }
+  #site .pg .rep b { display: block; font: 900 52px/82px "Segoe UI Black", sans-serif; white-space: nowrap; }
+  #site .pg .rep b.stop { color: #e2473b; font-size: 66px; letter-spacing: 4px; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">Promo chaussettes -20 %</span></div>
+<div class="page pg">
+  <h3 data-step="0" data-anim="fade">Ta liste : 2 000 adresses</h3>
+  <p class="ok" style="top:92px" data-step="1" data-stagger=".14">Tes clients<i>GARDÉS</i></p>
+  <p class="ok" style="top:200px" data-step="1" data-stagger=".14">Ont dit oui<i>GARDÉS</i></p>
+  <p class="ko" style="top:308px" data-step="2"><span>Tous les autres</span><i>RETIRÉS</i></p>
+  <div class="reste" data-step="2" data-stagger=".25">Il en reste 300</div>
+  <div class="rep" style="top:14px" data-step="3"><i>Dr Martin, ton dentiste</i><b class="stop">STOP</b></div>
+  <div class="rep" style="top:182px" data-step="4"><i>Une inconnue</i><b>Je vous connais ?</b></div>
+  <div class="rep" style="top:350px" data-step="5"><i>Ton ex</i><b>Je préviens la CNIL.</b></div>
+</div>

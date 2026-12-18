@@ -1,0 +1,30 @@
+<!-- Écran de l'épisode 29 : la fiche produit vue en navigation privée. 0 = l'ancien prix ; 1 = tampon « VIEILLE COPIE » ;
+     2 = tampon « COPIE DE LA COPIE » ; la page .apres (RÉSOLU) balaie l'ancienne : le nouveau prix, à jour.
+     Les tampons sont tournés dans un bloc intérieur : l'animation « pop » réécrit le transform de l'élément marqué data-step. -->
+<style>
+  /* fond en dégradé uni : un fond plein ici fait sauter le décor 3D au-dessus de la fenêtre (bug de composition de Chromium) */
+  #site .pg { background: linear-gradient(#fff6e6, #fff6e6); font-family: "Segoe UI", sans-serif; color: #1b1320; }
+  #site .pg h3 { position: absolute; left: 44px; right: 44px; top: 14px; margin: 0; font: 900 54px/70px "Segoe UI Black", sans-serif; text-align: center; }
+  #site .pg .prix { position: absolute; left: 44px; right: 44px; top: 94px; height: 180px; background: #fff; border: 7px solid #1b1320; border-radius: 26px; box-sizing: border-box; font: 900 140px/166px "Segoe UI Black", sans-serif; text-align: center; color: #e2473b; }
+  #site .pg .tp { position: absolute; }
+  #site .pg .tp b { display: block; padding: 0 24px; border: 8px solid #e2473b; border-radius: 18px; background: rgba(255, 246, 230, .92); color: #e2473b; font: 900 50px/76px "Segoe UI Black", sans-serif; white-space: nowrap; }
+  #site .pg .t1 { left: 56px; top: 296px; }
+  #site .pg .t1 b { transform: rotate(-6deg); }
+  #site .pg .t2 { right: 36px; top: 418px; }
+  #site .pg .t2 b { transform: rotate(5deg); font-size: 42px; line-height: 70px; }
+  #site .apres { background: linear-gradient(#eaf6ee, #eaf6ee); }
+  #site .apres .prix { color: #12804f; border-color: #12804f; }
+  #site .apres .ok { position: absolute; left: 44px; right: 44px; top: 300px; height: 96px; border-radius: 22px; background: #12804f; color: #fff; font: 900 52px/96px "Segoe UI Black", sans-serif; text-align: center; }
+</style>
+<div class="bar"><i></i><i></i><i></i><span class="url">Navigation privée · tonsite.fr/bougie-figue</span></div>
+<div class="page pg">
+  <h3 data-step="0" data-anim="fade">Bougie « Figue »</h3>
+  <div class="prix" data-step="0">10 €</div>
+  <div class="tp t1" data-step="1"><b>VIEILLE COPIE</b></div>
+  <div class="tp t2" data-step="2"><b>COPIE DE LA COPIE</b></div>
+</div>
+<div class="page pg apres">
+  <h3>Bougie « Figue »</h3>
+  <div class="prix">12 €</div>
+  <div class="ok">À JOUR, PARTOUT</div>
+</div>
