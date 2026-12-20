@@ -1,0 +1,199 @@
+{
+  "title": "Limite de Claude atteinte en une heure : une conversation par sujet",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 34",
+    "title": "« Limite atteinte »\naprès *une heure* ?",
+    "sub": "Ta conversation est trop longue",
+    "until": "atteinte"
+  },
+  "set": "rouleau",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 34",
+    "title": "Une conversation par sujet",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Une heure avec Claude, et déjà « limite atteinte » !",
+      "tts": "Une heure avec Claude, et déjà : limite atteinte !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "LIMITE ATTEINTE"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Normal : ta conversation fait deux cents messages.",
+      "shot": "rouleau",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "J'y mets tout : devis, posts, compta !",
+      "pose": "shrug",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "À chaque message, je relis tout depuis le début. Ta limite fond.",
+      "shot": "jauge",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : nouveau sujet, nouvelle conversation.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "UN SUJET, UNE CONVERSATION"
+      },
+      "card": {
+        "title": "ÉCONOMISER TA LIMITE",
+        "add": {
+          "label": "Nouveau sujet",
+          "text": "nouvelle conversation"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : besoin du contexte ? Demande un résumé en cinq lignes, et colle seulement ça.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "LE RÉSUMÉ"
+      },
+      "card": {
+        "add": {
+          "label": "Avant de changer",
+          "text": "« Résume en 5 lignes »"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Une feuille au lieu de trois mètres !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "neuf",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "LA LIMITE TIENT"
+      }
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Et pour le contexte, je recolle tout.",
+      "pose": "happy",
+      "shot": "rouleau",
+      "decor": "recolle",
+      "sfx": {
+        "name": "store",
+        "at": "tout",
+        "dt": 0,
+        "vol": 0.6
+      }
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Le résumé, Léo. Pas le rouleau.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Un sujet, une conversation",
+        "Le résumé"
+      ]
+    }
+  ]
+}
