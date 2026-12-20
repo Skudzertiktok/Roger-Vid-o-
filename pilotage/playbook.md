@@ -34,6 +34,10 @@ Règles de la routine quotidienne. Le propriétaire du compte les a validées ; 
 2. Ensuite un sujet neuf : un problème que vit vraiment un petit commerce (site, Google, mails, paiement, sécurité,
    réseaux, devis, factures, clients), avec une solution vérifiable en deux ou trois gestes. Jamais un sujet du journal, ni
    un sujet trop proche (même cause, même remède).
+   Le propriétaire veut (21 déc. 2026) des sujets « cohérents, compréhensibles, précis », « un truc simple, qui règle
+   un problème », rien de « tiré par les cheveux » : un seul problème que le spectateur reconnaît tout de suite, un gag
+   qui montre exactement ce problème. Les astuces pour bien utiliser Claude sont bienvenues (limites et tokens, skills,
+   projets…), à côté des problèmes de petit commerce.
 3. Alterne les thèmes d'un créneau à l'autre : Panne, Sécurité, Être trouvé, Vendre, et de temps en temps une astuce
    Claude (Claude Code, Claude dans Chrome, projets, artefacts…). Une vidéo sur trois au moins en format Humour.
 4. Idées à piocher (vérifie d'abord qu'elles ne sont pas dans le journal) : faux avis négatifs sur Google ; répondre
