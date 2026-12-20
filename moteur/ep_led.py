@@ -25,7 +25,8 @@ SUBS = build_subs(WORDS, MERGE)
 T_ERR = K("Erreur"); T_AVEC = K("Avec"); T_TROIS = K("Trois"); T_DER = K("dernier"); T_P1 = K("Premier"); T_LUM = K("lumens")
 T_ENV = K("Environ"); T_SOIX = K("soixante"); T_POUR = K("pourtant"); T_NEUF = K("neuf"); T_P2 = K("Deuxième"); T_CUL = K("culot")
 T_GROS = K("gros"); T_PET = K("petit"); T_BON = K("Bon"); T_ETE = K("éteinte"); T_Q = K("Alors"); T_P3 = K("Troisième")
-T_KEL = K("kelvins"); T_2700 = K("Deux"); T_4000 = K("Au-dessus"); T_VOI = K("voilà"); T_CTA = K("Alors", 2)
+T_KEL = K("kelvins");
+T_CUL3 = next(s_ for w_, s_, e_ in WORDS if s_ > K("voilà") and w_.strip(",.!?") == "culot") if True else 0; T_2700 = K("Deux"); T_4000 = K("Au-dessus"); T_VOI = K("voilà"); T_CTA = K("Alors", 2)
 HOOK = ("TON AMPOULE", "EN WATTS ?", T_AVEC)
 CTA = ("1 · LUMIÈRE JAUNE", "OU 2 · BLANCHE ?", T_CTA)
 
@@ -104,10 +105,10 @@ def S4(tv):
     cam = cam_lerp(((TX, TY + 0.14, TZ + 0.6), (TX, TY + 0.05, TZ + 0.05), 34), ((TX, TY + 0.11, TZ + 0.52), (TX, TY + 0.045, TZ + 0.05), 34), at(tv, T_P2, T_Q))
     def post(img, cam):
         ov.paste(img, ov.pill("2 · LE CULOT", 60, ov.ORANGE), W / 2, 300, scale=ov.pop(tv - T_P2))
-        if tv >= T_GROS - 0.1:
+        if T_GROS - 0.1 <= tv < T_BON:
             x, y = proj(cam, B27 + np.array((0, 0.02, 0))); ov.ring(img, x, y, 110, 130, at(tv, T_GROS - 0.1, T_GROS + 0.3), ov.YEL, 10)
             ov.paste(img, ov.pill("E27 · GROS", 52, DARK), x, 560, scale=ov.pop(tv - T_GROS))
-        if tv >= T_PET - 0.1:
+        if T_PET - 0.1 <= tv < T_BON:
             x, y = proj(cam, B14 + np.array((0, 0.015, 0))); ov.ring(img, x, y, 70, 100, at(tv, T_PET - 0.1, T_PET + 0.3), ov.YEL, 10)
             ov.paste(img, ov.pill("E14 · PETIT", 52, DARK), x, 680, scale=ov.pop(tv - T_PET))
         if tv >= T_ETE - 0.2:
@@ -159,7 +160,7 @@ def S7(tv):
     items = base(g27=1.0, g14=1.0)
     cam = cam_lerp(CAM_T, CAM_T2, at(tv, T_VOI, T_CTA))
     def post(img, cam):
-        tl = K("Lumens"); tc = K("culot", 2); tk = K("kelvins", 3) if len([w for w in WORDS if w[0].strip(',.!?') == 'kelvins']) >= 3 else tc + 0.6
+        tl = K("Lumens"); tc = T_CUL3; tk = K("kelvins", 3) if len([w for w in WORDS if w[0].strip(',.!?') == 'kelvins']) >= 3 else tc + 0.6
         card(img, [("LUMENS", "✓", GRN), ("CULOT", "✓", GRN), ("KELVINS", "✓", GRN)], at(tv, tl - 0.2, tk + 0.4), 540, 1520, 760, "SUR LA BOÎTE", hl=None, fs=54)
     return items, cam, env_led(2700, 1.0), post
 
@@ -181,7 +182,7 @@ def sfx(P):
     P(aud.pop(), T_P2, 0.5); P(aud.pop(), T_GROS, 0.45); P(aud.pop(), T_PET, 0.45); P(aud.tick(), T_ETE - 0.2, 0.6); P(aud.creak(0.6), T_BON + 0.3, 0.2)
     P(aud.pop(), T_Q, 0.5); P(aud.pop(), T_Q + 0.5, 0.4); P(aud.pop(), T_Q + 0.65, 0.4); P(aud.pop(), K("Écris-le"), 0.4)
     P(aud.pop(), T_P3, 0.5); P(aud.riser(1.0), T_KEL, 0.2); P(aud.pop(), T_2700, 0.45); P(aud.riser(1.2), T_4000, 0.25)
-    P(aud.ding(), T_VOI, 0.5); P(aud.pop(), K("Lumens"), 0.4); P(aud.pop(), K("culot", 2), 0.4)
+    P(aud.ding(), T_VOI, 0.5); P(aud.pop(), K("Lumens"), 0.4); P(aud.pop(), T_CUL3, 0.4)
     P(aud.pop(), T_CTA, 0.5); P(aud.pop(), T_CTA + 0.3, 0.5); P(aud.pop(), VEND + 0.2, 0.6)
 
 if __name__ == '__main__':
