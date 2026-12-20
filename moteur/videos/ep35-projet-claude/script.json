@@ -1,0 +1,198 @@
+{
+  "title": "Tu recolles ton catalogue à chaque conversation : les projets Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 35",
+    "title": "Ton catalogue,\n*recollé à chaque fois*",
+    "sub": "Cinq conversations, cinq fois le même",
+    "until": "catalogue"
+  },
+  "set": "archives",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 35",
+    "title": "Ton catalogue, une seule fois",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "À chaque conversation avec Claude, je recolle tout mon catalogue !",
+      "pose": "porte",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUT RECOLLER"
+      },
+      "sfx": {
+        "name": "cogne",
+        "at": "catalogue",
+        "dt": 0.1,
+        "vol": 0.7
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Cinq fois le même catalogue. Cette semaine.",
+      "shot": "piles",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Sinon, tu ne connais pas mes prix !",
+      "pose": "indigne",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Range-les une fois pour toutes, dans un projet.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : dans Claude, Projets, nouveau projet. Ajoute ton catalogue, tes tarifs, tes conditions.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "CRÉE UN PROJET"
+      },
+      "card": {
+        "title": "TON CATALOGUE, UNE FOIS",
+        "add": {
+          "label": "Projets",
+          "text": "Nouveau projet → ajoute tes fichiers"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : écris les instructions du projet. Chaque conversation du projet s'en sert.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "LES INSTRUCTIONS"
+      },
+      "card": {
+        "add": {
+          "label": "Instructions",
+          "text": "qui tu es, ton ton, tes règles"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Plus rien à recoller ! Je fais un projet par client !",
+      "pose": "victoire",
+      "shot": "resolu",
+      "decor": "projet",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "TOUT EST DANS LE PROJET"
+      }
+    },
+    {
+      "id": "p08",
+      "speaker": "claude",
+      "text": "En version gratuite, c'est cinq projets. Tu as combien de clients ?",
+      "shot": "claude",
+      "mood": "blase"
+    },
+    {
+      "id": "p09",
+      "speaker": "leo",
+      "text": "Trois cents.",
+      "pose": "fige",
+      "shot": "leo_close",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Nouveau projet",
+        "Tes fichiers",
+        "Les instructions"
+      ]
+    }
+  ]
+}
