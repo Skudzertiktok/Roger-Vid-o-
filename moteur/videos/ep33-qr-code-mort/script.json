@@ -1,0 +1,213 @@
+{
+  "title": "Ton QR code menu ne marche plus : le QR statique",
+  "theme": "Panne",
+  "format": "Humour",
+  "hook": {
+    "kicker": "ÉPISODE 33",
+    "title": "Ton QR code\nest *mort*",
+    "sub": "Et toute la file attend le menu",
+    "until": "menu"
+  },
+  "set": "foodtruck",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": false,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 33",
+    "title": "Un QR code qui ne meurt pas",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Margherita, quatre fromages, calzone… Je lis le menu à toute la file !",
+      "pose": "megaphone",
+      "shot": "ouverture",
+      "effet": "micro",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "QR CODE MORT"
+      },
+      "sfx": {
+        "name": "larsen",
+        "at": "debut",
+        "dt": -0.1,
+        "vol": 0.6
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Ton QR code ne marche plus ?",
+      "shot": "qr",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Il marchait la semaine dernière ! Et le site était gratuit !",
+      "pose": "indigne",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Gratuit pendant l'essai. Ton QR passait par leur site. L'essai est fini : plus de menu.",
+      "tts": "Gratuit pendant l'essai. Ton Q R passait par leur site. L'essai est fini : plus de menu.",
+      "shot": "two",
+      "mood": "blase",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Fais un QR code statique, qui mène droit à une page de ton site.",
+      "tts": "Fais un Q R code statique, qui mène droit à une page de ton site.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "UN QR CODE À TOI"
+      },
+      "card": {
+        "title": "LE QR CODE DU MENU",
+        "add": {
+          "label": "QR statique",
+          "text": "→ tonsite.fr/menu",
+          "mono": true
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Et avant d'imprimer, scanne-le avec deux téléphones.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "LE TESTER"
+      },
+      "card": {
+        "add": {
+          "label": "Avant d'imprimer",
+          "text": "scanner avec 2 téléphones"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Ça marche ! Ils commandent tout seuls !",
+      "pose": "victoire",
+      "shot": "qr",
+      "decor": "ok",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "LE MENU EST LÀ"
+      }
+    },
+    {
+      "id": "p08",
+      "speaker": "claude",
+      "text": "Tu peux poser le mégaphone.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.35
+    },
+    {
+      "id": "p09",
+      "speaker": "leo",
+      "text": "Pardon.",
+      "pose": "pardon",
+      "shot": "leo_close",
+      "effet": "micro",
+      "pauseAfter": 0.8,
+      "sfx": [
+        {
+          "name": "larsen",
+          "at": "debut",
+          "dt": -0.05,
+          "vol": 0.5
+        },
+        {
+          "name": "badoumtss",
+          "at": "fin",
+          "dt": 0.25,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "QR statique",
+        "Ta page menu",
+        "Tester avant d'imprimer"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,9 @@ Règles de la routine quotidienne. Le propriétaire du compte les a validées ; 
 - Public : commerçants, artisans, indépendants et petites boutiques en ligne, en France. Vocabulaire simple, pas de
   jargon sans explication.
 - Chaque vidéo : plus de 61 s (Creator Rewards), 62 à 75 s idéalement, un seul problème, une fin qui fait sourire.
+- Le but de chaque épisode, d'après le propriétaire (20 déc. 2026) : la rétention, que ceux qui regardent restent
+  jusqu'au bout. Une image forte dès la première seconde, quelque chose qui change à l'écran toutes les 2 à 3 s, une
+  chute visuelle, une fin courte.
 
 ## 2. Calendrier et quotas
 
@@ -78,11 +81,10 @@ modèles (ep20 à ep24).
 Chaque épisode a son image forte : un lieu et un gag visuel qui résument le problème (les portes en briques de la
 404, Léo pompier qui arrose son ordinateur, les robots qui mangent les pages…).
 
-- De préférence, crée un décor neuf : `moteur/scene/decors/<nom>.js`, sur le modèle d'un décor récent (couloir,
-  atelier, jouets) et avec les pièces de `_outils.js` ; une pièce, quelques objets, un à trois états (`decor`) pour le
-  gag. Commentaire d'en-tête : lieu, épisode, états.
-- Sinon, reprends un décor existant dont le lieu va avec l'histoire, sans ses états propres à l'ancien épisode, et
-  pas plus d'une fois tous les 7 jours (vois la colonne Épisode du journal et le champ `set`).
+- Crée un décor neuf pour chaque épisode : `moteur/scene/decors/<nom>.js`, sur le modèle d'un décor récent
+  (chocolaterie, cafe, foodtruck) et avec les pièces de `_outils.js` ; une pièce, quelques objets, un à trois états
+  (`decor`) pour le gag. Commentaire d'en-tête : lieu, épisode, états. Le propriétaire ne veut pas d'un ancien décor
+  ressorti, même inutilisé depuis 7 jours (20 déc. 2026).
 - Contrôle toujours des images avant le rendu complet (`--preview`, `--cadrage`) : Léo et Claude entiers et
   reconnaissables, rien d'important sous le titre en haut ni sous les boutons TikTok à droite et en bas.
 
