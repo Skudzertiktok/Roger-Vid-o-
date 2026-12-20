@@ -1,0 +1,193 @@
+{
+  "title": "Tu réexpliques ton devis à chaque fois : une skill Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 36",
+    "title": "Ton devis,\n*réexpliqué à chaque fois*",
+    "sub": "Logo, TVA, acompte… encore",
+    "until": "tout"
+  },
+  "set": "postits",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 36",
+    "title": "Une skill pour tes devis",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Chaque devis, je te réexplique tout : logo, TVA, acompte…",
+      "tts": "Chaque devis, je te réexplique tout : logo, T.V.A., acompte…",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUT RÉEXPLIQUER"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Quarante-trois post-it. Toujours les mêmes.",
+      "shot": "postits",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Sinon, tu oublies mes règles !",
+      "pose": "shrug",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Mets-les dans une skill : une fiche que j'applique toute seule.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : demande-moi « crée une skill pour mes devis », avec ton modèle et tes règles.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "CRÉE LA SKILL"
+      },
+      "card": {
+        "title": "TON DEVIS, TOUJOURS PAREIL",
+        "add": {
+          "label": "Demande",
+          "text": "« Crée une skill pour mes devis »"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : ajoute-la à tes skills. Dès que tu demandes un devis, je l'applique.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "AJOUTE-LA"
+      },
+      "card": {
+        "add": {
+          "label": "Tes skills",
+          "text": "l'ajouter une fois, c'est tout"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Le mur est vide !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "skill",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "UNE SKILL, ZÉRO POST-IT"
+      },
+      "pauseAfter": 0.6
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Sauf celui-là : « Appeler maman ».",
+      "pose": "think",
+      "shot": "maman"
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Celui-là, aucune skill ne le fera pour toi.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Crée la skill",
+        "Ajoute-la"
+      ]
+    }
+  ]
+}
