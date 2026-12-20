@@ -51,6 +51,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-21 | 18:00 | ep32-wifi-invite | Les clients sur le même WiFi que la caisse : WiFi invité de la box, nouveau mot de passe pour le réseau principal (format 30 s, décor neuf « cafe ») | 6b285ef11ade8fa540cd3ff0 | 31 s |
 | 2026-12-21 | 22:00 | ep33-qr-code-mort | QR code du menu désactivé (essai gratuit fini) : QR code statique vers une page de son site, tester avec deux téléphones (format 30 s, décor neuf « foodtruck ») | 6b2860d0f2c012c1b78a8893 | 28 s |
 | 2026-12-22 | 12:30 | ep34-limite-claude | « Limite atteinte » après une heure : une conversation par sujet, un résumé en cinq lignes au lieu de tout recoller (astuce Claude, 30 s, décor neuf « rouleau ») | 6b2866de1ade8fa540d01f13 | 28 s |
+| 2026-12-22 | 18:30 | ep35-projet-claude | Le catalogue recollé à chaque conversation : un projet Claude avec ses fichiers et ses instructions (astuce Claude, 30 s, décor neuf « archives ») | 6b286874544619e16047ec4e | 31 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
