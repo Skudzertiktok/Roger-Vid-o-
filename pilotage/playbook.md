@@ -6,10 +6,12 @@ Règles de la routine quotidienne. Le propriétaire du compte les a validées ; 
 
 - Série « L'IA au travail » : Léo, jeune entrepreneur (pull violet), panique devant un vrai problème de site web ou de
   petite entreprise ; Claude, robot orange, calme, pince-sans-rire et bienveillant, lui fait régler le problème en
-  trois gestes. Humour d'abord, astuce vraie et utile ensuite.
+  deux ou trois gestes. Humour d'abord, astuce vraie et utile ensuite.
 - Public : commerçants, artisans, indépendants et petites boutiques en ligne, en France. Vocabulaire simple, pas de
   jargon sans explication.
-- Chaque vidéo : plus de 61 s (Creator Rewards), 62 à 75 s idéalement, un seul problème, une fin qui fait sourire.
+- Chaque vidéo : environ 30 s (28 à 32 s), un seul problème, une fin qui fait sourire. Format choisi par le
+  propriétaire le 21 déc. 2026 (« Garder 30 s »), pour la rétention. Les vidéos de moins de 60 s ne comptent pas pour
+  Creator Rewards.
 - Le but de chaque épisode, d'après le propriétaire (20 déc. 2026) : la rétention, que ceux qui regardent restent
   jusqu'au bout. Une image forte dès la première seconde, quelque chose qui change à l'écran toutes les 2 à 3 s, une
   chute visuelle, une fin courte.
@@ -30,7 +32,7 @@ Règles de la routine quotidienne. Le propriétaire du compte les a validées ; 
 
 1. D'abord le stock du journal (épisodes déjà écrits), dans l'ordre.
 2. Ensuite un sujet neuf : un problème que vit vraiment un petit commerce (site, Google, mails, paiement, sécurité,
-   réseaux, devis, factures, clients), avec une solution vérifiable en trois gestes. Jamais un sujet du journal, ni
+   réseaux, devis, factures, clients), avec une solution vérifiable en deux ou trois gestes. Jamais un sujet du journal, ni
    un sujet trop proche (même cause, même remède).
 3. Alterne les thèmes d'un créneau à l'autre : Panne, Sécurité, Être trouvé, Vendre, et de temps en temps une astuce
    Claude (Claude Code, Claude dans Chrome, projets, artefacts…). Une vidéo sur trois au moins en format Humour.
@@ -55,20 +57,20 @@ Nouveau dossier `moteur/videos/epNN-slug/` (NN = numéro suivant, voir le journa
 `script.json` et `ecran.html`. Lis d'abord `moteur/README.md` (tous les champs), puis deux épisodes récents comme
 modèles (ep20 à ep24).
 
-- Structure : (1) accroche dans les 2 premières secondes, `hook` avec le problème en gros et `shot: "leo_hook"` sur la
-  première réplique de Léo, qui panique ; (2) bandeau « LE PROBLÈME », un gag visuel qui montre le problème ;
-  (3) Claude explique la cause en une phrase ; (4) trois gestes, bandeaux « 1/3 », « 2/3 », « 3/3 », chacun avec sa
-  ligne sur la carte (`card`) et, si utile, l'écran du problème (`site`) ; (5) « RÉSOLU » ; (6) une chute drôle ;
-  (7) la dernière réplique de Claude : « Abonne-toi pour d'autres astuces, et commente “PROMPT” pour recevoir les
-  consignes à copier-coller dans ton chat avec Claude. » avec le bandeau « COMMENTE / “PROMPT” », et toujours ce
-  `tts` : « Abonne-toi pour d'autres astuces, et commente : “prompt”, pour recevoir les consignes à copier-coller dans
-  ton chat avec Claude. » (sans la pause après « commente », la voix de Claude dit « commande »).
-  Vers le tiers de la vidéo, un bandeau `{ "kicker": "COMMENTE “PROMPT”", "title": "LE GUIDE COMPLET" }`.
-- 15 à 23 répliques courtes (une idée chacune, 12 mots au plus pour Léo). Léo : vif, familier, inquiet puis ravi.
-  Claude : posé, précis, une pointe d'humour sec (`mood: "blase"`). Tutoiement. Français correct, ponctuation qui
-  donne le rythme.
+- Structure (modèle : ep31 à ep33) : (1) accroche dès la première image, `hook` avec le problème en gros et le plan
+  d'ouverture du décor sur la première réplique de Léo, qui panique au milieu du gag ; (2) bandeau « LE PROBLÈME » ;
+  (3) Claude explique la cause en une phrase, avec le bandeau `{ "kicker": "COMMENTE “PROMPT”", "title": "LE GUIDE
+  COMPLET" }` ; (4) deux gestes, bandeaux « 1/2 » et « 2/2 », chacun avec sa ligne sur la carte (`card`) ou l'écran
+  du problème (`site`, jamais les deux en même temps) ; (5) « RÉSOLU », avec un changement visible du décor ; (6) une
+  chute drôle et visuelle ; (7) la dernière réplique de Claude : « Commente “PROMPT” et je t'envoie le guide. » avec
+  le bandeau « COMMENTE / “PROMPT” », et toujours ce `tts` : « Commente : “prompt”, et je t'envoie le guide. » (sans
+  la pause après « commente », la voix de Claude dit « commande »).
+- 9 à 11 répliques courtes, 85 à 100 mots en tout (une idée chacune, 12 mots au plus pour Léo). Un plan qui change
+  toutes les 2 à 3 s. Léo : vif, familier, inquiet puis ravi. Claude : posé, précis, une pointe d'humour sec
+  (`mood: "blase"`). Tutoiement. Français correct, ponctuation qui donne le rythme.
 - `hook.kicker` = « ÉPISODE NN » ; `outro` = `{ "kicker": "L'IA AU TRAVAIL · ÉPISODE NN", "title": "…", "next": "" }` ;
-  `minDuration` 61,5 ; `gap` 0,2 ; `musique` "comique" ; `theme` et `format` (Humour ou Technique) renseignés.
+  `minDuration` 25 ; `gap` 0,2 ; `musique` "comique" ; `theme` et `format` (Humour ou Technique) renseignés. Si la
+  voix dépasse 32 s, raccourcis une réplique et refais seulement celle-là.
 - Voix locale (gratuite) : les balises d'émotion entre crochets ne sont pas lues, l'intonation vient de la ponctuation.
   Mets un champ `tts` seulement pour écrire les nombres en lettres ou une prononciation difficile (« I.A. »), pas pour
   jouer une émotion. Garde le champ `voices` tel qu'il est dans les épisodes récents (il ne sert plus avec la voix
@@ -105,7 +107,7 @@ un fichier téléchargé).
   <accroche courte, le problème vu par le client> <emoji>
   Commente PROMPT, je t'envoie le guide complet.
 
-  <deux ou trois phrases : la cause, puis les trois gestes>. Abonne-toi pour la prochaine astuce Claude.
+  <deux ou trois phrases : la cause, puis les gestes>. Abonne-toi pour la prochaine astuce Claude.
 
   <question simple qui appelle les commentaires>
 
@@ -118,7 +120,7 @@ un fichier téléchargé).
 
 Ceux qui commentent PROMPT reçoivent du propriétaire le guide de l'épisode : écris-le dans
 `pilotage/guides/<epNN-slug>.md` avant de programmer la vidéo. Contenu : le problème en deux phrases ; les trois
-gestes détaillés pas à pas (menus, réglages exacts) ; un prompt prêt à copier-coller dans Claude, qui fait faire le
+gestes (deux ou trois) détaillés pas à pas (menus, réglages exacts) ; un prompt prêt à copier-coller dans Claude, qui fait faire le
 travail ou guide l'utilisateur, avec ce qu'il doit remplacer entre crochets ; les précautions ; les sources (liens).
 Moins de 400 mots, tutoiement.
 
