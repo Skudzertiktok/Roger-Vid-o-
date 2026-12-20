@@ -1,0 +1,213 @@
+{
+  "title": "Le WiFi de tes clients voit ta caisse : le réseau invité",
+  "theme": "Sécurité",
+  "format": "Humour",
+  "hook": {
+    "kicker": "ÉPISODE 32",
+    "title": "Un client imprime\nsur *ta caisse*",
+    "sub": "Depuis une heure, sans s'arrêter",
+    "until": "seule"
+  },
+  "set": "cafe",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 32",
+    "title": "Un WiFi à part pour les clients",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Ma caisse imprime des tickets toute seule !",
+      "pose": "stress",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "LA CAISSE S'EMBALLE"
+      },
+      "sfx": {
+        "name": "store",
+        "at": "debut",
+        "dt": 0,
+        "vol": 0.7
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "« Coucou Léo. » Signé : table 4.",
+      "tts": "« Coucou Léo. » Signé : table quatre.",
+      "shot": "ticket",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "claude",
+      "text": "Il est sur ton WiFi. Le même que ta caisse.",
+      "shot": "table",
+      "mood": "blase"
+    },
+    {
+      "id": "p04",
+      "speaker": "leo",
+      "text": "Je lui ai donné le mot de passe… pour un croissant !",
+      "pose": "desespoir",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Sur le même WiFi, un client voit tes appareils : caisse, imprimante, caméras.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "chips": [
+        "Caisse",
+        "Imprimante",
+        "Caméras"
+      ]
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Dans ta box, active le WiFi invité. C'est celui-là que tu donnes.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "WIFI INVITÉ"
+      },
+      "card": {
+        "title": "LE WIFI DES CLIENTS",
+        "add": {
+          "label": "Ta box",
+          "text": "activer le WiFi invité"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "claude",
+      "text": "Et change le mot de passe du réseau principal : il le connaît déjà.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "NOUVEAU MOT DE PASSE"
+      },
+      "card": {
+        "add": {
+          "label": "Réseau principal",
+          "text": "nouveau mot de passe"
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Plus rien ! Ma caisse est tranquille !",
+      "pose": "victoire",
+      "shot": "leo",
+      "decor": "invite",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "CAISSE À L'ABRI"
+      },
+      "reaction": "ardoise",
+      "pauseAfter": 0.5
+    },
+    {
+      "id": "p09",
+      "speaker": "leo",
+      "text": "Attends, un dernier ticket : « Ton croissant est trop cuit. »",
+      "pose": "lit",
+      "shot": "leo_close",
+      "decor": "ticket"
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Il n'a pas tort.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p11",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "WiFi invité",
+        "Nouveau mot de passe"
+      ]
+    }
+  ]
+}
