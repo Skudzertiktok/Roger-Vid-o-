@@ -1,0 +1,216 @@
+{
+  "title": "Fermé le 25, mais Google dit ouvert : les horaires des fêtes",
+  "theme": "Être trouvé",
+  "format": "Humour",
+  "hook": {
+    "kicker": "ÉPISODE 31",
+    "title": "Fermé le 25…\n*Google dit ouvert*",
+    "sub": "Ils sont tous devant ta porte",
+    "until": "là"
+  },
+  "set": "chocolaterie",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 31",
+    "title": "Des fêtes à l'heure sur Google",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Six heures du matin, le 25 décembre… et ils sont tous là !",
+      "tts": "Six heures du matin, le vingt-cinq décembre… et ils sont tous là !",
+      "pose": "pyjama",
+      "shot": "leo_hook",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "OUVERT LE 25 ?"
+      },
+      "sfx": {
+        "name": "cogne",
+        "at": "debut",
+        "dt": 0,
+        "vol": 0.9
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Google leur dit que tu es ouvert.",
+      "shot": "vitre",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Mais j'ai mis FERMÉ sur la porte !",
+      "pose": "indigne",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Ils regardent Google, pas ta porte.",
+      "shot": "two",
+      "mood": "blase",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Sur ta fiche Google : Modifier, Horaires, puis Horaires exceptionnels.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "HORAIRES EXCEPTIONNELS"
+      },
+      "card": {
+        "title": "LES HORAIRES DES FÊTES",
+        "add": {
+          "label": "Fiche Google",
+          "text": "Modifier → Horaires →\nHoraires exceptionnels"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Ajoute le 24, le 25, le 31 et le 1er janvier. Même si tu ouvres.",
+      "tts": "Ajoute le vingt-quatre, le vingt-cinq, le trente-et-un, et le premier janvier. Même si tu ouvres.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "CHAQUE JOUR DE FÊTE"
+      },
+      "site": {
+        "show": "avant",
+        "steps": [
+          "24",
+          "25",
+          "31",
+          "janvier"
+        ]
+      },
+      "card": {
+        "off": true
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Fermé le 25 : ils rentrent tous chez eux !",
+      "tts": "Fermé le vingt-cinq : ils rentrent tous chez eux !",
+      "pose": "victoire",
+      "shot": "partis",
+      "decor": "partis",
+      "emph": true,
+      "site": "off",
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "FERMÉ SUR GOOGLE"
+      }
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Attends… Il en reste une. Avec une dinde.",
+      "pose": "tourne",
+      "shot": "mere",
+      "decor": "mere",
+      "sfx": {
+        "name": "cogne",
+        "at": "une",
+        "dt": 0,
+        "vol": 0.7
+      }
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "C'est ta mère. Le repas de Noël, c'est chez toi.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Fiche Google",
+        "Horaires exceptionnels",
+        "Jours de fête"
+      ]
+    }
+  ]
+}
