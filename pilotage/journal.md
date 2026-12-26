@@ -54,6 +54,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-22 | 18:30 | ep35-projet-claude | Le catalogue recollé à chaque conversation : un projet Claude avec ses fichiers et ses instructions (astuce Claude, 30 s, décor neuf « archives ») | 6b286874544619e16047ec4e | 31 s |
 | 2026-12-22 | 22:00 | ep36-skill-devis | Le devis réexpliqué à chaque fois : une skill Claude créée en conversation, ajoutée aux skills (astuce Claude, 30 s, décor neuf « postits ») | 6b2869db0a2e7b2b42a709bd | 29 s |
 | 2026-12-26 | 22:00 | ep37-tickets-photo | Tickets de caisse recopiés à la main : les envoyer en photo à Claude, demander un tableau date / magasin / montant, vérifier le total (astuce Claude, 30 s, décor neuf « tickets ») | 6b300ea6b240e18b8711f80b | 31 s |
+| 2026-12-27 | 12:30 | ep38-preferences-claude | Se représenter à Claude à chaque conversation : écrire une fois ses préférences (métier, tutoiement, réponses courtes) dans les réglages (astuce Claude, 30 s, décor neuf « fleuriste ») | 6b3010e9eecc05c0d3a22eb5 | 28 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
