@@ -57,6 +57,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-27 | 12:30 | ep38-preferences-claude | Se représenter à Claude à chaque conversation : écrire une fois ses préférences (métier, tutoiement, réponses courtes) dans les réglages (astuce Claude, 30 s, décor neuf « fleuriste ») | 6b3010e9eecc05c0d3a22eb5 | 28 s |
 | 2026-12-27 | 18:30 | ep39-modifier-question | Quinze « non, pas comme ça » à Claude : modifier sa première question (le crayon) au lieu de répondre, sans les essais ratés dans la conversation (astuce Claude, 30 s, décor neuf « boules ») | 6b30113de8f6f9c9e76d8e29 | 30 s |
 | 2026-12-27 | 22:00 | ep40-calculette-prix | Prix de vente calculés à la main : demander à Claude une calculette (artifact) prix d'achat, marge, TVA, puis taper ses chiffres (astuce Claude, 30 s, décor neuf « boulier ») | 6b30143d08ffecf39e990baf | 28 s |
+| 2026-12-28 | 12:30 | ep41-contrat-pdf | Contrat de 40 pages signé sans lire : envoyer le PDF à Claude, demander « ce qui m'engage : durée, résiliation, pénalités », vérifier les pages (astuce Claude, 30 s, décor neuf « contrat ») | 6b30319b6a8dfd2bf76642a3 | 29 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
