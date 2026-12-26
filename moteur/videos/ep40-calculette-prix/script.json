@@ -1,0 +1,197 @@
+{
+  "title": "Tu calcules tes prix à la main : demande une calculette à Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 40",
+    "title": "Tes prix,\n*calculés au boulier*",
+    "sub": "Achat, marge, TVA… une heure par prix",
+    "until": "boulier"
+  },
+  "set": "boulier",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 40",
+    "title": "Ta calculette de prix",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Prix d'achat, plus ma marge, plus la TVA… Je calcule au boulier !",
+      "tts": "Prix d'achat, plus ma marge, plus la T.V.A.… Je calcule au boulier !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUT À LA MAIN"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Une heure pour un seul prix.",
+      "shot": "boulier",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Et j'ai cent produits !",
+      "tts": "Et j'ai cent produits !",
+      "pose": "desespoir",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Demande-moi une calculette faite pour toi. Je la fabrique dans la conversation.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : demande « crée-moi une calculette : prix d'achat, marge, TVA ».",
+      "tts": "Un : demande, crée-moi une calculette : prix d'achat, marge, T.V.A.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "DEMANDE-LA"
+      },
+      "card": {
+        "title": "TA CALCULETTE DE PRIX",
+        "add": {
+          "label": "Demande",
+          "text": "« Crée une calculette : achat, marge, TVA »"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : tu tapes tes chiffres, elle te donne le prix de vente. Tout de suite.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "TAPE TES CHIFFRES"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "tu tapes, elle calcule le prix de vente"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Cent prix en dix minutes !",
+      "tts": "Cent prix en dix minutes !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "calculette",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "CENT PRIX, DIX MINUTES"
+      },
+      "reaction": "calculette",
+      "pauseAfter": 0.6
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Et le boulier, j'en fais quoi ?",
+      "pose": "think",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Vends-le. Je te calcule le prix.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Demande-la",
+        "Tape tes chiffres"
+      ]
+    }
+  ]
+}
