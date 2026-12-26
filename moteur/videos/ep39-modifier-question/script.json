@@ -1,0 +1,197 @@
+{
+  "title": "Quinze « non, pas comme ça » à Claude : modifie ta question",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 39",
+    "title": "Quinze fois\n*« non, pas comme ça »*",
+    "sub": "Et Claude relit tout",
+    "until": "messages"
+  },
+  "set": "boules",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 39",
+    "title": "Modifie ta question",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "« Non, pas comme ça. » « Plus court. » « Non ! » Ça fait quinze messages !",
+      "tts": "Non, pas comme ça. Plus court. Non ! Ça fait quinze messages !",
+      "pose": "lance",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "QUINZE FOIS NON"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Et je relis tes quinze « non » à chaque réponse.",
+      "tts": "Et je relis tes quinze non, à chaque réponse.",
+      "shot": "boules",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Je ne sais même plus ce que je voulais !",
+      "pose": "desespoir",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Au lieu de répondre « non », modifie ta première question.",
+      "tts": "Au lieu de répondre non, modifie ta première question.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : sur ta question, clique sur le crayon, et ajoute ce qui manquait.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "LE CRAYON"
+      },
+      "card": {
+        "title": "MODIFIER, PAS RÉPÉTER",
+        "add": {
+          "label": "Ta question",
+          "text": "le crayon → ajoute ce qui manquait"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : je réponds à nouveau. Tes essais ratés ne sont plus dans la conversation.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "C'EST REPARTI"
+      },
+      "card": {
+        "add": {
+          "label": "Résultat",
+          "text": "une nouvelle réponse, sans les ratés"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Une seule question… et la bonne réponse !",
+      "pose": "crayon",
+      "shot": "ouverture",
+      "decor": "propre",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "UNE QUESTION, LA BONNE"
+      },
+      "pauseAfter": 0.4
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Oups… Réflexe.",
+      "pose": "lance",
+      "shot": "two",
+      "decor": "reflexe",
+      "pauseAfter": 0.3
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Le crayon, Léo. Pas la poubelle.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Le crayon",
+        "Ce qui manquait"
+      ]
+    }
+  ]
+}
