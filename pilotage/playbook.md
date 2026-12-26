@@ -1,9 +1,9 @@
 # Playbook — version du 20 déc. 2026 (semaine du 21 au 27 déc.)
 Mis à jour par l'analyse hebdo du 20 déc. (voir pilotage/rapports/2026-12-20.md). Les décisions du propriétaire des 14 et 17 déc. (voix E, variété des thèmes, voix plus humaine) restent dans les règles fixes. Modifié le 20 déc. au soir par le propriétaire : plus de Chantiers, test des vidéos de 30 s (règles fixes).
 ## Règles fixes (seul le propriétaire peut les changer)
-- 3 vidéos par jour, 7 j/7, à 12 h, 18 h et 22 h (Paris) ; isAiGenerated. Durées : voir « Test des vidéos courtes ».
+- 3 vidéos par jour, 7 j/7, à 12 h, 18 h et 22 h (Paris) ; isAiGenerated. Durées : voir « Vidéos courtes ».
 - 100 % « Roger explique » : Roger donne des conseils. Plus aucun « Chantier avant → après » (décision du propriétaire du 20 déc. 2026, qui remplace le ratio 75 / 25).
-- Test des vidéos courtes (décision du propriétaire du 20 déc. 2026, semaine du 21 au 27 déc.) : à 12 h et à 22 h, vidéo de 25 à 35 s (voix de 23 à 33 s, environ 70 à 100 mots), un seul conseil ; à 18 h, vidéo de 61 à 64 s comme avant, en 3 étapes. L'analyse du 27 déc. compare les deux formats (taux de visionnage, vues, likes, commentaires). Ces décisions remplacent les consignes contraires de la routine de production (ratio 75 / 25, « plus d'une minute », « durée > 60 s »).
+- Vidéos courtes (décision du propriétaire du 26 déc. 2026 : « fais aussi les vidéos de Roger plus courtes », qui met fin au test du 21 au 27 déc.) : à partir du 27 déc., les 3 vidéos du jour (12 h, 18 h et 22 h) font 25 à 35 s (voix de 23 à 33 s, environ 70 à 100 mots), un seul conseil, structure « format court ». Plus de format long à 18 h. Le but est la rétention : que les gens regardent jusqu'au bout. L'analyse du 27 déc. compare encore la semaine du test (vidéos courtes contre vidéos de 61 à 64 s), mais ne remet pas de format long sans l'accord du propriétaire. Ces décisions remplacent les consignes contraires de la routine de production (ratio 75 / 25, « plus d'une minute », « durée > 60 s »).
 - Test Blender (décision du propriétaire du 20 déc. 2026) : la vidéo du lundi 21 déc. à 18 h (« porte qui frotte », 28 s) est faite avec Blender (Roger animé, éclairage et matières plus riches) et déjà programmée : ne rien programmer à ce créneau. Ce jour-là, 12 h et 22 h restent des vidéos courtes (25 à 35 s), et il n'y a pas de format long. L'analyse du 27 déc. compare son taux de visionnage, ses likes et ses commentaires avec les autres vidéos de 30 s de la semaine, pour décider si la production passe à Blender.
 - Voix « Roger » : voix E, choisie par le propriétaire le 14 déc. 2026 (remplace la voix D) : Qwen3-TTS 1.7B Base cloné depuis voix/roger_ref.wav de la branche claude/voix, outil voix/roger_tts.py ; voix/README.md fait foi pour la commande et les réglages. ElevenLabs n'est plus utilisé. Régénérer une phrase est gratuit.
 - Variété des thèmes (décision du propriétaire du 17 déc. 2026) : le compte n'est pas un compte « hiver ». Chaque jour, au plus 1 vidéo sur 3 parle de froid, de chauffage, de gel, de neige, de glace ou de Noël ; les autres traitent de sujets de maison grand public, valables toute l'année (voir « Sujets »). Jamais deux vidéos de suite sur la même pièce ou le même grand thème. Chantiers : au plus 1 résultat « hiver » (spa, sauna, refuge, chalet de neige, Noël) sur les 5 de la semaine ; varier les lieux comme les résultats.
@@ -23,12 +23,12 @@ Arrêtés le 20 déc. 2026 (décision du propriétaire) : les 21 créneaux de la
 - « Erreur ! » au plus **1 fois par jour**. Alterner avec : « le geste que personne ne connaît », « avec un truc que t'as déjà dans ta cuisine », « en 5 minutes, sans rien acheter », « le bouton que t'as jamais touché ».
 - Première phrase de Roger : 2,5 s maximum (8 mots environ). Le gros texte à l'écran reprend le geste ou l'erreur en 3-5 mots.
 - **À éviter** : chiffre d'argent en accroche (« ça te coûte 100 € par an » : 9 %) — le chiffre peut venir après 10 s comme preuve ; « erreur » qui sonne comme une leçon de bonne conduite (rincer les assiettes, régler le frigo : 11-12 %) ; peur, santé, incendie, intoxication. Un sujet de sécurité est retourné en astuce ou en geste surprenant.
-### Structure du format long (18 h, 61 à 64 s)
+### Structure du format long (61 à 64 s) — plus utilisé depuis le 27 déc. 2026 (règle fixe « Vidéos courtes »)
 - Entre 3 et 5 s : **boucle ouverte** — Roger annonce la pépite de la fin (« et la 3e, presque personne ne la connaît »).
 - Étapes numérotées à l'écran (1/3, 2/3, 3/3) ; la meilleure astuce en dernier.
 - **Question vers 25-30 s, personnelle et sans effort** : « T'as déjà fait ça ? Écris juste oui ou non », « Toi, c'est 1 ou 2 ? ». Gros texte à l'écran pendant 3 s. Redite à la fin, où Roger donne son propre choix (« Moi je dis 2, et toi ? »), et reprise en première ligne de la légende.
 - Phrases courtes, tutoiement, ton complice de Roger (voir la règle fixe « Voix plus humaine »).
-### Structure du format court (12 h et 22 h, 25 à 35 s)
+### Structure du format court (12 h, 18 h et 22 h, 25 à 35 s)
 - 0 à 2,5 s : le geste en action et l'accroche (mêmes règles d'accroche que plus haut).
 - Un seul conseil, dit simplement : le geste, pourquoi ça marche, puis la preuve visible (avant / après) vers 12 à 18 s.
 - Pas d'étapes 1/3, ni de « et le 3e, presque personne ne le connaît ».
@@ -40,7 +40,7 @@ Arrêtés le 20 déc. 2026 (décision du propriétaire) : les 21 créneaux de la
 - Après 10 s : toutes les 3 à 5 s.
 - Un « moment preuve » visible vers 15-20 s (avant / après, chiffre qui bouge, eau qui coule, manette qui saute).
 ### Durée cible
-- 18 h : vidéo 61 à 64 s, voix 58 à 63 s (environ 180 à 190 mots). 12 h et 22 h (test du 21 au 27 déc.) : vidéo 25 à 35 s, voix 23 à 33 s (environ 70 à 100 mots). Pas de remplissage : si le sujet est court, ajouter une preuve, pas des pauses.
+- 12 h, 18 h et 22 h (depuis le 27 déc. 2026) : vidéo 25 à 35 s, voix 23 à 33 s (environ 70 à 100 mots). Pas de remplissage : si le sujet est court, ajouter une preuve, pas des pauses.
 ### Chantiers (format B)
 - Arrêtés depuis le 20 déc. 2026 (règle fixe). Le moteur des Chantiers reste dans le dépôt.
 ### Sujets
@@ -67,5 +67,5 @@ Réglages de `voix/roger_tts.py` (installation `bash voix/installer.sh`) :
 - Silences entre phrases : 0,30 s après « . », 0,42 s après « ? », 0,40 s après « ! » et « : », 0,38 s après « … », 0,34 s après « ; » ; 0,15 s après le dernier mot. Dans les 10 premières secondes, silences après « . » et « ! » ramenés à 0,20 s (le début doit être nerveux).
 - Énergie : la première phrase et la question de 25-30 s doivent sonner comme une vraie réaction (« Attends, quoi ? », « Et là… ») ; si une prise sort plate ou monocorde, la régénérer (gratuit) plutôt que la garder.
 - Sortie : WAV mono 48 kHz + words.json au format Scribe (mots du script, temps de Whisper).
-- Durée cible de la voix : 58 à 63 s à 18 h (environ 180 à 190 mots) ; 23 à 33 s à 12 h et 22 h (environ 70 à 100 mots). Roger lit environ 3,1 mots/s pauses comprises. Hors cible : réécrire le script et relancer (gratuit).
+- Durée cible de la voix : 23 à 33 s pour les 3 créneaux (environ 70 à 100 mots), depuis le 27 déc. 2026. Roger lit environ 3,1 mots/s pauses comprises. Hors cible : réécrire le script et relancer (gratuit).
 - Première phrase : si la prise dure plus de 2,5 s, la raccourcir et la régénérer.
