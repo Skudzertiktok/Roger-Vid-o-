@@ -1,0 +1,196 @@
+{
+  "title": "Un contrat de 40 pages : demande à Claude ce qui t'engage",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 41",
+    "title": "40 pages,\n*signées sans lire*",
+    "sub": "Préavis, pénalités… caché page 38",
+    "until": "contrat"
+  },
+  "set": "contrat",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 41",
+    "title": "Ton contrat relu",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Quarante pages de contrat… Je signe sans lire, tant pis !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "SIGNER SANS LIRE"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Page 38 : six mois de préavis.",
+      "tts": "Page trente-huit : six mois de préavis.",
+      "shot": "pile",
+      "mood": "blase",
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Six mois ?! J'ai rien vu !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Donne-moi le PDF. Je lis les quarante pages pour toi.",
+      "tts": "Donne-moi le P.D.F. Je lis les quarante pages pour toi.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : le bouton plus, et tu ajoutes le fichier du contrat.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "ENVOIE LE PDF"
+      },
+      "card": {
+        "title": "TON CONTRAT RELU",
+        "add": {
+          "label": "Geste 1",
+          "text": "+  →  ajoute le PDF du contrat"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : demande « liste ce qui m'engage : durée, résiliation, pénalités ».",
+      "tts": "Deux : demande, liste ce qui m'engage : durée, résiliation, pénalités.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "DEMANDE LES PIÈGES"
+      },
+      "card": {
+        "add": {
+          "label": "Demande",
+          "text": "« Liste ce qui m'engage : durée, résiliation, pénalités »"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Trois pièges trouvés en une minute !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "pieges",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "TROIS PIÈGES TROUVÉS"
+      },
+      "reaction": "pieges",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et tu peux signer à ma place ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Non. Mais maintenant, tu sais ce que tu signes.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Envoie le PDF",
+        "Demande les pièges"
+      ],
+      "id": "p10"
+    }
+  ]
+}
