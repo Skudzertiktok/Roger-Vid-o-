@@ -1,0 +1,195 @@
+{
+  "title": "Tes tickets de caisse recopiés à la main : une photo, et Claude fait le tableau",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 37",
+    "title": "200 tickets\n*recopiés à la main*",
+    "sub": "Ta compta est dans une boîte",
+    "until": "main"
+  },
+  "set": "tickets",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 37",
+    "title": "Tes tickets en tableau",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Deux cents tickets de caisse… et je recopie tout à la main !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUT RECOPIER"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Ta compta est dans une boîte à chaussures.",
+      "shot": "boite",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Elle était vide en janvier !",
+      "pose": "shrug",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Envoie-moi des photos. Je lis les tickets à ta place.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : prends-les en photo, à plat, bien éclairés, et envoie-les dans la conversation.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "EN PHOTO"
+      },
+      "card": {
+        "title": "TES TICKETS EN TABLEAU",
+        "add": {
+          "label": "Photos",
+          "text": "à plat, nettes, bien éclairées"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : demande un tableau, avec la date, le magasin et le montant. Et vérifie le total.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "LE TABLEAU"
+      },
+      "card": {
+        "add": {
+          "label": "Demande",
+          "text": "« Tableau : date, magasin, TTC »"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Deux cents lignes, sans rien taper !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "tableau",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "TOUT EST EN TABLEAU"
+      },
+      "reaction": "tableau",
+      "pauseAfter": 0.6
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Attends… « Kebab, 23 h 45 ». Je le mets en frais ?",
+      "tts": "Attends… Kebab, vingt-trois heures quarante-cinq. Je le mets en frais ?",
+      "pose": "lit",
+      "shot": "leo_close"
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Non. Ça, c'est ton dîner.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "En photo",
+        "Le tableau",
+        "Vérifie le total"
+      ]
+    }
+  ]
+}
