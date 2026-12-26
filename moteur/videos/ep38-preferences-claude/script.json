@@ -1,0 +1,194 @@
+{
+  "title": "Tu te représentes à Claude à chaque conversation : tes préférences",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 38",
+    "title": "Tu te présentes\n*à chaque conversation*",
+    "sub": "Encore et encore",
+    "until": "court"
+  },
+  "set": "fleuriste",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 38",
+    "title": "Tes préférences, une fois pour toutes",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "id": "p01",
+      "speaker": "leo",
+      "text": "Chaque conversation, je répète : je suis fleuriste, tutoie-moi, fais court !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUT RÉPÉTER"
+      }
+    },
+    {
+      "id": "p02",
+      "speaker": "claude",
+      "text": "Tu as même fait un panneau.",
+      "shot": "panneau",
+      "mood": "blase"
+    },
+    {
+      "id": "p03",
+      "speaker": "leo",
+      "text": "Sinon tu me dis « vous », et tu m'écris un roman !",
+      "pose": "indigne",
+      "shot": "leo_close",
+      "tts": "Sinon tu me dis vous, et tu m'écris un roman !"
+    },
+    {
+      "id": "p04",
+      "speaker": "claude",
+      "text": "Écris-le une fois dans tes préférences. Je les lis à chaque conversation.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      }
+    },
+    {
+      "id": "p05",
+      "speaker": "claude",
+      "text": "Un : dans les réglages de Claude, trouve la case de tes préférences.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "TES PRÉFÉRENCES"
+      },
+      "card": {
+        "title": "UNE FOIS POUR TOUTES",
+        "add": {
+          "label": "Réglages",
+          "text": "la case de tes préférences"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "speaker": "claude",
+      "text": "Deux : écris ton métier, le tutoiement, des réponses courtes. Trois lignes suffisent.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "TROIS LIGNES"
+      },
+      "card": {
+        "add": {
+          "label": "Exemple",
+          "text": "« Fleuriste. Tutoie-moi. Réponses courtes. »"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "speaker": "leo",
+      "text": "Plus besoin du panneau !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "prefs",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "PLUS RIEN À RÉPÉTER"
+      },
+      "pauseAfter": 0.5
+    },
+    {
+      "id": "p08",
+      "speaker": "leo",
+      "text": "Et le panneau, je le recycle !",
+      "pose": "happy",
+      "shot": "crochet",
+      "decor": "recycle"
+    },
+    {
+      "id": "p09",
+      "speaker": "claude",
+      "text": "Là, au moins, il fait vendre.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      }
+    },
+    {
+      "id": "p10",
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Tes préférences",
+        "Trois lignes"
+      ]
+    }
+  ]
+}
