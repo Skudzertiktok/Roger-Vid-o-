@@ -56,6 +56,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-26 | 22:00 | ep37-tickets-photo | Tickets de caisse recopiés à la main : les envoyer en photo à Claude, demander un tableau date / magasin / montant, vérifier le total (astuce Claude, 30 s, décor neuf « tickets ») | 6b300ea6b240e18b8711f80b | 31 s |
 | 2026-12-27 | 12:30 | ep38-preferences-claude | Se représenter à Claude à chaque conversation : écrire une fois ses préférences (métier, tutoiement, réponses courtes) dans les réglages (astuce Claude, 30 s, décor neuf « fleuriste ») | 6b3010e9eecc05c0d3a22eb5 | 28 s |
 | 2026-12-27 | 18:30 | ep39-modifier-question | Quinze « non, pas comme ça » à Claude : modifier sa première question (le crayon) au lieu de répondre, sans les essais ratés dans la conversation (astuce Claude, 30 s, décor neuf « boules ») | 6b30113de8f6f9c9e76d8e29 | 30 s |
+| 2026-12-27 | 22:00 | ep40-calculette-prix | Prix de vente calculés à la main : demander à Claude une calculette (artifact) prix d'achat, marge, TVA, puis taper ses chiffres (astuce Claude, 30 s, décor neuf « boulier ») | 6b30143d08ffecf39e990baf | 28 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
