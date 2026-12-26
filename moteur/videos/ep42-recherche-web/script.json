@@ -1,0 +1,194 @@
+{
+  "title": "Claude te donne une info périmée : active la recherche web",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 42",
+    "title": "Les dates du salon…\n*de l'an dernier*",
+    "sub": "Hôtel réservé pour rien",
+    "until": "salon"
+  },
+  "set": "kiosque",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 42",
+    "title": "Ta recherche à jour",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "J'ai demandé les dates du salon… C'était l'an dernier !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "UNE RÉPONSE PÉRIMÉE"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Sans recherche, je réponds avec ce que j'ai appris. Pas avec l'actualité.",
+      "shot": "two",
+      "mood": "blase",
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "J'ai réservé l'hôtel pour rien !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Active la recherche web. Je lis les sites d'aujourd'hui.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : le bouton plus, puis « Recherche web ». Une coche apparaît.",
+      "tts": "Un : le bouton plus, puis, recherche web. Une coche apparaît.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "ACTIVE-LA"
+      },
+      "card": {
+        "title": "TA RECHERCHE À JOUR",
+        "add": {
+          "label": "Geste 1",
+          "text": "+  →  Recherche web ✓"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : je cite mes sources. Tu cliques et tu vérifies.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "VÉRIFIE LA SOURCE"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "chaque réponse a ses liens : clique, vérifie"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Les bonnes dates, avec le lien du salon !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "frais",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "LES BONNES DATES"
+      },
+      "reaction": "frais",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et mon vieux journal, je le jette ?",
+      "pose": "think",
+      "shot": "leo_close",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Garde-le. Il te rappellera le prix de l'hôtel.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Active la recherche",
+        "Vérifie la source"
+      ],
+      "id": "p10"
+    }
+  ]
+}
