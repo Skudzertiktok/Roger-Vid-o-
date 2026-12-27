@@ -1,5 +1,5 @@
-# Playbook — version du 20 déc. 2026 (semaine du 21 au 27 déc.)
-Mis à jour par l'analyse hebdo du 20 déc. (voir pilotage/rapports/2026-12-20.md). Les décisions du propriétaire des 14 et 17 déc. (voix E, variété des thèmes, voix plus humaine) restent dans les règles fixes. Modifié le 20 déc. au soir par le propriétaire : plus de Chantiers, test des vidéos de 30 s (règles fixes).
+# Playbook — version du 27 déc. 2026 (semaine du 28 déc. au 3 janv.)
+Mis à jour par l'analyse hebdo du 27 déc. (voir pilotage/rapports/2026-12-27.md). Les décisions du propriétaire (voix E le 14 déc., variété des thèmes et voix plus humaine le 17 déc., fin des Chantiers le 20 déc., vidéos courtes le 26 déc.) restent dans les règles fixes, inchangées.
 ## Règles fixes (seul le propriétaire peut les changer)
 - 3 vidéos par jour, 7 j/7, à 12 h, 18 h et 22 h (Paris) ; isAiGenerated. Durées : voir « Vidéos courtes ».
 - 100 % « Roger explique » : Roger donne des conseils. Plus aucun « Chantier avant → après » (décision du propriétaire du 20 déc. 2026, qui remplace le ratio 75 / 25).
@@ -9,63 +9,74 @@ Mis à jour par l'analyse hebdo du 20 déc. (voir pilotage/rapports/2026-12-20.m
 - Variété des thèmes (décision du propriétaire du 17 déc. 2026) : le compte n'est pas un compte « hiver ». Chaque jour, au plus 1 vidéo sur 3 parle de froid, de chauffage, de gel, de neige, de glace ou de Noël ; les autres traitent de sujets de maison grand public, valables toute l'année (voir « Sujets »). Jamais deux vidéos de suite sur la même pièce ou le même grand thème. Chantiers : au plus 1 résultat « hiver » (spa, sauna, refuge, chalet de neige, Noël) sur les 5 de la semaine ; varier les lieux comme les résultats.
 - Voix plus humaine (demande du propriétaire du 17 déc. 2026) : écrire pour l'oreille, pas pour l'œil. Phrases de 4 à 14 mots, tutoiement et formes orales (« t'as », « y'a », « bon », « allez », « attends », « franchement », « et là »), une petite réaction de Roger entre deux étapes. Pas d'énumération sèche « Un : … Deux : … » dans la voix : « Premier truc : … », « Deuxième, et c'est là que ça devient malin : … » (l'écran garde 1/3, 2/3, 3/3). Ne pas accélérer la voix (tempo de words_tool.py à 1,00 ; si elle est trop longue, couper une phrase).
 ## Chantiers
-Arrêtés le 20 déc. 2026 (décision du propriétaire) : les 21 créneaux de la semaine sont des « Roger explique ».
-## Ce que disent les chiffres (au 20 déc., relevé Buffer du 19 déc. 21 h UTC)
-- Plancher inchangé : ~250-350 vues par vidéo (356 en moyenne cette semaine, 359 la semaine d'avant). On n'en sort qu'au-dessus de ~20 % de visionnage ou avec un sujet qui touche tout le monde (lave-linge à 30 °C : 698 vues).
-- Rétention en baisse : 14,2 % de visionnage (17,4 % la semaine d'avant), 9,8 s regardées sur 62 s. Engagement divisé par deux : 2,6 % (4,6 %), **0 commentaire en 7 jours**.
-- Meilleures rétentions du compte : feu qui fume 29 %, allée gelée 28 %, robinet thermostatique 24 %, piscine → bain nordique 24 %, pommeau de douche 24 %, 22 °C 23 %, chauffe-eau 23 %, moulin 22 %.
-- Pires : bergerie → spa 7 %, scierie → sauna 8 %, robinet qui goutte « 100 € par an » 9 %, garage → studio 10 %, monoxyde de carbone 10 %, serre 10 %, multiprise de Noël 10 %, phare 11 %.
-- Chantiers de la semaine : 6,1 s regardées, 9,6 %, 0 partage. Le flash du résultat à 0,5 s (introduit le 14 déc.) est abandonné.
+Arrêtés le 20 déc. 2026 (décision du propriétaire) : les 21 créneaux de la semaine sont des « Roger explique » en format court. Pas de calendrier de Chantiers ; le calendrier des 21 vidéos est plus bas (« Calendrier de la semaine »).
+## Ce que disent les chiffres (au 27 déc., relevé Buffer du 27 déc. 13 h 26 UTC)
+- **Format court confirmé** : 473 vues par vidéo à âge comparable (356 la semaine d'avant, +33 %), 6 commentaires (0). Le public regarde toujours ~10 s, quelle que soit la durée (10,6 s sur les courtes, 9,3 s sur les longues) : il décroche entre 5 et 10 s.
+- Meilleures vidéos courtes : vis foirée « Arrête de forcer ! » 47 % (14 s, 620 vues, 2 com.), porte qui frotte « Range le rabot ! » (Blender) 43 % (618 vues, 2 com.), toilettes « Arrête ! » 43 %, post-it 41 % (2 com.), cire de bougie « Pose ce couteau ! » 40 % (716 vues, record de la semaine).
+- Pires : miroir plein de buée (problème sans geste à arrêter) 24 %, 1 like ; sapin qui perd ses aiguilles 25 % ; planche qui sent l'oignon 28 % (vues fortes, temps faible) ; four « 3 étapes » en long 10 %.
+- Bricolage = meilleurs temps regardés et 100 % des commentaires. Ménage et cuisine = grosses vues mais peu de likes (2,2 % de likes par vue en moyenne, en baisse : c'est le point faible).
+- Créneaux : 12 h retient le mieux (39 %, 4 com.), 22 h fait le plus de vues (538) mais le moins de likes (1,5 %). Pas de créneau gagnant net : on fait tourner les familles de sujets.
 ## Règles de contenu
-### Accroche « Roger explique » (0 à 3 s) — priorité absolue
-- Pas d'intro ni de logo. **La première image montre le geste en train de se faire** (on verse, on dévisse, ça crache, ça goutte, ça fume) : jamais un objet immobile. Roger parle dès 0,3 s.
-- Ce qui marche : **le geste contre-intuitif** — le spectateur fait l'inverse en croyant bien faire (« De l'eau chaude sur ton allée gelée ? Erreur ! », « Tu vas changer ton pommeau ? Surtout pas ! »), ou **l'astuce surprenante avec un objet du quotidien** (vinaigre, sac congélation, savon, sèche-cheveux, pièce de monnaie).
-- « Erreur ! » au plus **1 fois par jour**. Alterner avec : « le geste que personne ne connaît », « avec un truc que t'as déjà dans ta cuisine », « en 5 minutes, sans rien acheter », « le bouton que t'as jamais touché ».
-- Première phrase de Roger : 2,5 s maximum (8 mots environ). Le gros texte à l'écran reprend le geste ou l'erreur en 3-5 mots.
-- **À éviter** : chiffre d'argent en accroche (« ça te coûte 100 € par an » : 9 %) — le chiffre peut venir après 10 s comme preuve ; « erreur » qui sonne comme une leçon de bonne conduite (rincer les assiettes, régler le frigo : 11-12 %) ; peur, santé, incendie, intoxication. Un sujet de sécurité est retourné en astuce ou en geste surprenant.
-### Structure du format long (61 à 64 s) — plus utilisé depuis le 27 déc. 2026 (règle fixe « Vidéos courtes »)
-- Entre 3 et 5 s : **boucle ouverte** — Roger annonce la pépite de la fin (« et la 3e, presque personne ne la connaît »).
-- Étapes numérotées à l'écran (1/3, 2/3, 3/3) ; la meilleure astuce en dernier.
-- **Question vers 25-30 s, personnelle et sans effort** : « T'as déjà fait ça ? Écris juste oui ou non », « Toi, c'est 1 ou 2 ? ». Gros texte à l'écran pendant 3 s. Redite à la fin, où Roger donne son propre choix (« Moi je dis 2, et toi ? »), et reprise en première ligne de la légende.
-- Phrases courtes, tutoiement, ton complice de Roger (voir la règle fixe « Voix plus humaine »).
-### Structure du format court (12 h, 18 h et 22 h, 25 à 35 s)
-- 0 à 2,5 s : le geste en action et l'accroche (mêmes règles d'accroche que plus haut).
-- Un seul conseil, dit simplement : le geste, pourquoi ça marche, puis la preuve visible (avant / après) vers 12 à 18 s.
-- Pas d'étapes 1/3, ni de « et le 3e, presque personne ne le connaît ».
-- Question à commenter dans les 5 dernières secondes, en gros à l'écran (« Tu le savais ? Écris oui ou non »), reprise en première ligne de la légende.
+### Accroche (0 à 3 s) — priorité absolue
+- Pas d'intro ni de logo. **La première image montre le mauvais geste en train de se faire** (on force sur la vis, on frotte la cuvette, on sort le rabot, on gratte au couteau) : jamais un objet immobile. Roger parle dès 0,3 s.
+- **Accroche par défaut : Roger arrête le geste.** « Arrête de forcer ! », « Range le rabot ! », « Pose ce couteau ! », « Le jette pas ! », « Range cette huile ! », suivi tout de suite de l'objet du quotidien qui le remplace (« … un élastique », « … un glaçon », « … un crayon à papier »). C'est ce qui a fait 40 à 47 % cette semaine.
+- Variante possible : le geste contre-intuitif (« De l'eau chaude sur ton allée gelée ? Erreur ! »). « Erreur ! » au plus **1 fois par jour**.
+- Première phrase de Roger : 2,5 s maximum (8 mots environ). Le gros texte à l'écran reprend l'ordre ou l'objet en 3-5 mots (« ARRÊTE DE FORCER », « UN ÉLASTIQUE ? »).
+- **À éviter** : poser le problème sans geste à arrêter (« Ton miroir plein de buée ? » : 24 %, 1 like) ; chiffre d'argent en accroche (il peut venir après 10 s comme preuve) ; « leçon » de bonne pratique sans surprise ; peur, santé, incendie, intoxication (un sujet de sécurité est retourné en astuce).
+### Structure du format court (12 h, 18 h et 22 h, 25 à 35 s, viser 27-30 s)
+- 0 à 2,5 s : le mauvais geste en action et l'ordre de Roger.
+- 2,5 à 7 s : l'objet du quotidien qui remplace le geste, montré en main.
+- **7 à 10 s : relance** — le résultat commence à apparaître (« et là, regarde… »), avant la fin de l'explication. C'est le cap où le public part.
+- 10 à 20 s : pourquoi ça marche en une phrase, puis la preuve visible nette (avant / après en gros plan, la vis qui remonte, la cire qui saute).
+- **Dès 20 s : la question oui/non en gros à l'écran, jusqu'à la fin** (« Tu le savais ? Écris oui ou non »), dite par Roger dans les 5 dernières secondes et reprise en première ligne de la légende.
+- Un seul conseil ; pas d'étapes 1/3, ni de « et le 3e, presque personne ne le connaît ».
 - Pas de fin qui traîne : la vidéo s'arrête juste après la question, pour qu'on la regarde en boucle.
+- Ménage et cuisine : finir sur le résultat le plus net possible (surface qui brille, tache partie) tenu 1,5 s, c'est ce qui donne envie de liker.
+### Structure du format long (61 à 64 s) — plus utilisé depuis le 27 déc. 2026 (règle fixe « Vidéos courtes »)
+- Gardée pour mémoire, si le propriétaire autorise un test (proposition n° 2 du rapport du 27 déc.) : boucle ouverte entre 3 et 5 s, étapes 1/3, 2/3, 3/3 avec la meilleure en dernier, question vers 25-30 s puis redite à la fin.
 ### Rythme du montage
-- **Le premier plan bouge déjà** (action, zoom ou mouvement de caméra), pas de plan fixe sur un objet.
-- 0 à 10 s : changement de plan, zoom ou icône toutes les 2 à 3 s (le temps moyen regardé est de ~10 s : c'est là que le public part).
-- Après 10 s : toutes les 3 à 5 s.
-- Un « moment preuve » visible vers 15-20 s (avant / après, chiffre qui bouge, eau qui coule, manette qui saute).
+- **Le premier plan bouge déjà** (le geste en cours, zoom ou mouvement de caméra).
+- 0 à 10 s : changement de plan, zoom ou icône toutes les 2 secondes environ ; un plan « résultat qui commence » entre 7 et 10 s.
+- Après 10 s : toutes les 3 à 4 s.
+- Le « moment preuve » (avant / après) entre 12 et 18 s, en gros plan.
 ### Durée cible
-- 12 h, 18 h et 22 h (depuis le 27 déc. 2026) : vidéo 25 à 35 s, voix 23 à 33 s (environ 70 à 100 mots). Pas de remplissage : si le sujet est court, ajouter une preuve, pas des pauses.
-### Chantiers (format B)
-- Arrêtés depuis le 20 déc. 2026 (règle fixe). Le moteur des Chantiers reste dans le dépôt.
+- 12 h, 18 h et 22 h : vidéo 25 à 35 s (règle fixe), **viser 27 à 30 s** ; voix 25 à 28 s (environ 75 à 90 mots). Le temps regardé ne dépend pas de la durée : plus court, c'est une plus grande part de la vidéo vue. Pas de remplissage.
 ### Sujets
-- **À creuser toute l'année (au moins 2 vidéos sur 3 chaque jour)**, angle « geste contre-intuitif » ou « astuce surprenante qui fait gagner du temps ou de l'argent », avec une preuve visible :
-  - Cuisine : four encrassé sans produit chimique (bicarbonate, nuit) ; programme éco du lave-vaisselle (plus long mais moins cher) ; évier qui sent mauvais (siphon) ; planche à découper qui sent ; poêle qui accroche ; bouilloire entartrée (vinaigre) ; congélateur pris par la glace.
-  - Salle de bain : joints de silicone noircis à refaire ; lavabo qui se vide lentement (cheveux) ; calcaire des WC ; miroir sans buée ; paroi de douche entartrée.
-  - Bricolage : la bonne cheville (placo, brique, béton) ; percer sans poussière (post-it plié) ; vis foirée (élastique) ; porte ou tiroir qui frotte ; serrure qui accroche ; rouleau de peinture entre deux couches (sac plastique) ; ruban de masquage ; étagère bien de niveau ; carrelage fendu.
-  - Entretien : aspirateur qui n'aspire plus ; matelas ; filtre de pompe du lave-linge ; sèche-linge et filtre ; volet roulant qui coince.
-  - Économies : mousseur de robinet ; douche contre bain (mesure au seau) ; couvercle sur la casserole ; multiprise à interrupteur.
-  - Dehors : gouttière bouchée ; terrasse en bois grisée ; outils rouillés ; plantes d'intérieur trop arrosées ; tondeuse au printemps.
+- **Bricolage : au moins 1 vidéo par jour**, en tournant entre 12 h, 18 h et 22 h (meilleurs temps regardés et tous les commentaires de la semaine). Angle : le geste qu'on rate tous + l'objet ou le truc qui règle le problème.
+- **À creuser toute l'année**, angle « arrête ce geste » ou « astuce surprenante avec un objet du quotidien », avec une preuve visible :
+  - Bricolage : planter un clou sans se taper les doigts (pince à linge) ; tiroir qui coince (savon ou bougie sur les coulisses) ; cadre bien droit du premier coup (ruban de masquage) ; trouver le montant derrière le placo (aimant) ; écrou rouillé bloqué ; bord de peinture net au ruban de masquage ; étagère de niveau ; carrelage fendu ; couper du placo sans scie ; vis qui ne rentre pas dans le bois (savon).
+  - Cuisine : programme éco du lave-vaisselle ; évier qui sent mauvais (siphon) ; congélateur pris par la glace ; couvercle sur la casserole (preuve au chrono).
+  - Salle de bain : paroi de douche entartrée ; joints de carrelage noircis (pas le silicone, déjà fait).
+  - Entretien : matelas ; filtre de pompe du lave-linge ; volet roulant qui coince.
+  - Économies : mousseur de robinet (test au seau) ; douche contre bain (mesure au seau).
+  - Dehors : gouttière bouchée ; terrasse en bois grisée ; plantes d'intérieur trop arrosées ; tondeuse au printemps.
   - Locataires : petites réparations à la charge du locataire ; état des lieux.
-- **Saison et fêtes (1 vidéo par jour au plus, règle fixe)** : programmation du thermostat, radiateur électrique et mode éco, film isolant pour fenêtre, panneau réflecteur, température du chauffe-eau, ramonage, poêle à granulés, porte de garage et froid ; semaine de Noël : tache de vin sur la nappe ou le canapé, four après la dinde, rallonge et sapin (angle astuce, jamais incendie), cire de bougie sur la table.
-- **À éviter ou à retourner** : peur (intoxication, incendie, santé) ; sujets trop techniques sans gain visible (pression de chaudière : 11 %) ; « leçons » de bonne pratique sans surprise (rincer les assiettes, régler le frigo, odeur du linge) ; chiffre d'argent comme seule promesse.
+- **Saison et fêtes (1 vidéo par jour au plus, règle fixe)** : film isolant pour fenêtre, radiateur électrique et mode éco, ramonage, poêle à granulés, porte de garage et froid ; Nouvel An : verres ternis, bouchons et taches de champagne (angle astuce). Noël est passé : plus de sujet de Noël.
+- **À éviter ou à retourner** : problème sans geste à arrêter ; odeurs seules (vues mais temps faible) ; peur (intoxication, incendie, santé) ; sujets trop techniques sans gain visible ; « leçons » de bonne pratique ; chiffre d'argent comme seule promesse ; long « 3 étapes » de ménage (four : 10 %).
 - **Déjà traités (ne pas refaire)** :
-  - Roger explique : bois humide / feu qui fume ; purge de radiateur ; buée sur les fenêtres ; robinet de jardin avant le gel ; fenêtre fermée mais froid (test de la feuille) ; température pièce par pièce (22 °C) ; radiateur encombré (canapé collé) ; pression de chaudière ; robinet thermostatique ; bas de porte / courant d'air sous la porte ; monoxyde de carbone ; groupe de sécurité du chauffe-eau ; compteur d'eau et gel ; multiprise et guirlandes de Noël ; moisissure derrière l'armoire ; évier bouché ; disjoncteur qui saute ; chasse d'eau qui fuit (test du colorant) ; chauffage coupé la nuit ; robinet qui goutte (coût annuel) ; lave-linge à 30 °C ; volets et rideaux fermés à la tombée de la nuit ; prise électrique qui souffle de l'air froid ; réglage du frigo ; allée gelée ; pommeau de douche entartré ; prérinçage avant le lave-vaisselle (filtre) ; linge qui sent le moisi (joint, bac, machine) ; porte qui grince ; micro-ondes nettoyé à la vapeur ; appareils en veille ; trou de cheville rebouché ; filtre de hotte ; ampoules LED (watts, lumens). En réserve (secours, déjà produite) : bouches de VMC.
+  - Roger explique : bois humide / feu qui fume ; purge de radiateur ; buée sur les fenêtres ; robinet de jardin avant le gel ; fenêtre fermée mais froid (test de la feuille) ; température pièce par pièce (22 °C) ; radiateur encombré (canapé collé) ; pression de chaudière ; robinet thermostatique ; bas de porte / courant d'air sous la porte ; monoxyde de carbone ; groupe de sécurité du chauffe-eau ; compteur d'eau et gel ; multiprise et guirlandes de Noël ; moisissure derrière l'armoire ; évier bouché ; disjoncteur qui saute ; chasse d'eau qui fuit (test du colorant) ; chauffage coupé la nuit ; robinet qui goutte (coût annuel) ; lave-linge à 30 °C ; volets et rideaux fermés à la tombée de la nuit ; prise électrique qui souffle de l'air froid ; réglage du frigo ; allée gelée ; pommeau de douche entartré ; prérinçage avant le lave-vaisselle (filtre) ; linge qui sent le moisi (joint, bac, machine) ; porte qui grince ; micro-ondes nettoyé à la vapeur ; appareils en veille ; trou de cheville rebouché ; filtre de hotte ; ampoules LED (watts, lumens) ; bouilloire entartrée (vinaigre) ; porte qui frotte (bague de paumelle, Blender) ; miroir sans buée (mousse à raser) ; percer sans poussière (post-it plié) ; four encrassé (bicarbonate) ; tache de vin (pas de sel) ; vis foirée (élastique) ; aspirateur qui n'aspire plus ; cire de bougie (glaçon) ; calcaire des WC (vinaigre de nuit) ; la bonne cheville (placo, béton, brique) ; planche à découper qui sent (citron, gros sel) ; rouleau de peinture entre deux couches (sac plastique) ; joint de silicone noirci à refaire ; sapin qui perd ses aiguilles ; poêle inox qui accroche (test de la goutte) ; sèche-linge (filtre, condenseur) ; lavabo qui se vide lentement (collier de serrage) ; serrure qui accroche (crayon à papier) ; outils rouillés (vinaigre blanc) ; panneau réflecteur derrière le radiateur. En réserve (secours, déjà produite) : bouches de VMC.
   - Chantiers : piscine → bain nordique ; phare → refuge d'hiver ; wagon → chalet en forêt ; serre → jardin d'hiver ; kiosque → patinoire de Noël ; moulin → maison d'hiver ; grange → gîte d'hiver ; station-service → café d'hiver ; école → bibliothèque d'hiver ; scierie → sauna nordique ; bergerie → spa d'hiver ; vieil atelier → guinguette d'été ; vieux garage → studio de jardin ; vieux hangar à bateaux → maison du lac.
+## Calendrier de la semaine (28 déc. → 3 janv., heure de Paris)
+Toutes en format court (25 à 35 s, viser 27-30 s). Bricolage tous les jours, à un créneau différent ; au plus 1 sujet saison/fêtes par jour ; jamais deux fois de suite la même pièce. Accroches proposées : la routine du matin peut les reformuler en gardant le principe « Roger arrête le geste ».
+| jour | 12 h | 18 h | 22 h |
+|---|---|---|---|
+| lun. 28 | **Bricolage** — clou sans se taper les doigts : « Arrête de tenir ce clou ! » → la pince à linge | Cuisine — congélateur pris par la glace : « Pose ce couteau ! » → bol d'eau chaude, porte fermée | Saison — film isolant de fenêtre : « Range ce scotch ! » → le sèche-cheveux qui tend le film |
+| mar. 29 | Salle de bain — paroi de douche entartrée : « Arrête de frotter ! » → vinaigre chaud + raclette | **Bricolage** — tiroir qui coince : « Arrête de tirer comme un fou ! » → un bout de savon ou de bougie sur les coulisses | Économies — mousseur de robinet : « Laisse couler 10 s dans un seau » → la preuve avant / après |
+| mer. 30 | Entretien — filtre de pompe du lave-linge : « Le jette pas ! » → la petite trappe en bas | Saison — radiateur électrique : « Arrête de le mettre sur confort la nuit ! » → la lune (mode éco) | **Bricolage** — cadre droit du premier coup : « Range ce mètre ! » → le ruban de masquage percé au dos du cadre |
+| jeu. 31 | **Bricolage** — trouver le montant derrière le placo : « Arrête de taper au hasard ! » → un aimant qui colle aux vis | Cuisine — évier qui sent mauvais : « Range ce désodorisant ! » → le siphon | Fêtes — verres à pied ternis pour le réveillon : « Arrête de les frotter ! » → bain de vinaigre blanc tiède |
+| ven. 1er | Entretien — matelas : « Arrête de juste changer les draps ! » → bicarbonate, 1 h, aspirateur | **Bricolage** — écrou rouillé bloqué : « Arrête de forcer ! » → dégrippant, 10 min, petits coups de marteau | Dehors — plante d'intérieur trop arrosée : « Pose cet arrosoir ! » → le test du doigt (ou du cure-dent) |
+| sam. 2 | **Bricolage** — bord de peinture net : « Arrête de peindre direct sur le ruban ! » → la couche de couleur du mur d'abord | Cuisine — couvercle sur la casserole : « Arrête de chauffer le plafond ! » → chrono avec et sans couvercle | Entretien — volet roulant qui coince : « Arrête de forcer sur la sangle ! » → nettoyer et lubrifier les coulisses (silicone, pas d'huile) |
+| dim. 3 | Salle de bain — joints de carrelage gris : « Range l'eau de Javel ! » → bicarbonate + brosse à dents | Économies — douche contre bain : « Arrête de croire que le bain c'est pareil ! » → mesure au seau | **Bricolage** — vis qui force dans le bois : « Arrête de forcer ! » → un coup de savon sur le filetage |
+Si un sujet ne se prête pas à une preuve visible nette avec les moyens du jour, le remplacer par un autre de la liste « À creuser », de la même famille.
 ## Voix
-Voix E (règle fixe) : Qwen3-TTS cloné, outil `voix/roger_tts.py` de la branche claude/voix ; `voix/README.md` fait foi. Les réglages eleven_v4 ne s'appliquent pas : ElevenLabs n'est plus utilisé sauf accord du propriétaire (test A/B voix D ou ElevenLabs contre voix E proposé dans le rapport du 20 déc.).
+Voix E (règle fixe) : Qwen3-TTS cloné, outil `voix/roger_tts.py` de la branche claude/voix ; `voix/README.md` fait foi. **Les réglages eleven_v4 ne s'appliquent pas** : ElevenLabs n'est plus utilisé sauf accord du propriétaire (test A/B toujours proposé, rapport du 27 déc., n° 6).
 Réglages de `voix/roger_tts.py` (installation `bash voix/installer.sh`) :
 - Commande : `voix/.venv/bin/python voix/roger_tts.py script.txt voix.wav voix_words.json`, puis `python3 moteur/words_tool.py voix_words.json voix.wav w_<nom>.py voix_out.wav` (tempo 1,00, règle fixe).
 - Référence fixe : `voix/roger_ref.wav` + `voix/roger_ref.txt` ; CPU, float32.
 - Découpe en phrases (après . ? ! ; après « : » ou « ; » si chaque côté a au moins 4 mots) ; chiffres lus en lettres.
 - Contrôle de chaque phrase par faster-whisper small (fr) ; en cas d'écart (homophones tolérés), jusqu'à 4 prises, la meilleure est gardée ; à partir de la 3e prise, « Roger » mal entendu est réécrit « Roger, ».
 - Silences entre phrases : 0,30 s après « . », 0,42 s après « ? », 0,40 s après « ! » et « : », 0,38 s après « … », 0,34 s après « ; » ; 0,15 s après le dernier mot. Dans les 10 premières secondes, silences après « . » et « ! » ramenés à 0,20 s (le début doit être nerveux).
-- Énergie : la première phrase et la question de 25-30 s doivent sonner comme une vraie réaction (« Attends, quoi ? », « Et là… ») ; si une prise sort plate ou monocorde, la régénérer (gratuit) plutôt que la garder.
+- Énergie : la première phrase et la question de fin doivent sonner comme une vraie réaction (« Attends, quoi ? », « Et là… ») ; si une prise sort plate ou monocorde, la régénérer (gratuit) plutôt que la garder. L'ordre d'accroche (« Arrête de forcer ! ») doit tomber sec et ferme, sans hésitation ni intonation de question : sinon, régénérer.
 - Sortie : WAV mono 48 kHz + words.json au format Scribe (mots du script, temps de Whisper).
-- Durée cible de la voix : 23 à 33 s pour les 3 créneaux (environ 70 à 100 mots), depuis le 27 déc. 2026. Roger lit environ 3,1 mots/s pauses comprises. Hors cible : réécrire le script et relancer (gratuit).
+- Durée cible de la voix : 23 à 33 s (règle fixe), viser 25 à 28 s (environ 75 à 90 mots) depuis le 28 déc. 2026. Roger lit environ 3,1 mots/s pauses comprises. Hors cible : réécrire le script et relancer (gratuit).
 - Première phrase : si la prise dure plus de 2,5 s, la raccourcir et la régénérer.
