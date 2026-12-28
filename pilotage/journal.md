@@ -59,6 +59,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-27 | 22:00 | ep40-calculette-prix | Prix de vente calculés à la main : demander à Claude une calculette (artifact) prix d'achat, marge, TVA, puis taper ses chiffres (astuce Claude, 30 s, décor neuf « boulier ») | 6b30143d08ffecf39e990baf | 28 s |
 | 2026-12-28 | 12:30 | ep41-contrat-pdf | Contrat de 40 pages signé sans lire : envoyer le PDF à Claude, demander « ce qui m'engage : durée, résiliation, pénalités », vérifier les pages (astuce Claude, 30 s, décor neuf « contrat ») | 6b30319b6a8dfd2bf76642a3 | 29 s |
 | 2026-12-28 | 18:30 | ep42-recherche-web | Dates du salon de l'an dernier : activer la recherche web (bouton +), Claude cite ses sources, cliquer et vérifier (astuce Claude, 30 s, décor neuf « kiosque ») | 6b30336feecc05c0d3aec4cd | 30 s |
+| 2026-12-28 | 22:00 | ep43-renommer-conversation | Toutes les conversations s'appellent « Nouvelle conversation » : ⋮ > Renommer, ou (forfait payant) demander à Claude de retrouver la conversation (astuce Claude, 30 s, décor neuf « tiroirs ») | 6b321080db0813d082b340f3 | 28 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
