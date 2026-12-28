@@ -134,15 +134,15 @@ def bande_son(duree, sortie_wav):
     P = lambda clip, tv, g=1.0: aud.place(fx, clip, tv + OFF, g)
     for c in COUPES:
         P(aud.whoosh(), c - 0.28, 0.3)
-    P(aud.thud(0.25, 140), -0.3 + 0.55 * 0.75, 0.5); P(aud.thud(0.25, 140), -0.3 + 0.55 * 1.75, 0.5)   # les deux frappes de l'accroche
+    P(aud.thud(0.25, 140), -0.3 + 0.55 * 0.75, 0.25); P(aud.thud(0.25, 140), -0.3 + 0.55 * 1.75, 0.25)   # les deux frappes de l'accroche
     P(aud.beep(0.12, 500), 0.1, 0.35)
     P(aud.ding(), T_PRENDS + 0.2, 0.5); P(aud.pop(), T_PINCES + 0.6, 0.45); P(aud.pop(), T_TIENS, 0.4)
     P(aud.pop(), T_LA, 0.4); P(aud.ding(), T_DOIGTS, 0.5)
     P(aud.tick(), T_DOUX, 0.6)
-    P(aud.clunk(), T_SI + 0.55, 0.55); P(aud.ding(), T_MALIN, 0.5)
+    P(aud.clunk(), T_SI + 0.55, 0.35); P(aud.ding(), T_MALIN, 0.5)
     P(aud.pop(), T_RETIRES + 0.2, 0.4)
     for k in range(5):
-        P(aud.thud(0.25, 130), T_FINIS - 0.1 + 0.45 * k + 0.45 * 0.75, 0.55)
+        P(aud.thud(0.25, 130), T_FINIS - 0.1 + 0.45 * k + 0.45 * 0.75, 0.28)
     P(aud.ding(), T_FLEUR, 0.6); P(aud.pop(), T_BON, 0.5); P(aud.pop(), T_OUI, 0.6)
     mu = aud.music(N / SR)[:N]
     envv = np.sqrt(np.convolve(vo ** 2, np.ones(2400) / 2400, "same")); duck = 1 - 0.55 * np.clip(envv / 0.03, 0, 1)
