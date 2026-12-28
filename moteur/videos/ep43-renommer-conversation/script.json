@@ -1,0 +1,195 @@
+{
+  "title": "Tu ne retrouves plus ta conversation : renomme-la",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 43",
+    "title": "42 conversations\n*au même nom*",
+    "sub": "Et le devis d'hier, il est où ?",
+    "until": "devis"
+  },
+  "set": "tiroirs",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 43",
+    "title": "Tes conversations rangées",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Le devis d'hier… Elles s'appellent toutes « Nouvelle conversation » !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUTES AU MÊME NOM"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Quarante-deux tiroirs. Même étiquette.",
+      "shot": "mur",
+      "mood": "blase",
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Le client attend au téléphone !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Donne un vrai nom à chaque conversation importante.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : les trois points, « Renommer », et tu tapes « Devis Dupont ».",
+      "tts": "Un : les trois points, renommer, et tu tapes : devis Dupont.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "RENOMME-LA"
+      },
+      "card": {
+        "title": "TES CONVERSATIONS RANGÉES",
+        "add": {
+          "label": "Geste 1",
+          "text": "⋮  →  Renommer  →  « Devis Dupont »"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : avec un forfait payant, demande-moi « retrouve notre conversation sur le devis ».",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "OU DEMANDE-LA"
+      },
+      "card": {
+        "add": {
+          "label": "Pro et plus",
+          "text": "« Retrouve notre conversation sur le devis »"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Devis Dupont, trouvé en deux secondes !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "ranges",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "TROUVÉ EN DEUX SECONDES"
+      },
+      "reaction": "devis",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et « Nouvelle conversation 47 », c'est quoi ?",
+      "pose": "think",
+      "shot": "two",
+      "tts": "Et, nouvelle conversation quarante-sept, c'est quoi ?",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Ta liste de courses. Renomme-la aussi.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Renomme-la",
+        "Ou demande-la"
+      ],
+      "id": "p10"
+    }
+  ]
+}
