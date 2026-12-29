@@ -154,7 +154,7 @@ def bande_son(duree, sortie_wav):
     P(aud.beep(0.12, 500), 0.1, 0.35)
     P(aud.ding(), T_PRENDS + 0.2, 0.5); P(aud.pop(), T_MOITIE, 0.4); P(aud.pop(), T_MOITIE2, 0.4)
     for k in range(5):
-        P(aud.hiss(0.25), T_VAPO + 0.5 * k, 0.4)                  # pressions du vaporisateur
+        P(aud.hiss(0.8), T_VAPO + 0.5 * k, 0.3)                  # pressions du vaporisateur
     P(aud.riser(1.2), T_LA - 0.2, 0.3)
     for k in range(6):
         P(aud.tick(), T_LAISSES + 0.3 + 0.35 * k, 0.5)
