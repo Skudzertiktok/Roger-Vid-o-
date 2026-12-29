@@ -1,0 +1,194 @@
+{
+  "title": "Trente captures d'écran pour le comptable : partage la conversation",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 45",
+    "title": "Trente captures\n*imprimées pour le comptable*",
+    "sub": "La photocopieuse n'en peut plus",
+    "until": "captures"
+  },
+  "set": "photocopieuse",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 45",
+    "title": "Ta conversation partagée",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Mon comptable veut ma conversation avec Claude. J'imprime trente captures !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TRENTE CAPTURES"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "La photocopieuse demande grâce.",
+      "shot": "copieuse",
+      "mood": "blase",
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et il manque la page douze !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Envoie-lui la conversation elle-même. Un lien suffit.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : « Partager » en haut à droite, et tu ajoutes son adresse mail.",
+      "tts": "Un : partager, en haut à droite, et tu ajoutes son adresse mail.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "PARTAGE-LA"
+      },
+      "card": {
+        "title": "TA CONVERSATION PARTAGÉE",
+        "add": {
+          "label": "Geste 1",
+          "text": "Partager  →  son adresse mail  →  Envoyer"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : il lit tout, sans rien modifier. Et la suite reste privée.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "IL LIT, C'EST TOUT"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "lecture seule, tes messages suivants restent privés"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Envoyé en dix secondes, sans papier !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "lien",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "ENVOYÉ EN DIX SECONDES"
+      },
+      "reaction": "envoye",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et mes trente captures, j'en fais quoi ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Du papier brouillon. Pour les dix prochaines années.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Partage-la",
+        "Il lit, c'est tout"
+      ],
+      "id": "p10"
+    }
+  ]
+}
