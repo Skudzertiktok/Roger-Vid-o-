@@ -7,12 +7,12 @@ en lecture seule.
 ## Les deux gestes
 
 1. **Partage-la.** Dans la conversation, clique sur **Partager** en haut à droite (sinon : les trois points à côté
-   du titre, puis Partager). Sous « Personnes ayant accès », tape l'adresse mail de ton comptable, puis Envoyer. Sur
+   du titre, puis Partager). Sous « People with access » (Personnes ayant accès), tape l'adresse mail de ton comptable, puis Envoyer. Sur
    les formules Free, Pro et Max, tu peux aussi copier un lien public : toute personne qui a le lien peut lire, sans
    compte.
 2. **Il lit, c'est tout.** Il voit une copie figée de la conversation jusqu'au moment du partage (avec les
    artifacts), sans pouvoir la modifier. Les fichiers joints ne sont pas inclus, et tes messages suivants restent
-   privés tant que tu ne cliques pas sur « Mettre à jour le partage ».
+   privés tant que tu ne cliques pas sur « Update shared chat » dans la fenêtre de partage.
 
 ## Le prompt à copier-coller
 
