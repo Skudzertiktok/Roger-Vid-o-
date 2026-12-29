@@ -1,0 +1,193 @@
+{
+  "title": "L'ordi de la boutique montre tout ton historique : passe en incognito",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 44",
+    "title": "Ton historique Claude,\n*sur l'écran du magasin*",
+    "sub": "« Idée cadeau pour Julie »…",
+    "until": "écran"
+  },
+  "set": "vitrine-ecran",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 44",
+    "title": "Ta conversation incognito",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "L'ordi de la caisse est sur le grand écran… Tout le monde voit mon historique !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TOUT LE MONDE LIT"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "« Idée cadeau pour Julie. » En lettres de quarante centimètres.",
+      "shot": "ecran",
+      "mood": "blase",
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Julie passe à quatorze heures !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Pour ce qui est perso, passe en incognito.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : nouvelle conversation, puis le petit fantôme en haut à droite.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "LE FANTÔME"
+      },
+      "card": {
+        "title": "TA CONVERSATION INCOGNITO",
+        "add": {
+          "label": "Geste 1",
+          "text": "Nouvelle conversation  →  👻 en haut à droite"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : tu fermes, et elle n'est ni dans l'historique, ni dans ma mémoire.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "RIEN NE RESTE"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "pas d'historique, pas de mémoire"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Écran tout noir, surprise sauvée !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "incognito",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "SURPRISE SAUVÉE"
+      },
+      "reaction": "ecran",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et l'ancienne conversation sur le cadeau ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Celle-là, Julie l'a déjà lue.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Le fantôme",
+        "Rien ne reste"
+      ],
+      "id": "p10"
+    }
+  ]
+}
