@@ -1,0 +1,194 @@
+{
+  "title": "Tu tapes tes mails avec un pouce : dicte-les à Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 46",
+    "title": "Quinze lignes\n*tapées avec un pouce*",
+    "sub": "Vingt minutes, trois fautes par ligne",
+    "until": "pouce"
+  },
+  "set": "camionnette",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 2,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 46",
+    "title": "Ton mail dicté",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Un mail de quinze lignes… tapé avec un pouce, dans le camion !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "TAPER AVEC UN POUCE"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Vingt minutes, et trois fautes par ligne.",
+      "shot": "telephone",
+      "mood": "blase",
+      "id": "p02",
+      "pauseAfter": 0.4
+    },
+    {
+      "speaker": "leo",
+      "text": "Et la livraison est à midi pile !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Dans l'appli Claude, parle-moi au lieu de taper.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : le micro, à droite de la zone de texte. Tu parles.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "LE MICRO"
+      },
+      "card": {
+        "title": "TON MAIL DICTÉ",
+        "add": {
+          "label": "Geste 1",
+          "text": "🎤 à droite de la zone de texte  →  tu parles"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : tu relis le texte écrit, puis la flèche pour l'envoyer.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "RELIS ET ENVOIE"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "tu relis  →  la flèche pour envoyer"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Quinze lignes en trente secondes !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "dictee",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "DICTÉ EN TRENTE SECONDES"
+      },
+      "reaction": "telephone",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et je peux dicter en conduisant ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Gare-toi d'abord. Le mail, lui, ne roule pas.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Le micro",
+        "Relis et envoie"
+      ],
+      "id": "p10"
+    }
+  ]
+}
