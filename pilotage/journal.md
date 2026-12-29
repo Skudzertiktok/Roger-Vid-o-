@@ -62,6 +62,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-28 | 22:00 | ep43-renommer-conversation | Toutes les conversations s'appellent « Nouvelle conversation » : ⋮ > Renommer, ou (forfait payant) demander à Claude de retrouver la conversation (astuce Claude, 30 s, décor neuf « tiroirs ») | 6b321080db0813d082b340f3 | 28 s |
 | 2026-12-29 | 12:30 | ep44-incognito | Historique Claude visible sur l'ordi de la boutique : conversation incognito (le fantôme en haut à droite), rien dans l'historique ni la mémoire (astuce Claude, 30 s, décor neuf « vitrine-ecran ») | 6b33464f4d86a6890ebc87a8 | 30 s |
 | 2026-12-29 | 18:30 | ep45-partager-conversation | Trente captures imprimées pour le comptable : « Partager » en haut à droite, son adresse mail, lecture seule, la suite reste privée (astuce Claude, 30 s, décor neuf « photocopieuse ») | 6b33487f2e0f5d2fa058a069 | 28 s |
+| 2026-12-29 | 22:00 | ep46-dictee | Mail de quinze lignes tapé avec un pouce : dictée dans l'appli Claude (le micro à droite de la zone de texte), relire, envoyer (astuce Claude, 30 s, décor neuf « camionnette ») | 6b334a7bf01cea63a0d8dbda | 28 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
