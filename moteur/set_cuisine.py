@@ -14,10 +14,10 @@ PX, PY, PZ = -2.25, 1.55, ZB + 0.06     # tableau électrique (face avant ≈ PZ
 WM_X = 2.3
 _C = {}
 
-def kitchen(dw=False, oven_open=False):
+def kitchen(dw=False, oven_open=False, wm=True):
     """dw=True : le caisson de gauche (x = -0.8) est remplacé par un lave-vaisselle (set_lv.py).
     oven_open=True : sans le caisson ni la porte du four (fournis par set_four.py, four ouvrable)."""
-    key = ('set_dw' if dw else 'set') + ('_o' if oven_open else '')
+    key = ('set_dw' if dw else 'set') + ('_o' if oven_open else '') + ('' if wm else '_nowm')
     if key in _C: return _C[key]
     fl = quad_grid(-3, 3.2, -1.0, 3.2, 14, 9, hexc('BFB6A6'), layer=0, cast=False, amt=0.04, seed=41)
     c = fl.V[fl.F].mean(1); cx = ((c[:, 0] + 3) / 0.45).astype(int) + ((c[:, 2] + 1) / 0.45).astype(int)
@@ -62,6 +62,7 @@ def kitchen(dw=False, oven_open=False):
     hob = [box(0.6, 0.012, 0.5, hexc('1A1A1E')).xf(T(OVEN_X, TOP, -0.7))] + [cylinder(r, 0.004, 16, hexc('3A3A40')).xf(T(OVEN_X + dx, TOP + 0.012, -0.7 + dz))
                                                                               for dx, dz, r in ((-0.14, -0.12, 0.09), (0.14, -0.12, 0.07), (-0.14, 0.12, 0.07), (0.14, 0.12, 0.09))]
     # lave-linge
+    wm_on = wm
     wm = [box(0.6, 0.85, 0.6, hexc('F7F7F7')).xf(T(WM_X, 0, -0.71)), cylinder(0.19, 0.02, 18, hexc('3A4A5A'), emit=0.2).xf(ch(T(WM_X, 0.42, -0.4), Rx(PI / 2))),
           cylinder(0.23, 0.02, 18, hexc('D0D0D0')).xf(ch(T(WM_X, 0.42, -0.405), Rx(PI / 2))), box(0.5, 0.08, 0.02, hexc('D6D6D6')).xf(T(WM_X, 0.72, -0.4))]
     # meubles hauts
@@ -76,7 +77,7 @@ def kitchen(dw=False, oven_open=False):
     win = [box(0.9, 0.7, 0.04, hexc('FFFFFF'), cast=False).xf(T(SX, 1.55, ZB + 0.06)), box(0.78, 0.58, 0.02, hexc('A9CFEA'), cast=False, emit=0.75).xf(T(SX, 1.61, ZB + 0.085)),
            box(0.78, 0.12, 0.02, hexc('F5F8FB'), cast=False, emit=0.85).xf(T(SX, 1.61, ZB + 0.088))]
     st = [(fl, np.eye(4)), (wl, np.eye(4)), (fai, np.eye(4)), (merge(cab), np.eye(4)), (merge(wtop), np.eye(4)), (merge(basin), np.eye(4)),
-          (merge(tap), np.eye(4)), (merge(inner), np.eye(4)), (merge(oven), np.eye(4)), (merge(hob), np.eye(4)), (merge(wm), np.eye(4)),
+          (merge(tap), np.eye(4)), (merge(inner), np.eye(4)), (merge(oven), np.eye(4)), (merge(hob), np.eye(4))] + ([(merge(wm), np.eye(4))] if wm_on else []) + [
           (merge(up), np.eye(4)), (merge(rad), np.eye(4)), (merge(pan), np.eye(4)), (merge(win), np.eye(4))]
     _C[key] = st; return st
 
