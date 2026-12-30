@@ -1,0 +1,194 @@
+{
+  "title": "Ton planning est sur une nappe : demande le fichier Excel à Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 49",
+    "title": "Le planning du personnel\n*sur une nappe*",
+    "sub": "Qui travaille mercredi ? Personne ne sait",
+    "until": "planning"
+  },
+  "set": "bistrot",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 2,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 49",
+    "title": "Ton planning en Excel",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Le planning de la semaine… Je l'ai écrit sur une nappe en papier !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "UN PLANNING ILLISIBLE"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Avec une tache de café sur mercredi.",
+      "shot": "panneau",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Personne ne sait qui travaille demain !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Je peux te fabriquer le vrai fichier Excel.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : demande « crée le planning en Excel », avec les prénoms et les horaires.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "DEMANDE LE FICHIER"
+      },
+      "card": {
+        "title": "TON PLANNING EN EXCEL",
+        "add": {
+          "label": "Demande",
+          "text": "« Crée le planning en Excel : prénoms, jours, horaires »"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : tu télécharges le fichier, et tu l'envoies à l'équipe.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "TÉLÉCHARGE-LE"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "Télécharger  →  tu l'envoies à l'équipe"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Un vrai planning, lisible par tout le monde !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "excel",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "PLANNING PROPRE"
+      },
+      "reaction": "panneau",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et la nappe, je la jette ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Remets-la sur la table. Elle a fait ses preuves.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Demande le fichier",
+        "Télécharge-le"
+      ],
+      "id": "p10"
+    }
+  ]
+}
