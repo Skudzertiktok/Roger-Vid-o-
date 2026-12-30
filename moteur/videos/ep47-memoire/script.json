@@ -1,0 +1,195 @@
+{
+  "title": "Claude se souvient de ta vieille adresse : corrige sa mémoire",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 47",
+    "title": "Nouvelle boutique,\n*ancienne adresse*",
+    "sub": "Sur tous les devis de Claude",
+    "until": "adresse"
+  },
+  "set": "demenagement",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1.5,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 47",
+    "title": "Ta mémoire corrigée",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "J'ai déménagé, mais Claude met encore l'ancienne adresse sur mes devis !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "L'ANCIENNE ADRESSE"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Douze, rue des Lilas. Je m'en souviens très bien.",
+      "tts": "Douze, rue des Lilas. Je m'en souviens très bien.",
+      "shot": "panneau",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Trois clients sont allés là-bas !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Ma mémoire, tu peux la corriger toi-même.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : dis-moi « oublie l'ancienne adresse, la nouvelle, c'est huit place du Marché ».",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "DIS-LE-MOI"
+      },
+      "card": {
+        "title": "TA MÉMOIRE CORRIGÉE",
+        "add": {
+          "label": "Geste 1",
+          "text": "« Oublie l'ancienne adresse, la nouvelle : 8 place du Marché »"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : dans les paramètres, ouvre ma mémoire, et vérifie ce que je retiens.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "VÉRIFIE"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "Paramètres  →  ma mémoire  →  corriger ou supprimer"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Le bon devis, à la bonne adresse !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "corrige",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "LA BONNE ADRESSE"
+      },
+      "reaction": "panneau",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et les trois clients perdus ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Ils ont trouvé une très jolie rue.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Dis-le-moi",
+        "Vérifie"
+      ],
+      "id": "p10"
+    }
+  ]
+}
