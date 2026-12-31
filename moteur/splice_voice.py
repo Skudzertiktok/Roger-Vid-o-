@@ -19,8 +19,8 @@ def main():
     sr, A = load(a_wav); srb, B = load(b_wav); assert sr == srb
     ja = json.load(open(a_js, encoding='utf-8')); jb = json.load(open(b_js, encoding='utf-8'))
     wa = [w for w in ja['words'] if w.get('type') == 'word']; wb = [w for w in jb['words'] if w.get('type') == 'word']
-    a0, a1 = wa[i0]['start'] - PRE, wa[i1]['end'] + POST
-    b0, b1 = wb[0]['start'] - PRE, wb[-1]['end'] + POST
+    a0, a1 = max(0.0, wa[i0]['start'] - PRE), wa[i1]['end'] + POST     # max : phrase en tout début de voix (i0 = 0)
+    b0, b1 = max(0.0, wb[0]['start'] - PRE), wb[-1]['end'] + POST
     seg = B[max(0, int(b0 * sr)):int(b1 * sr)].copy()
     f = int(0.01 * sr); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
     out = np.concatenate([A[:int(a0 * sr)], seg, A[int(a1 * sr):]])
