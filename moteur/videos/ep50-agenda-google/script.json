@@ -1,0 +1,196 @@
+{
+  "title": "Deux clientes à la même heure : connecte ton agenda à Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 50",
+    "title": "Deux clientes\n*à la même heure*",
+    "sub": "L'agenda papier a encore frappé",
+    "until": "heure"
+  },
+  "set": "salon-coiffure",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 2,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 50",
+    "title": "Ton agenda connecté",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Deux clientes à dix heures pile… L'agenda papier a encore frappé !",
+      "tts": "Deux clientes à dix heures pile… L'agenda papier a encore frappé !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "DEUX RENDEZ-VOUS, UNE HEURE"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Et deux autres à onze heures et demie.",
+      "shot": "panneau",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Elles tapent du pied, là !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Connecte-moi ton Google Agenda. Je vois tes vrais créneaux.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : le plus, puis « Connecteurs », et tu ajoutes Google Agenda.",
+      "tts": "Un : le plus, puis, connecteurs, et tu ajoutes Google Agenda.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "CONNECTE L'AGENDA"
+      },
+      "card": {
+        "title": "TON AGENDA CONNECTÉ",
+        "add": {
+          "label": "Geste 1",
+          "text": "+  →  Connecteurs  →  Google Agenda"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : demande « trouve un créneau libre jeudi ». Je te demande l'accord avant d'ajouter.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "DEMANDE UN CRÉNEAU"
+      },
+      "card": {
+        "add": {
+          "label": "Demande",
+          "text": "« Trouve un créneau libre jeudi »"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Quinze heures, libre. Plus jamais de doublon !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "agenda",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "PLUS DE DOUBLONS"
+      },
+      "reaction": "panneau",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et l'agenda papier, j'en fais quoi ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un marque-page. Pour un livre de coiffure.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Connecte l'agenda",
+        "Demande un créneau"
+      ],
+      "id": "p10"
+    }
+  ]
+}
