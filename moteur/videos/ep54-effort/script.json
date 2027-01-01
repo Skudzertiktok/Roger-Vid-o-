@@ -1,0 +1,195 @@
+{
+  "title": "Claude a calculé ton prix trop vite : augmente l'effort de réflexion",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 54",
+    "title": "Une pièce montée\n*vendue à 90 €*",
+    "sub": "Le calcul est allé trop vite",
+    "until": "montée"
+  },
+  "set": "patisserie",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 2,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 54",
+    "title": "Ton calcul réfléchi",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Pièce montée de cent vingt parts… Claude m'a dit quatre-vingt-dix euros !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "UN PRIX TROP BAS"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "J'ai oublié la main-d'œuvre. Neuf heures de travail.",
+      "shot": "panneau",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "J'allais perdre de l'argent !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Pour un calcul compliqué, laisse-moi réfléchir plus longtemps.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : clique sur le nom du modèle, à côté du bouton d'envoi.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "LE MENU DU MODÈLE"
+      },
+      "card": {
+        "title": "TON CALCUL RÉFLÉCHI",
+        "add": {
+          "label": "Geste 1",
+          "text": "le nom du modèle, à côté du bouton d'envoi"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : « Effort », et tu montes d'un cran. Je détaille chaque ligne.",
+      "tts": "Deux : effort, et tu montes d'un cran. Je détaille chaque ligne.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "MONTE L'EFFORT"
+      },
+      "card": {
+        "add": {
+          "label": "Ensuite",
+          "text": "Effort  →  un cran plus haut"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Cinq cent soixante-dix-neuf euros. Le vrai prix !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "reflexion",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "LE VRAI PRIX"
+      },
+      "reaction": "panneau",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et le client qui voulait payer quatre-vingt-dix ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Propose-lui un éclair au chocolat.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Le menu du modèle",
+        "Monte l'effort"
+      ],
+      "id": "p10"
+    }
+  ]
+}
