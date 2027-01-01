@@ -1,0 +1,196 @@
+{
+  "title": "Quarante-sept onglets pour comparer des fournisseurs : lance une recherche avec Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 53",
+    "title": "47 onglets ouverts\n*depuis trois jours*",
+    "sub": "Quel terminal de paiement choisir ?",
+    "until": "onglets"
+  },
+  "set": "onglets",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 1.2,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 53",
+    "title": "Ta recherche approfondie",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Trois jours que je compare les terminaux de paiement… Quarante-sept onglets !",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "47 ONGLETS"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Dont douze fois le même comparatif.",
+      "shot": "panneau",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et je ne sais toujours pas lequel prendre !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Laisse-moi faire la recherche. Plusieurs recherches, qui s'enchaînent.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : avec un forfait payant, le plus, puis « Research ».",
+      "tts": "Un : avec un forfait payant, le plus, puis, ricerche.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "ACTIVE RESEARCH"
+      },
+      "card": {
+        "title": "TA RECHERCHE APPROFONDIE",
+        "add": {
+          "label": "Geste 1",
+          "text": "+  →  Research  (forfaits payants)"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : pose ta question. « Quel terminal pour une petite boutique ? Frais, contrat, avis. »",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "POSE TA QUESTION"
+      },
+      "card": {
+        "add": {
+          "label": "Demande",
+          "text": "« Quel terminal pour une petite boutique ? Frais, contrat, avis »"
+        }
+      },
+      "id": "p06",
+      "tts": "Deux : pose ta question. Quel terminal pour une petite boutique ? Les frais, le contrat, les avis."
+    },
+    {
+      "speaker": "leo",
+      "text": "Trois offres, leurs sources, zéro onglet !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "research",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "ZÉRO ONGLET"
+      },
+      "reaction": "panneau",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Je ferme les quarante-sept onglets ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Ferme-les. Ton ordinateur te dit merci.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Active Research",
+        "Pose ta question"
+      ],
+      "id": "p10"
+    }
+  ]
+}
