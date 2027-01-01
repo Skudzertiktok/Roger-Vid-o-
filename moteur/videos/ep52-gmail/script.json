@@ -1,0 +1,196 @@
+{
+  "title": "312 mails non lus après les fêtes : connecte Gmail à Claude",
+  "theme": "Astuce Claude",
+  "format": "Technique",
+  "hook": {
+    "kicker": "ÉPISODE 52",
+    "title": "312 mails non lus\n*après les fêtes*",
+    "sub": "Lequel est vraiment urgent ?",
+    "until": "fêtes"
+  },
+  "set": "avalanche-courrier",
+  "ambiance": "",
+  "musique": "comique",
+  "minDuration": 25,
+  "gap": 0.2,
+  "outroDuration": 2,
+  "claudeFromStart": true,
+  "outro": {
+    "kicker": "L'IA AU TRAVAIL · ÉPISODE 52",
+    "title": "Tes mails triés",
+    "next": ""
+  },
+  "speakers": {
+    "leo": {
+      "label": "LÉO",
+      "color": "#c7a8ff"
+    },
+    "claude": {
+      "label": "CLAUDE",
+      "color": "#ffa064"
+    }
+  },
+  "voices": {
+    "leo": {
+      "edge": {
+        "name": "fr-FR-RemyMultilingualNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "xU6On3LjUXqeTQyn96xT",
+        "name": "Zak - Young Frenchman",
+        "model": "eleven_v4"
+      },
+      "gainDb": -2.5
+    },
+    "claude": {
+      "edge": {
+        "name": "fr-FR-HenriNeural",
+        "rate": "+4%",
+        "pitch": "+0Hz"
+      },
+      "elevenlabs": {
+        "voice_id": "RINb2PsSYGXD07PG6mx3",
+        "name": "Antoine - Clear French Explainer",
+        "model": "eleven_v4"
+      },
+      "gainDb": 0
+    }
+  },
+  "lines": [
+    {
+      "speaker": "leo",
+      "text": "Trois cent douze mails après les fêtes… Lequel est urgent ?",
+      "pose": "stress",
+      "shot": "ouverture",
+      "emph": true,
+      "banner": {
+        "kicker": "LE PROBLÈME",
+        "title": "312 MAILS NON LUS"
+      },
+      "id": "p01"
+    },
+    {
+      "speaker": "claude",
+      "text": "Dont quarante promos et une facture à payer.",
+      "shot": "panneau",
+      "mood": "blase",
+      "pauseAfter": 0.3,
+      "id": "p02"
+    },
+    {
+      "speaker": "leo",
+      "text": "Laquelle ? Je vais y passer la journée !",
+      "pose": "desespoir",
+      "shot": "leo_close",
+      "id": "p03"
+    },
+    {
+      "speaker": "claude",
+      "text": "Connecte-moi ta boîte Gmail. Je trie avec toi.",
+      "shot": "two",
+      "banner": {
+        "kicker": "COMMENTE “PROMPT”",
+        "title": "LE GUIDE COMPLET"
+      },
+      "id": "p04"
+    },
+    {
+      "speaker": "claude",
+      "text": "Un : le plus, puis « Connecteurs », et tu ajoutes Gmail.",
+      "tts": "Un : le plus, puis, connecteurs, et tu ajoutes Gmail.",
+      "shot": "two_card",
+      "emph": true,
+      "banner": {
+        "kicker": "1/2",
+        "title": "CONNECTE GMAIL"
+      },
+      "card": {
+        "title": "TES MAILS TRIÉS",
+        "add": {
+          "label": "Geste 1",
+          "text": "+  →  Connecteurs  →  Gmail"
+        }
+      },
+      "id": "p05"
+    },
+    {
+      "speaker": "claude",
+      "text": "Deux : demande « les mails importants depuis le vingt décembre ». J'envoie rien sans ton accord.",
+      "tts": "Deux : demande, les mails importants depuis le vingt décembre. J'envoie rien sans ton accord.",
+      "shot": "two",
+      "banner": {
+        "kicker": "2/2",
+        "title": "DEMANDE L'ESSENTIEL"
+      },
+      "card": {
+        "add": {
+          "label": "Demande",
+          "text": "« Les mails importants depuis le 20 décembre »"
+        }
+      },
+      "id": "p06"
+    },
+    {
+      "speaker": "leo",
+      "text": "Trois mails à traiter. Le reste attendra !",
+      "pose": "victoire",
+      "shot": "ouverture",
+      "decor": "tri",
+      "emph": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "RÉSOLU",
+        "title": "TROIS MAILS À TRAITER"
+      },
+      "reaction": "panneau",
+      "pauseAfter": 0.6,
+      "id": "p07"
+    },
+    {
+      "speaker": "leo",
+      "text": "Et les quarante promos ?",
+      "pose": "think",
+      "shot": "two",
+      "id": "p08"
+    },
+    {
+      "speaker": "claude",
+      "text": "Elles reviendront l'an prochain. Promis.",
+      "shot": "claude",
+      "mood": "blase",
+      "pauseAfter": 0.8,
+      "sfx": {
+        "name": "badoumtss",
+        "at": "fin",
+        "dt": 0.1,
+        "vol": 0.8
+      },
+      "id": "p09"
+    },
+    {
+      "speaker": "claude",
+      "text": "Commente “PROMPT” et je t'envoie le guide.",
+      "tts": "Commente : “prompt”, et je t'envoie le guide.",
+      "shot": "claude",
+      "mood": "happy",
+      "spot": "home",
+      "spotCut": true,
+      "card": {
+        "off": true
+      },
+      "banner": {
+        "kicker": "COMMENTE",
+        "title": "“PROMPT”"
+      },
+      "chips": [
+        "Connecte Gmail",
+        "Demande l'essentiel"
+      ],
+      "id": "p10"
+    }
+  ]
+}
