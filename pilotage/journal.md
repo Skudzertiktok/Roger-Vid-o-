@@ -69,6 +69,7 @@ Heures en heure de Paris. Durées : celles de la vidéo publiée.
 | 2026-12-31 | 18:30 | ep50-agenda-google | Deux clientes à la même heure : connecter Google Agenda à Claude (+ > Connecteurs), demander un créneau libre, accord avant chaque ajout (astuce Claude, 30 s, décor neuf « salon-coiffure ») | 6b3636f7897ea2906604fbea | 31 s |
 | 2026-12-31 | 22:00 | ep51-mode-vocal | Répéter sa négociation devant le miroir : mode vocal (l'onde sonore à côté du micro), Claude joue le fournisseur (astuce Claude, 30 s, décor neuf « loge-miroir ») | 6b363c54066df54c820778b8 | 30 s |
 | 2027-01-01 | 12:30 | ep52-gmail | 312 mails non lus après les fêtes : connecter Gmail (+ > Connecteurs), demander les mails importants, accord avant chaque envoi (astuce Claude, 30 s, décor neuf « avalanche-courrier ») | 6b3759a3392b2fb2d3928052 | 31 s |
+| 2027-01-01 | 18:30 | ep53-research | 47 onglets pour comparer des terminaux de paiement : Research (forfaits payants, + > Research), poser la question, synthèse avec sources (astuce Claude, 30 s, décor neuf « onglets ») | 6b375c705871fb99d54bf3bf | 32 s |
 
 ## Brouillons en attente (reprogrammés par la routine de Roger, étape 5)
 
